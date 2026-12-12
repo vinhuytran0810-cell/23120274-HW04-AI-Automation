@@ -1,4 +1,4 @@
-const { test, expect, productFields, sorted, attachFeedback } = require('../../fixtures/fr15.fixture');
+const { test, expect, productFields, sorted, attachFeedback, recordProductState } = require('../../fixtures/fr15.fixture');
 const data = require('../../test-data/fr15-products.json');
 
 test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
@@ -50,6 +50,7 @@ test.describe('FR-15 – CRUD and valid boundaries', () => {
       const otherBefore = target ? await store.others(target.id) : null;
       if (target) await ui.edit(target);
       await ui.fill(candidate);
+      if (target) await recordProductState(testInfo, 'before-submit', store, ui, { candidate, target, observer });
       if (scenario.expected.nameLength) await expect(ui.name).toHaveValue(scenario.input.name);
       const feedback = await ui.submit(target?.id);
       await attachFeedback(testInfo, feedback);
@@ -69,13 +70,15 @@ test.describe('FR-15 – CRUD and valid boundaries', () => {
       if (scenario.expected.othersUnchanged) {
         // First prove the target save; only then inspect non-target invariants.
         expect(await store.others(target.id), 'All non-target saved products must remain unchanged').toEqual(otherBefore);
-        await expect.soft(ui.row(observer).getByRole('cell', { name: observer.name, exact: true }),
-          'Observer B must retain its name in the immediate UI, before reload').toBeVisible();
-        await expect.soft(ui.row(observer).getByRole('cell', { name: `${observer.price} ₫`, exact: true }),
-          'Observer B must retain its price in the immediate UI, before reload').toBeVisible();
+        await expect.soft(ui.nameCell(observer),
+          'Observer B must retain its name in the immediate UI, before reload').toHaveText(observer.name);
+        await expect.soft(ui.priceCell(observer),
+          'Observer B must retain its price in the immediate UI, before reload').toHaveText(`${observer.price} ₫`);
       }
 
+      if (target) await recordProductState(testInfo, 'before-reload', store, ui, { candidate, target, observer, saved });
       await ui.open(store.categories.length);
+      if (target) await recordProductState(testInfo, 'after-reload', store, ui, { candidate, target, observer, saved });
       await ui.expectRow(saved, scenario.expected.rowCount);
       await ui.edit(saved);
       await ui.expectValues(saved);

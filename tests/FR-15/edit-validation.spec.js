@@ -1,4 +1,4 @@
-const { test, expect, productFields, attachFeedback, submitInvalidAttempt } = require('../../fixtures/fr15.fixture');
+const { test, expect, productFields, attachFeedback, submitInvalidAttempt, recordProductState } = require('../../fixtures/fr15.fixture');
 const data = require('../../test-data/fr15-products.json');
 
 test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
@@ -14,11 +14,16 @@ test.describe('FR-15 – Reject invalid edits without side effects', () => {
       await ui.open(store.categories.length);
       await ui.edit(target);
       await ui.fill(candidate);
+      await recordProductState(testInfo, 'before-submit', store, ui, { candidate, target, observer });
       const feedback = await submitInvalidAttempt(ui, candidate, scenario, target.id);
       await attachFeedback(testInfo, feedback);
-      await expect.poll(async () => (await store.discover()).find((p) => p.id === target.id), {
-        message: `${scenario.id}: invalid edit must leave the original product unchanged`,
-      }).toEqual(target);
+      try {
+        await expect.poll(async () => (await store.discover()).find((p) => p.id === target.id), {
+          message: `${scenario.id}: invalid edit must leave the original product unchanged`,
+        }).toEqual(target);
+      } finally {
+        await recordProductState(testInfo, 'after-submit', store, ui, { candidate, target, observer });
+      }
       expect(await store.others(target.id)).toEqual(otherBefore);
       await ui.expectRow(target, scenario.expected.rowCount);
       await ui.expectRow(observer);

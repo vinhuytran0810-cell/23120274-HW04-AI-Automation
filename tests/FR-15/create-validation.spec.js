@@ -1,4 +1,4 @@
-const { test, expect, sorted, attachFeedback, submitInvalidAttempt } = require('../../fixtures/fr15.fixture');
+const { test, expect, sorted, attachFeedback, submitInvalidAttempt, recordProductState } = require('../../fixtures/fr15.fixture');
 const data = require('../../test-data/fr15-products.json');
 
 test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
@@ -11,12 +11,17 @@ test.describe('FR-15 – Reject invalid product creation', () => {
       const before = sorted(await store.list());
       await ui.open(store.categories.length);
       await ui.fill(candidate);
+      await recordProductState(testInfo, 'before-submit', store, ui, { candidate });
       const feedback = await submitInvalidAttempt(ui, candidate, scenario);
       await attachFeedback(testInfo, feedback);
       // Any rejection layer is acceptable. Success/error text alone is not the oracle.
-      await expect.poll(async () => sorted(await store.discover()), {
-        message: `${scenario.id}: invalid input must not add or alter saved products`,
-      }).toEqual(before);
+      try {
+        await expect.poll(async () => sorted(await store.discover()), {
+          message: `${scenario.id}: invalid input must not add or alter saved products`,
+        }).toEqual(before);
+      } finally {
+        await recordProductState(testInfo, 'after-submit', store, ui, { candidate });
+      }
       await ui.expectRow(candidate, scenario.expected.rowCount);
       await ui.open(store.categories.length);
       await ui.expectRow(candidate, scenario.expected.rowCount);

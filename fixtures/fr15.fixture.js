@@ -30,7 +30,7 @@ function sorted(products) {
 }
 
 const test = base.extend({
-  productStore: async ({}, use) => {
+  productStore: async ({}, use, testInfo) => {
     const login = await api('POST', '/api/login', { body: {
       email: process.env.ESHOP_ADMIN_EMAIL || data.setup.adminEmail,
       // Reuse the existing public demo default; do not duplicate credentials in new artifacts.
@@ -94,11 +94,19 @@ const test = base.extend({
           await api('DELETE', `/api/products/${id}`, { token });
         } catch (error) { errors.push(error); }
       }
+      let remaining;
       try {
-        const remaining = sorted(await list());
+        remaining = sorted(await list());
         expect(remaining.filter((p) => owned.has(p.id)), 'No owned product may remain after cleanup').toEqual([]);
         expect(remaining, 'Cleanup must preserve the pre-case product collection').toEqual(baseline);
       } catch (error) { errors.push(error); }
+      await testInfo.attach('product-cleanup', {
+        body: Buffer.from(JSON.stringify({
+          marker, ownedIds: [...owned], remainingOwnedIds: remaining?.filter((p) => owned.has(p.id)).map((p) => p.id),
+          baselinePreserved: remaining ? JSON.stringify(remaining) === JSON.stringify(baseline) : false,
+          success: errors.length === 0,
+        })), contentType: 'application/json',
+      });
       if (errors.length) throw new AggregateError(errors, 'FR15 owned-product cleanup failed');
     }
   },
@@ -123,12 +131,41 @@ async function submitInvalidAttempt(ui, candidate, scenario, id) {
   if (scenario.expected.nameLength > data.rules.nameMax && enteredName !== candidate.name) {
     // A correct maxlength/input guard may reject excess characters before submit.
     // Do not submit a truncated, now-valid name and call its save a defect.
-    expect(enteredName.length, 'The UI must not accept an oversized name').toBeLessThanOrEqual(data.rules.nameMax);
-    return { updates: [], dialogs: [], completion: 'oversized-name-prevented-at-input' };
+    await expect(ui.name).toHaveCount(1);
+    await expect(ui.name).toBeEditable();
+    const limit = await ui.name.evaluate((input) => ({ maxLength: input.maxLength, value: input.value }));
+    if (limit.maxLength < 0 || limit.maxLength > data.rules.nameMax
+      || limit.value !== candidate.name.slice(0, limit.maxLength)) {
+      throw new Error('FR15 input was changed without a verified maxlength guard; investigate automation/UI before classifying');
+    }
+    return { updates: [], dialogs: [], completion: 'oversized-name-prevented-at-input', verifiedLimit: limit.maxLength };
   }
   await expect(ui.name).toHaveValue(candidate.name);
   await expect(ui.price).toHaveValue(String(candidate.price));
   return ui.submit(id);
 }
 
-module.exports = { test, expect, productFields, sorted, attachFeedback, submitInvalidAttempt };
+async function recordProductState(testInfo, stage, store, ui, context = {}) {
+  const state = {
+    observedAt: new Date().toISOString(), stage, ...context,
+    products: sorted(await store.discover()),
+    form: {
+      name: await ui.name.inputValue(), price: await ui.price.inputValue(),
+      category: await ui.category.inputValue(),
+      nameMaxLength: await ui.name.evaluate((input) => input.maxLength),
+    },
+    rows: await ui.table.locator('tbody tr').evaluateAll((rows) => rows.map((row) => ({
+      cells: [...row.querySelectorAll('td')].map((cell) => cell.textContent.trim()),
+      image: row.querySelector('img')?.getAttribute('src'),
+    }))),
+  };
+  await testInfo.attach(`${stage}-state`, { body: Buffer.from(JSON.stringify(state)), contentType: 'application/json' });
+  if (stage === 'before-reload' || stage === 'after-reload') {
+    // The product panel scrolls independently of the document. fullPage alone
+    // misses synthetic A/B below the viewport, so reveal the actual observer row.
+    await ui.row(context.observer || context.saved || context.target).scrollIntoViewIfNeeded();
+  }
+  await testInfo.attach(`${stage}-screenshot`, { body: await ui.page.screenshot({ fullPage: true }), contentType: 'image/png' });
+}
+
+module.exports = { test, expect, productFields, sorted, attachFeedback, submitInvalidAttempt, recordProductState };

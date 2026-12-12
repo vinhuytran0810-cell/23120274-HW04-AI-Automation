@@ -38,6 +38,16 @@ class AdminProductsPage {
     await expect(this.form.getByRole('heading', { name: 'Sửa sản phẩm', exact: true })).toBeVisible();
   }
 
+  nameCell(product) {
+    // Verified headers: image, name, price, actions. Image alt duplicates the name
+    // in accessibility queries, so select the actual text column within the SVG row.
+    return this.row(product).getByRole('cell').nth(1);
+  }
+
+  priceCell(product) {
+    return this.row(product).getByRole('cell').nth(2);
+  }
+
   async fill(input) {
     if (Object.hasOwn(input, 'name')) await this.name.fill(input.name);
     if (Object.hasOwn(input, 'price')) await this.price.fill(String(input.price));
@@ -51,8 +61,8 @@ class AdminProductsPage {
     const row = this.row(product);
     await check(row).toHaveCount(count);
     if (count) {
-      await check(row.getByRole('cell', { name: product.name, exact: true })).toBeVisible();
-      await check(row.getByRole('cell', { name: `${product.price} ₫`, exact: true })).toBeVisible();
+      await check(this.nameCell(product)).toHaveText(product.name);
+      await check(this.priceCell(product)).toHaveText(`${product.price} ₫`);
     }
   }
 

@@ -1734,3 +1734,110 @@ API xác nhận tên dài **256 ký tự** và các giá trị sai vẫn tồn t
 ````
 
 ---
+
+## Interaction 13
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-13 00:16:14 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Bổ sung screenshot evidence cho FR15-BUG-003
+
+Sử dụng $web-automation-testing và $ai-audit-logging.
+
+
+
+Sau khi Human Review, tôi nhận thấy screenshot evidence của FR15-BUG-003 vẫn chưa đầy đủ:
+
+- FR15-003: ảnh before-reload và after-reload chưa hiển thị đúng row sản phẩm cần kiểm tra giá.
+- FR15-014: thiếu ảnh thể hiện trạng thái ban đầu của cả hai sản phẩm A và B trong cùng lượt tái hiện. Các ảnh before-submit cũ có namespace khác với ảnh bổ sung trước/sau reload.
+- Tên sản phẩm chứa UUID dài khiến việc đối chiếu bằng chứng khó đọc.
+
+Tái hiện riêng FR15-003 và FR15-014 trên Chromium để bổ sung bằng chứng.
+
+## 1. FR15-003
+
+Chụp đầy đủ các mốc trong cùng một lượt tái hiện:
+
+- Before edit: hiển thị sản phẩm A với giá ban đầu 125000.
+- Before submit: hiển thị form đã nhập giá mới 225000.
+- After submit, before reload: cuộn đến đúng row A, chứng minh UI vẫn hiển thị giá cũ 125000.
+- After reload: hiển thị đúng row A với giá mới 225000.
+
+Đọc API sau submit để xác nhận giá thực sự đã được cập nhật thành 225000 trước khi reload.
+
+## 2. FR15-014
+
+Chụp đầy đủ các mốc trong cùng một lượt tái hiện:
+
+- Before edit: hiển thị cả A và B với tên khác nhau, giá lần lượt 125000 và 175000.
+- Before submit: hiển thị form sửa tên A và giá mới 135000.
+- After submit, before reload: hiển thị đồng thời A và B, chứng minh tên B bị đổi sai thành tên mới của A và giá A vẫn là 125000.
+- After reload: hiển thị đồng thời A và B, chứng minh giá A đã hiển thị đúng 135000 và tên B trở về giá trị ban đầu.
+
+Đọc API trước và sau thao tác để xác minh A được lưu đúng, B và các sản phẩm khác giữ nguyên.
+
+## 3. Yêu cầu bằng chứng
+
+- Ưu tiên sử dụng dữ liệu và automation hiện tại.
+- Nếu cần dữ liệu riêng dễ đọc cho lượt tái hiện bổ sung, sử dụng tên sản phẩm A/B ngắn gọn, dễ phân biệt, vẫn có định danh riêng phục vụ cleanup. Ghi rõ đây là dữ liệu tái hiện bổ sung, không thay đổi JSON hoặc test cases chính thức.
+- Đảm bảo các ảnh trước/sau của mỗi case thuộc cùng một lượt tái hiện và cùng sản phẩm.
+- Cuộn đến đúng row trước khi chụp ảnh.
+- Mở và kiểm tra trực tiếp từng screenshot sau khi chụp.
+- Lưu observations.json chứa Expected Result, UI state, API state và kết quả cleanup.
+- Giữ nguyên toàn bộ ảnh cũ.
+- Lưu bằng chứng mới trong thư mục FR15-BUG-003 hiện có.
+- Cập nhật FR15-BUG-003.md để dẫn đến bằng chứng mới.
+
+## Giới hạn
+
+- Không sửa source SUT.
+- Không thay đổi automation scripts chính thức, JSON hoặc Expected Result.
+- Không chạy lại toàn bộ matrix FR-15.
+- Không sửa ba HTML reports chính thức.
+- Không cộng lượt tái hiện bổ sung vào 51 lượt thực thi chính thức.
+- Không chỉnh sửa BUG-001 và BUG-002.
+- Không tạo ảnh giả hoặc chỉnh sửa ảnh làm sai lệch bằng chứng.
+- Cleanup toàn bộ dữ liệu synthetic sau khi tái hiện.
+- Không tự commit, push hoặc cập nhật GitHub Issues.
+- Ghi tương tác hiện tại vào ai-audit.md theo định dạng bốn trường đã thống nhất.
+
+Sau khi hoàn thành, liệt kê ảnh mới và kết quả xác minh, rồi dừng để tôi review.
+````
+
+````text
+Kiểm tra bản backup SQLite vừa tạo bằng PRAGMA integrity_check và xác nhận backup chứa đầy đủ 6 sản phẩm, 4 danh mục, người dùng và đơn hàng hiện tại.
+
+Nếu backup hợp lệ, tôi cho phép khởi động backend và reset database để tiếp tục bổ sung evidence FR15-BUG-003.
+
+Giữ nguyên bản backup, không commit hoặc push database lên GitHub. Chỉ thực hiện công việc bổ sung evidence đã yêu cầu, không chạy lại toàn bộ FR-15.
+````
+
+**AI Output:**
+
+````text
+Đã bổ sung và kiểm tra trực tiếp đủ **8 ảnh**, mỗi case giữ cùng sản phẩm trong cả bốn mốc:
+
+| Case | Before edit | Before submit | Sau submit, trước reload | Sau reload |
+|---|---|---|---|---|
+| FR15-003 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-11-39-253Z-5bd50c55/FR15-003-before-edit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-11-39-253Z-5bd50c55/FR15-003-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-11-39-253Z-5bd50c55/FR15-003-after-submit-before-reload.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-11-39-253Z-5bd50c55/FR15-003-after-reload.png) |
+| FR15-014 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-12-41-432Z-7ab200c0/FR15-014-before-edit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-12-41-432Z-7ab200c0/FR15-014-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-12-41-432Z-7ab200c0/FR15-014-after-submit-before-reload.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/clear-ab-evidence-2026-12-12T17-12-41-432Z-7ab200c0/FR15-014-after-reload.png) |
+
+Kết quả xác minh:
+
+- **FR15-003:** API đã lưu `225000` trước reload; đúng row A vẫn hiển thị `125000`, sau reload là `225000`.
+- **FR15-014:** A/B ban đầu có tên khác nhau, giá `125000`/`175000`. Sau submit, UI đổi sai tên B và giữ giá cũ của A; API A đã là `135000`, B và các sản phẩm khác không đổi. Sau reload, A hiển thị `135000`, tên B khôi phục.
+
+Đã cập nhật [FR15-BUG-003.md](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003.md) và [observations.json](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003/reviewed-ab-evidence-2026-12-12T17-12-41-432Z-7ab200c0/observations.json) với Expected Result, UI/API state và cleanup.
+
+Backup có `integrity_check = ok`, đủ **6 sản phẩm, 4 danh mục, 2 người dùng, 0 đơn hàng**, khớp toàn bộ dữ liệu trước startup và vẫn giữ nguyên. Backend đã startup/reset theo quyền bạn cấp; cleanup giữ nguyên năm sản phẩm baseline sau reset.
+
+Ảnh cũ, BUG-001/002, scripts/JSON và ba reports chính thức giữ nguyên; không cộng vào 51 lượt. AI Audit đã ghi đầy đủ prompt/output. Không commit, push hoặc cập nhật Issues.
+
+**PENDING_HUMAN_REVIEW**.
+````
+
+---

@@ -1841,3 +1841,88 @@ Backup có `integrity_check = ok`, đủ **6 sản phẩm, 4 danh mục, 2 ngư�
 ````
 
 ---
+
+## Interaction 14
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-13 00:39:34 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Hoàn tất FR-15
+
+Sử dụng $web-automation-testing và $ai-audit-logging.
+
+
+
+Tôi xác nhận Human Review cuối FR-15 với các quyết định:
+
+- Chấp nhận 17 test cases, JSON test data và Expected Result.
+- Chấp nhận các chỉnh sửa automation sau review.
+- Chấp nhận kết quả chính thức 51 lượt thực thi, gồm 27 Pass, 24 Fail, 0 Skip.
+- Chấp nhận FR15-BUG-001, FR15-BUG-002 và FR15-BUG-003 với severity Major.
+- Chấp nhận screenshot evidence đã được bổ sung sau Human Review.
+- Chấp nhận giới hạn kiểm thử category rỗng/nonexistent qua UI của FR15-013.
+- Chấp nhận ba HTML reports chính thức sau khi kiểm tra MSSV và ISO timestamp.
+
+Các GitHub Issues đã được tạo:
+
+- FR15-BUG-001: [https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/2](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/2)
+- FR15-BUG-002: [https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/3](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/3)
+- FR15-BUG-003: [https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/4](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/4)
+
+## Yêu cầu
+
+1. Kiểm tra các URL Issue tương ứng đúng Bug ID, nội dung và screenshot evidence mới nhất.
+2. Cập nhật Human Review FR-15 thành ACCEPTED theo đúng các quyết định tôi xác nhận.
+3. Cập nhật README.md, docs/workflow/05-fr15.md, docs/reviews/phase-05-fr15.md và ba bug report với URL Issue, trạng thái bug và kết quả Human Review.
+4. Ghi nhận các thiếu sót AI thực tế để phục vụ AI Critique cuối bài:
+   - Locator cell bị trùng accessible name, gây lỗi automation trong lượt chạy đầu.
+   - Screenshot ban đầu chưa hiển thị đúng sản phẩm cần chứng minh.
+   - Evidence FR15-BUG-003 thiếu trạng thái trước chỉnh sửa và chưa đủ rõ để đối chiếu.
+   - Người dùng đã review và yêu cầu bổ sung bằng chứng.
+5. Giữ nguyên kết quả chính thức 51 lượt. Không cộng các lượt tái hiện bổ sung evidence vào kết quả chính thức.
+6. Kiểm tra đủ deliverables FR-15 và các đường dẫn evidence/report.
+7. Cập nhật tiến độ tổng thể:
+   - FR-04: 14 cases, 42 lượt, 18 Pass, 24 Fail, 1 bug.
+   - FR-15: 17 cases, 51 lượt, 27 Pass, 24 Fail, 3 bugs.
+   - Tổng: 31 cases, 93 lượt, 45 Pass, 48 Fail, 4 bugs, 6 HTML reports chính thức.
+   - 6 commit test scripts hợp lệ.
+8. Ghi tương tác hiện tại vào docs/audit/ai-audit.md theo đúng bốn trường và quy tắc ghi phản hồi cuối trước khi gửi đã thống nhất.
+
+## Giới hạn
+
+- Không chạy lại test.
+- Không chụp thêm screenshot.
+- Không sửa automation scripts, JSON hoặc HTML reports.
+- Không sửa source SUT.
+- Không tạo GitHub Issue mới.
+- Không đánh dấu bug đã được sửa.
+- Không tạo thêm tài liệu không cần thiết.
+- Không tự commit hoặc push.
+- Chưa triển khai FR-10.
+
+Hoàn tất FR-15, trả lời ngắn gọn các file đã cập nhật và những vấn đề còn thiếu nếu có.
+````
+
+**AI Output:**
+
+````text
+FR-15 đã hoàn tất, Human Review **ACCEPTED**. Issues [#2](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/2), [#3](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/3), [#4](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/4) đúng nội dung và 26 ảnh evidence mới nhất, đều **Open – chưa sửa**.
+
+Đã cập nhật **7 file**:
+
+- `README.md`
+- `docs/workflow/05-fr15.md`
+- `docs/reviews/phase-05-fr15.md`
+- `docs/bugs/FR15-BUG-001.md`, `FR15-BUG-002.md`, `FR15-BUG-003.md`
+- `docs/audit/ai-audit.md` — đầy đủ prompt/output.
+
+Tổng hiện tại: **31 cases, 93 lượt, 45 Pass, 48 Fail, 4 bugs, 6 HTML reports chính thức và 6 commit test scripts hợp lệ**.
+
+Không thiếu deliverable FR-15 trong phạm vi đã xác nhận. Không chạy lại test, chụp thêm ảnh, sửa artifacts kiểm thử, commit/push hoặc triển khai FR-10.
+````
+
+---

@@ -2,6 +2,10 @@ const { test, expect } = require('../../fixtures/fr04.fixture');
 const data = require('../../test-data/fr04-profile.json');
 const { ProfilePage } = require('../../pages/ProfilePage');
 
+// Login responses contain JWT/password fields. Keep network traces out of the
+// public feature reports; retain actual UI screenshots and selected JSON evidence.
+test.use({ trace: 'off' });
+
 test.describe('FR-04 – Personal Profile Management', () => {
   for (const scenario of data.cases) {
     if (scenario.action === 'anonymous') {
@@ -31,28 +35,38 @@ test.describe('FR-04 – Personal Profile Management', () => {
       const observer = scenario.action === 'submit-with-observer'
         ? await accountFactory(data.setup.observerProfile) : null;
       await profile.fill(scenario.input);
-      const feedback = await profile.submitAndAcceptAlert();
-      expect(feedback.type).toBe('alert');
+      const feedback = await test.step('Submit profile through the Web UI', () => profile.submitAndCollectFeedback());
       await testInfo.attach('profile-feedback', {
         body: Buffer.from(JSON.stringify(feedback)), contentType: 'application/json',
       });
 
       const expectedProfile = scenario.expected.profile === '$BASELINE'
         ? data.setup.profile : scenario.expected.profile;
+      let actualProfile;
       const readSaved = async () => {
         const saved = await account.readProfile();
-        return { name: saved.name, phone: saved.phone, shipping_address: saved.shipping_address };
+        actualProfile = { name: saved.name, phone: saved.phone, shipping_address: saved.shipping_address };
+        return actualProfile;
       };
-      // Independent invariants must not disappear behind a primary save failure.
+      try {
+        await expect.poll(readSaved, { message: `${scenario.id}: persisted profile must follow SRS` }).toEqual(expectedProfile);
+      } finally {
+        await testInfo.attach('profile-persistence', {
+          body: Buffer.from(JSON.stringify({ caseId: scenario.id, expected: expectedProfile, actual: actualProfile })),
+          contentType: 'application/json',
+        });
+      }
+      // Only evaluate post-update invariants after the own-profile save matched.
       if (observer) {
+        expect(feedback.updates.some((update) => update.status >= 200 && update.status < 300), 'Own update must complete successfully before ownership invariant').toBe(true);
         const expectedObserver = scenario.expected.observerProfile === '$OBSERVER_BASELINE'
           ? observer.baseline : scenario.expected.observerProfile;
-        expect.soft(await observer.readProfile(), 'Updating A must not change B').toEqual(expectedObserver);
+        expect(await observer.readProfile(), 'Updating A must not change B').toEqual(expectedObserver);
       }
       if (scenario.action === 'submit-check-role') {
-        expect.soft((await account.readProfile()).role).toBe(scenario.expected.role);
+        expect(feedback.updates.some((update) => update.status >= 200 && update.status < 300), 'Own update must complete successfully before role invariant').toBe(true);
+        expect((await account.readProfile()).role).toBe(scenario.expected.role);
       }
-      await expect.poll(readSaved, { message: `${scenario.id}: persisted profile must follow SRS` }).toEqual(expectedProfile);
       await profile.page.reload();
       await profile.expectValues(expectedProfile, account.email);
     });

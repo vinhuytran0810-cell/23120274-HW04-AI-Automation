@@ -33,15 +33,47 @@ class ProfilePage {
     if (Object.hasOwn(input, 'shipping_address')) await this.address.fill(input.shipping_address);
   }
 
-  async submitAndAcceptAlert() {
-    // Accept within the event callback, before waiting for click to finish.
-    const feedback = this.page.waitForEvent('dialog').then(async (dialog) => {
-      const result = { type: dialog.type(), message: dialog.message() };
-      await dialog.accept();
-      return result;
-    });
-    const [, result] = await Promise.all([this.updateButton.click(), feedback]);
-    return result;
+  async submitAndCollectFeedback() {
+    const dialogs = [];
+    const dialogTasks = [];
+    const requests = [];
+    const updates = [];
+    const onDialog = (dialog) => {
+      dialogs.push({ type: dialog.type(), message: dialog.message() });
+      const accepted = dialog.accept();
+      accepted.catch(() => {}); // The original promise is awaited below.
+      dialogTasks.push(accepted);
+    };
+    const onRequest = (request) => {
+      if (request.method() === 'PUT' && new URL(request.url()).pathname === '/api/users/me') {
+        requests.push(request);
+      }
+    };
+    this.page.on('dialog', onDialog);
+    this.page.on('request', onRequest);
+    try {
+      await this.updateButton.click();
+      // Profile.jsx:40-59 either returns synchronously on validation, or starts
+      // axios.put before its first await. A browser-task barrier drains that
+      // handler/microtasks; it is not a sleep or an alert requirement.
+      await this.page.evaluate(() => undefined);
+      let cursor = 0;
+      do {
+        while (cursor < requests.length) {
+          const response = await requests[cursor++].response();
+          if (!response) throw new Error('Profile PUT failed before receiving a response');
+          const error = await response.finished();
+          if (error) throw error;
+          updates.push({ method: 'PUT', path: '/api/users/me', status: response.status() });
+        }
+        await this.page.evaluate(() => undefined);
+      } while (cursor < requests.length);
+      await Promise.all(dialogTasks);
+      return { dialogs, updates, completion: updates.length ? 'put-finished' : 'client-handler-returned' };
+    } finally {
+      this.page.off('dialog', onDialog);
+      this.page.off('request', onRequest);
+    }
   }
 
   async expectValues(profile, email) {

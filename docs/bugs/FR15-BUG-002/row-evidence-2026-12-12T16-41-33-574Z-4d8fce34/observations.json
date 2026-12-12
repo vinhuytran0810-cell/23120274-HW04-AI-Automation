@@ -1,0 +1,597 @@
+{
+  "runId": "2026-12-12T16-41-33-574Z-4d8fce34",
+  "startedAt": "2026-12-12T16:41:33.574Z",
+  "scope": "Six Chromium evidence reproductions only; excluded from official 51 executions",
+  "cases": [
+    {
+      "id": "FR15-008",
+      "bugId": "FR15-BUG-002",
+      "startedAt": "2026-12-12T16:41:39.284Z",
+      "input": {
+        "name": "FR15 empty price $KEY",
+        "price": "",
+        "category": "primary"
+      },
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu.",
+      "marker": "HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08",
+      "targetBefore": null,
+      "observer": null,
+      "candidate": {
+        "name": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+        "price": "",
+        "description": "HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "beforeSubmit": {
+        "observedAt": "2026-12-12T16:41:39.620Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-before-submit.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 304,
+          "y": 294,
+          "width": 616,
+          "height": 42
+        },
+        "form": {
+          "name": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+          "price": "",
+          "nameMaxLength": -1
+        }
+      },
+      "feedback": {
+        "updates": [
+          {
+            "method": "POST",
+            "path": "/api/products",
+            "status": 200
+          }
+        ],
+        "dialogs": []
+      },
+      "persistedAfterSave": {
+        "id": 10,
+        "name": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+        "price": "",
+        "description": "HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "afterSubmitRow": {
+        "observedAt": "2026-12-12T16:41:39.796Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-submit-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 10,
+        "uiRowName": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+        "uiRowPrice": "₫",
+        "persisted": {
+          "id": 10,
+          "name": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+          "price": "",
+          "description": "HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 113
+      },
+      "afterReloadRow": {
+        "observedAt": "2026-12-12T16:41:39.995Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-reload-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 10,
+        "uiRowName": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+        "uiRowPrice": "₫",
+        "persisted": {
+          "id": 10,
+          "name": "FR15 empty price HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6",
+          "price": "",
+          "description": "HW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-ac400009-4938-4a68-93c3-8838b33bfb08-1b1f6d44-c231-45db-a4bb-90f93fe4c0e6%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 113
+      },
+      "outcome": "SUT_MISMATCH_REPRODUCED; evidence supplement, not a passing business test",
+      "cleanup": {
+        "success": true,
+        "ownedIds": [
+          10
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true
+      },
+      "endedAt": "2026-12-12T16:41:40.057Z",
+      "visualReview": {
+        "reviewer": "Codex AI, not Human Review",
+        "reviewedAt": "2026-12-12T16:43:35.189778+00:00",
+        "imagesOpenedIndividually": [
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-before-submit.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-submit-row.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-reload-row.png"
+        ],
+        "targetRowAndPriceVisible": true,
+        "notes": "Input shown before submit; exact target row shown after save and after reload."
+      }
+    },
+    {
+      "id": "FR15-009",
+      "bugId": "FR15-BUG-002",
+      "startedAt": "2026-12-12T16:41:40.064Z",
+      "input": {
+        "name": "FR15 zero price $KEY",
+        "price": "0",
+        "category": "primary"
+      },
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu.",
+      "marker": "HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6",
+      "targetBefore": null,
+      "observer": null,
+      "candidate": {
+        "name": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+        "price": "0",
+        "description": "HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "beforeSubmit": {
+        "observedAt": "2026-12-12T16:41:40.373Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-before-submit.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 304,
+          "y": 294,
+          "width": 616,
+          "height": 42
+        },
+        "form": {
+          "name": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+          "price": "0",
+          "nameMaxLength": -1
+        }
+      },
+      "feedback": {
+        "updates": [
+          {
+            "method": "POST",
+            "path": "/api/products",
+            "status": 200
+          }
+        ],
+        "dialogs": []
+      },
+      "persistedAfterSave": {
+        "id": 11,
+        "name": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+        "price": 0,
+        "description": "HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "afterSubmitRow": {
+        "observedAt": "2026-12-12T16:41:40.581Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-submit-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 11,
+        "uiRowName": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+        "uiRowPrice": "0 ₫",
+        "persisted": {
+          "id": 11,
+          "name": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+          "price": 0,
+          "description": "HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 112
+      },
+      "afterReloadRow": {
+        "observedAt": "2026-12-12T16:41:40.777Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-reload-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 11,
+        "uiRowName": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+        "uiRowPrice": "0 ₫",
+        "persisted": {
+          "id": 11,
+          "name": "FR15 zero price HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e",
+          "price": 0,
+          "description": "HW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-d957420a-8df1-4212-89c9-b0c39102a2b6-808b0e55-d089-4eaf-89fc-090c191fa97e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 112
+      },
+      "outcome": "SUT_MISMATCH_REPRODUCED; evidence supplement, not a passing business test",
+      "cleanup": {
+        "success": true,
+        "ownedIds": [
+          11
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true
+      },
+      "endedAt": "2026-12-12T16:41:40.839Z",
+      "visualReview": {
+        "reviewer": "Codex AI, not Human Review",
+        "reviewedAt": "2026-12-12T16:43:35.189778+00:00",
+        "imagesOpenedIndividually": [
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-before-submit.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-submit-row.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-reload-row.png"
+        ],
+        "targetRowAndPriceVisible": true,
+        "notes": "Input shown before submit; exact target row shown after save and after reload."
+      }
+    },
+    {
+      "id": "FR15-010",
+      "bugId": "FR15-BUG-002",
+      "startedAt": "2026-12-12T16:41:40.844Z",
+      "input": {
+        "name": "FR15 negative price $KEY",
+        "price": "-1",
+        "category": "primary"
+      },
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu.",
+      "marker": "HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63",
+      "targetBefore": null,
+      "observer": null,
+      "candidate": {
+        "name": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+        "price": "-1",
+        "description": "HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "beforeSubmit": {
+        "observedAt": "2026-12-12T16:41:41.186Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-before-submit.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 304,
+          "y": 294,
+          "width": 616,
+          "height": 42
+        },
+        "form": {
+          "name": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+          "price": "-1",
+          "nameMaxLength": -1
+        }
+      },
+      "feedback": {
+        "updates": [
+          {
+            "method": "POST",
+            "path": "/api/products",
+            "status": 200
+          }
+        ],
+        "dialogs": []
+      },
+      "persistedAfterSave": {
+        "id": 12,
+        "name": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+        "price": -1,
+        "description": "HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "afterSubmitRow": {
+        "observedAt": "2026-12-12T16:41:41.361Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-submit-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 12,
+        "uiRowName": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+        "uiRowPrice": "-1 ₫",
+        "persisted": {
+          "id": 12,
+          "name": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+          "price": -1,
+          "description": "HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 116
+      },
+      "afterReloadRow": {
+        "observedAt": "2026-12-12T16:41:41.560Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-reload-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 994.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 12,
+        "uiRowName": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+        "uiRowPrice": "-1 ₫",
+        "persisted": {
+          "id": 12,
+          "name": "FR15 negative price HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267",
+          "price": -1,
+          "description": "HW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-f5450ab0-a9c6-4b02-8ab7-281a39223d63-7fe697f0-1bb7-44ed-b0fa-13d55949f267%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 116
+      },
+      "outcome": "SUT_MISMATCH_REPRODUCED; evidence supplement, not a passing business test",
+      "cleanup": {
+        "success": true,
+        "ownedIds": [
+          12
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true
+      },
+      "endedAt": "2026-12-12T16:41:41.623Z",
+      "visualReview": {
+        "reviewer": "Codex AI, not Human Review",
+        "reviewedAt": "2026-12-12T16:43:35.189778+00:00",
+        "imagesOpenedIndividually": [
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-before-submit.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-submit-row.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-reload-row.png"
+        ],
+        "targetRowAndPriceVisible": true,
+        "notes": "Input shown before submit; exact target row shown after save and after reload."
+      }
+    },
+    {
+      "id": "FR15-016",
+      "bugId": "FR15-BUG-002",
+      "startedAt": "2026-12-12T16:41:41.630Z",
+      "input": {
+        "price": "0"
+      },
+      "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên.",
+      "marker": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010",
+      "targetBefore": {
+        "id": 13,
+        "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+        "price": 125000,
+        "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "observer": {
+        "id": 14,
+        "name": "FR15 observer HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-b1fb2c97-d515-4c53-ab3e-aacffb811037",
+        "price": 175000,
+        "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-b1fb2c97-d515-4c53-ab3e-aacffb811037 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-b1fb2c97-d515-4c53-ab3e-aacffb811037%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 2
+      },
+      "candidate": {
+        "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+        "price": "0",
+        "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "beforeSubmit": {
+        "observedAt": "2026-12-12T16:41:41.986Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-before-submit.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 304,
+          "y": 101,
+          "width": 616,
+          "height": 42
+        },
+        "form": {
+          "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+          "price": "0",
+          "nameMaxLength": -1
+        }
+      },
+      "feedback": {
+        "updates": [
+          {
+            "method": "PUT",
+            "path": "/api/products/13",
+            "status": 200
+          }
+        ],
+        "dialogs": [
+          {
+            "type": "alert",
+            "message": "Cập nhật thành công!"
+          }
+        ]
+      },
+      "persistedAfterSave": {
+        "id": 13,
+        "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+        "price": 0,
+        "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712 baseline description",
+        "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712%3C%2Ftitle%3E%3C%2Fsvg%3E",
+        "category_id": 1
+      },
+      "afterSubmitRow": {
+        "observedAt": "2026-12-12T16:41:42.144Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-submit-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 921.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 13,
+        "uiRowName": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+        "uiRowPrice": "125000 ₫",
+        "persisted": {
+          "id": 13,
+          "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+          "price": 0,
+          "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 110
+      },
+      "afterReloadRow": {
+        "observedAt": "2026-12-12T16:41:42.353Z",
+        "image": "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-reload-row.png",
+        "viewport": {
+          "width": 1600,
+          "height": 1100
+        },
+        "boundingBox": {
+          "x": 288,
+          "y": 921.5,
+          "width": 1280,
+          "height": 73
+        },
+        "form": {
+          "name": "",
+          "price": "",
+          "nameMaxLength": -1
+        },
+        "productId": 13,
+        "uiRowName": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+        "uiRowPrice": "0 ₫",
+        "persisted": {
+          "id": 13,
+          "name": "FR15 baseline HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712",
+          "price": 0,
+          "description": "HW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712 baseline description",
+          "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ROW-EVIDENCE-aee5997c-f01f-48f4-b810-64dee3a2b010-40aa8702-8810-496b-86bc-24917bf54712%3C%2Ftitle%3E%3C%2Fsvg%3E",
+          "category_id": 1
+        },
+        "persistedNameLength": 110
+      },
+      "outcome": "SUT_MISMATCH_REPRODUCED; evidence supplement, not a passing business test",
+      "cleanup": {
+        "success": true,
+        "ownedIds": [
+          13,
+          14
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true
+      },
+      "endedAt": "2026-12-12T16:41:42.425Z",
+      "visualReview": {
+        "reviewer": "Codex AI, not Human Review",
+        "reviewedAt": "2026-12-12T16:43:35.189778+00:00",
+        "imagesOpenedIndividually": [
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-before-submit.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-submit-row.png",
+          "docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-reload-row.png"
+        ],
+        "targetRowAndPriceVisible": true,
+        "notes": "FR15-016 after-submit shows the actual stale UI price 125000; API is 0, and after-reload row visibly shows 0."
+      }
+    }
+  ],
+  "browser": {
+    "name": "chromium",
+    "version": "160.0.8195.19"
+  },
+  "endedAt": "2026-12-12T16:41:42.431Z",
+  "baselinePreserved": true,
+  "officialResultsIncluded": false,
+  "imagesEdited": false
+}

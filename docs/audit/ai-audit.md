@@ -1637,3 +1637,100 @@ Không còn sản phẩm synthetic. JSON, FR-04 và code SUT giữ nguyên. Khô
 Commit đề xuất: `test(fr15): fix product cell locators and retain save reload evidence`.
 ````
 
+
+## Interaction 12
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 23:44:46 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Bổ sung screenshot evidence cho FR-15
+
+Sử dụng $web-automation-testing và $ai-audit-logging.
+
+
+
+Tôi đã Human Review screenshot evidence của FR15-BUG-001 và FR15-BUG-002 và nhận thấy các ảnh after-submit hiện tại chưa đủ thuyết phục.
+
+
+
+Ảnh chỉ thể hiện form đã reset, không nhìn thấy sản phẩm không hợp lệ vừa được lưu trong bảng sản phẩm.
+
+## Yêu cầu
+
+Tái hiện riêng các test cases:
+
+- FR15-007: Thêm tên 256 ký tự.
+- FR15-017: Sửa tên thành 256 ký tự.
+- FR15-008: Thêm với giá rỗng.
+- FR15-009: Thêm với giá 0.
+- FR15-010: Thêm với giá -1.
+- FR15-016: Sửa giá thành 0.
+
+Chỉ cần tái hiện trên Chromium để bổ sung bằng chứng.
+
+
+
+Đối với mỗi case:
+
+1. Chụp ảnh trước submit thể hiện input không hợp lệ.
+2. Thực hiện thao tác lưu qua Admin Web UI.
+3. Xác minh dữ liệu thực sự được lưu.
+4. Cuộn bảng sản phẩm đến đúng row vừa thêm hoặc vừa sửa.
+5. Chụp screenshot thể hiện rõ sản phẩm và giá trị không hợp lệ trong danh sách.
+6. Reload trang, tìm lại sản phẩm và chụp screenshot chứng minh dữ liệu không hợp lệ vẫn tồn tại.
+7. Đối với tên 256 ký tự, bổ sung bằng chứng assertion hoặc dữ liệu thực tế xác nhận độ dài tên vì screenshot UI khó thể hiện chính xác số ký tự.
+8. Cleanup dữ liệu synthetic sau khi hoàn thành.
+
+Lưu ảnh bổ sung vào thư mục bug tương ứng hiện có trong docs/bugs/.
+
+
+
+Giữ nguyên ảnh gốc và cập nhật bug report Markdown để liên kết bằng chứng mới.
+
+
+
+Kiểm tra trực tiếp từng ảnh sau khi chụp để bảo đảm sản phẩm cần chứng minh thực sự xuất hiện trong khung hình.
+
+## Giới hạn
+
+- Không sửa source EShop.
+- Không thay đổi 17 test cases hoặc Expected Result.
+- Không chạy lại toàn bộ matrix.
+- Không ghi đè ba HTML reports chính thức.
+- Không cộng lượt chạy bổ sung evidence vào kết quả chính thức 51 lượt.
+- Không chỉnh sửa FR15-BUG-003.
+- Không tạo screenshot giả hoặc chỉnh sửa ảnh để làm sai lệch bằng chứng.
+- Không tự commit, push hoặc cập nhật GitHub Issues.
+- Ghi thêm tương tác vào ai-audit.md theo đúng bốn trường đã thống nhất.
+
+Hoàn thành việc bổ sung bằng chứng, liệt kê đường dẫn ảnh mới và dừng để tôi review.
+````
+
+**AI Output:**
+
+````text
+Đã bổ sung và mở kiểm tra trực tiếp **18 ảnh** trên Chromium:
+
+| Case | Trước submit | Row sau submit | Row sau reload |
+|---|---|---|---|
+| FR15-007 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-007-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-007-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-007-after-reload-row.png) |
+| FR15-017 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-017-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-017-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-017-after-reload-row.png) |
+| FR15-008 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-008-after-reload-row.png) |
+| FR15-009 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-009-after-reload-row.png) |
+| FR15-010 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-010-after-reload-row.png) |
+| FR15-016 | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-before-submit.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-submit-row.png) | [Ảnh](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002/row-evidence-2026-12-12T16-41-33-574Z-4d8fce34/FR15-016-after-reload-row.png) |
+
+API xác nhận tên dài **256 ký tự** và các giá trị sai vẫn tồn tại sau reload; dữ liệu chi tiết đã được liên kết trong hai bug report.
+
+**Riêng FR15-016:** sau submit, API đã lưu `0` nhưng UI còn hiển thị `125000`; ảnh sau reload thể hiện đúng row giá `0`. Bằng chứng giữ nguyên sự khác biệt này.
+
+Đã cập nhật FR15-BUG-001/002 và AI Audit với đầy đủ output; cleanup xong toàn bộ sản phẩm synthetic của lượt này. Ảnh gốc, FR15-BUG-003 và kết quả chính thức **51 lượt** giữ nguyên. Không commit, push hoặc cập nhật Issues.
+
+**PENDING_HUMAN_REVIEW**.
+````
+
+---

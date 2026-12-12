@@ -1,0 +1,182 @@
+# Hoàn tất FR-04 và chuẩn hóa AI Audit Report
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Chỉ hoàn thiện FR-04 và chuẩn hóa AI Audit Report. Chưa triển khai FR-15 hoặc FR-10.
+
+## Bước 1 – Cập nhật thông tin GitHub
+
+Repository:
+
+
+
+[https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation)
+
+
+
+GitHub Issue FR04-BUG-001:
+
+
+
+[https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1)
+
+
+
+Issue đã được tạo với bốn screenshot evidence.
+
+
+
+Cập nhật URL repository và Issue vào README.md, docs/workflow/04-fr04.md và docs/bugs/FR04-BUG-001.md tại những vị trí phù hợp.
+
+
+
+Giữ trạng thái bug đã tái hiện và đã báo cáo trên GitHub. Không đánh dấu bug đã được sửa.
+
+## Bước 2 – Hoàn tất Human Review FR-04
+
+Tôi xác nhận các quyết định review sau khi gửi prompt này:
+
+- Chấp nhận 14 test cases và automation scripts hiện tại.
+- Chấp nhận kết quả 42 lượt thực thi, gồm 18 Pass và 24 Fail.
+- Chấp nhận FR04-BUG-001 với severity Major.
+- Bốn screenshot trước submit và sau reload của FR04-002, FR04-006 phù hợp với kết quả kiểm thử.
+- Chấp nhận những chỉnh sửa automation sau review.
+- Ghi nhận FR04-013 và FR04-014 chưa xác minh được invariant sau cập nhật thành công.
+
+Cập nhật record Human Review hiện có, báo cáo FR-04, bug report và README.md.
+
+
+
+Phân biệt Human Review, AI Self-review và các nhận xét do ChatGPT hỗ trợ.
+
+
+
+Không tự bổ sung quyết định Human Review ngoài nội dung tôi xác nhận.
+
+## Bước 3 – Tổng hợp AI Audit Report
+
+Hiện tại AI Audit đang được lưu thành nhiều file Markdown riêng theo từng phase.
+
+
+
+Tổng hợp toàn bộ bản ghi hiện có vào một file duy nhất:
+
+
+
+docs/audit/ai-audit.md
+
+
+
+Sử dụng lời khai báo:
+
+
+
+"I use AI tools for the following tasks."
+
+
+
+Mỗi tương tác được trình bày theo cấu trúc Markdown sau:
+
+## Interaction 01
+
+**AI Tool Name:** Tên công cụ AI thực tế.
+
+
+
+**Date and Time:** Thời gian tương tác thực tế.
+
+
+
+**User Prompt:**
+
+
+
+Nội dung prompt nguyên bản.
+
+
+
+**AI Output:**
+
+
+
+Nội dung phản hồi thực tế.
+
+---
+
+Yêu cầu:
+
+- Không sử dụng bảng Markdown.
+- Mỗi tương tác chỉ có đúng bốn trường thông tin trên.
+- Tổng hợp đầy đủ các tương tác hiện có, không tạo bản ghi trùng lặp.
+- Sắp xếp theo thời gian nếu có đủ thông tin.
+- Ưu tiên lưu trực tiếp nội dung prompt và output trong ai-audit.md.
+- Không tự tóm tắt hoặc rút gọn nội dung rồi coi đó là bản ghi nguyên bản.
+- Không bịa timestamp, prompt hoặc output bị thiếu.
+- Đánh dấu rõ nội dung chưa đầy đủ để tôi bổ sung từ lịch sử chat.
+
+Sau khi xác minh việc tổng hợp không làm mất dữ liệu, loại bỏ các file báo cáo audit riêng theo phase đã được thay thế.
+
+
+
+Giữ nguyên bản ghi gốc, snapshot và bằng chứng trong captures/.
+
+
+
+Cập nhật các liên kết đang trỏ tới những file audit riêng đã được thay thế.
+
+## Bước 4 – Cập nhật Agent Skill ghi AI Audit
+
+Cập nhật các file:
+
+- .agents/skills/ai-audit-logging/SKILL.md
+- Template audit hiện có.
+- Các quy định liên quan trong AGENTS.md.
+
+Áp dụng chính xác các quy tắc sau:
+
+1. Chỉ sử dụng docs/audit/ai-audit.md làm file AI Audit Report chính.
+2. Sau mỗi tương tác, ghi thêm một mục Interaction mới vào cuối file.
+3. Mỗi mục chỉ gồm AI Tool Name, Date and Time, User Prompt và AI Output.
+4. Không sử dụng bảng.
+5. Không tạo thêm file báo cáo audit riêng cho từng phase.
+6. Không ghi đè hoặc xóa các tương tác trước đó.
+7. Ghi nội dung prompt và output thực tế, không thay bằng bản tóm tắt.
+8. Nếu chưa thể truy cập đầy đủ output hoặc timestamp, ghi rõ phần còn thiếu để người dùng bổ sung từ lịch sử chat.
+9. Không gộp Human Review hoặc AI Critique vào AI Audit Report.
+
+Chỉ chỉnh sửa Skill AI Audit theo các quy tắc trên. Không thiết kế lại Skill automation.
+
+
+
+Ghi nhận cả tương tác hiện tại vào ai-audit.md bằng thông tin thực tế có thể truy cập.
+
+## Bước 5 – Kiểm tra hoàn tất FR-04
+
+Kiểm tra các nội dung:
+
+- 14 automated test cases.
+- External JSON test data.
+- Automation scripts và assertion patterns.
+- 42 lượt thực thi trên ba browser.
+- Ba HTML reports có MSSV và ISO timestamp.
+- Bug report, GitHub Issue và screenshot evidence.
+- Human Review và các chỉnh sửa automation.
+- AI Audit Report đã được tổng hợp đúng định dạng.
+
+Nếu thiếu nội dung nào, báo lại cụ thể.
+
+## Giới hạn
+
+- Không chạy lại FR-04.
+- Không sửa automation scripts FR-04.
+- Không sửa HTML reports hoặc kết quả kiểm thử.
+- Không sửa source EShop.
+- Không tạo thêm GitHub Issue.
+- Không tự commit hoặc push.
+- Không triển khai FR-15 hoặc FR-10.
+- Không bổ sung công việc ngoài phạm vi trên.
+
+Sau khi hoàn thành, liệt kê các file đã tạo, sửa hoặc loại bỏ; báo cáo những thông tin AI Audit còn thiếu và dừng lại để tôi kiểm tra.

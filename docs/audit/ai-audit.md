@@ -1,0 +1,1237 @@
+# AI Audit Report
+
+I use AI tools for the following tasks.
+
+Thời gian được ghi nhận trong quá trình tương tác (UTC+7).
+
+## Interaction 01
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 11:35:14 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 01 – Repository Bootstrap and Agent Skill Development
+
+## Context
+
+I am completing HW04 – AI Automation Testing, an individual Software Testing assignment.
+
+Student ID: 23120274
+Working directory: E:\KiemThu\HW04
+System Under Test: EShop
+SUT repository: https://github.com/ttbhanh/eshop-sut
+
+The assignment specification is provided in the HW04 PDF under docs/input/ if available.
+
+The planned technology stack is JavaScript, Node.js, Playwright Test, JSON test data, and Playwright HTML Reporter.
+
+## Objective
+
+Establish a clean, maintainable repository foundation and create reusable Agent Skills before implementing any automation tests.
+
+This phase is limited to repository initialization, skill development, documentation conventions, and workflow planning.
+
+## Assignment constraints
+
+The future implementation must satisfy the following requirements:
+
+- Automate the same three web features selected in HW02, one from each of Pools A, B, and C.
+- At least 12 automated test cases per feature.
+- External JSON or CSV test data.
+- At least three distinct assertion patterns.
+- Each feature must execute on Chromium, Firefox, and WebKit.
+- At least nine feature-browser HTML reports.
+- Each HTML report must visibly display "Run by: 23120274" and a real ISO execution timestamp.
+- Genuine SUT defects must be documented with screenshots and GitHub Issues.
+- At least eight meaningful Git commits modifying actual test scripts.
+- Mandatory AI Audit Report, Human Review, gap analysis, and a 200–300-word AI Critique.
+- An unlisted Vietnamese-narrated demonstration video.
+- No fabricated execution results, timestamps, defects, screenshots, human decisions, or audit records.
+
+## Task 1 – Inspect the workspace
+
+Inspect the current working directory.
+
+Identify:
+
+- Existing files and folders.
+- Current Git status.
+- Installed Node.js and npm versions.
+- Whether the assignment PDF is available.
+- Whether an existing SUT or HW02 test case file is present.
+
+Do not install packages, clone the SUT, or modify unrelated files during this inspection.
+
+If some input files are unavailable, document the missing inputs and continue with the independent bootstrap tasks.
+
+## Task 2 – Initialize the repository structure
+
+Create a minimal repository structure supporting:
+
+- Reusable Agent Skills.
+- Automation test scripts.
+- External test data.
+- Page objects and fixtures.
+- Execution helpers.
+- Browser-specific HTML reports.
+- Test evidence.
+- Workflow documentation.
+- AI audit and human review records.
+- Final submission documents.
+
+Create AGENTS.md, README.md, .gitignore, and necessary directory placeholders.
+
+Do not create fake automation tests, empty test files solely for future commit counting, or dummy HTML reports.
+
+Do not introduce unnecessary frameworks, CI/CD configurations, or dependencies.
+
+## Task 3 – Create the web-automation-testing skill
+
+Create the skill under:
+
+.agents/skills/web-automation-testing/SKILL.md
+
+Use valid Agent Skill frontmatter and a clear, reusable description.
+
+The skill must guide an agent through these stages:
+
+1. Inspect requirements and existing test cases.
+2. Analyze actual SUT source code and relevant web interfaces.
+3. Identify business rules, dependencies, preconditions, and observable expected results.
+4. Map existing test cases to automation scenarios without silently changing their intent.
+5. Prepare external JSON or CSV test data.
+6. Design stable selectors and reusable page interactions.
+7. Generate data-driven Playwright test scripts.
+8. Apply meaningful assertion patterns.
+9. Perform static review and identify gaps.
+10. Request actual human review before marking reviewed work as accepted.
+11. Execute tests on the required browsers.
+12. Classify failures as SUT defects, automation defects, test-data problems, environmental problems, or unresolved failures.
+13. Generate genuine execution evidence and reports.
+14. Maintain traceability between requirements, test cases, scripts, results, defects, and review decisions.
+
+Include clear entry conditions, required inputs, expected outputs, quality gates, and stopping conditions.
+
+The skill must prohibit:
+
+- Inventing business rules.
+- Weakening assertions to force passing results.
+- Silently replacing expected results with actual behavior.
+- Using arbitrary fixed waits without justification.
+- Generating fake execution evidence.
+- Treating AI self-review as human review.
+
+Keep the core SKILL.md concise. Place detailed checklists, report templates, and supporting guidance in references or assets directories where appropriate.
+
+The core automation skill must be reusable for other web testing assignments and must not hardcode EShop-specific business rules.
+
+## Task 4 – Create the ai-audit-logging skill
+
+Create the skill under:
+
+.agents/skills/ai-audit-logging/SKILL.md
+
+The skill must support recording:
+
+- AI tool name.
+- Actual interaction date and time.
+- Exact user prompt.
+- Actual AI output.
+- Modified files.
+- Decisions made by AI.
+- Known limitations and unresolved assumptions.
+- Human feedback and corrections when actually provided.
+- Relevant evidence references.
+
+Create an audit-entry template and a human-review template.
+
+Clearly distinguish AI self-review from actual human review.
+
+If human feedback is not available, use PENDING_HUMAN_REVIEW.
+
+Do not claim access to historical conversation logs that are not available in the current environment.
+
+If full AI output cannot be captured automatically, document the limitation and specify a manual capture procedure.
+
+Record the current interaction using the information actually available.
+
+## Task 5 – Create repository-level instructions
+
+In AGENTS.md, define:
+
+- Assignment constraints.
+- Skill invocation rules.
+- Phase-based workflow.
+- Documentation conventions.
+- Git commit conventions.
+- Evidence integrity rules.
+- Human review requirements.
+- Scope control.
+- Rules for handling unavailable information.
+
+Do not allow the agent to proceed to later phases automatically.
+
+## Task 6 – Produce the bootstrap report
+
+Create:
+
+docs/workflow/00-bootstrap.md
+
+The report must include:
+
+1. Workspace inspection results.
+2. Assignment requirements understood.
+3. Repository structure created.
+4. Files created or modified.
+5. Agent Skill design and usage instructions.
+6. Skill quality self-review.
+7. Proposed implementation workflow.
+8. Proposed meaningful Git commit plan.
+9. Missing inputs and unresolved assumptions.
+10. Decisions requiring human approval.
+11. Exact next steps for Phase 02.
+
+Use plain Markdown and explain technical abbreviations when first introduced.
+
+## Restrictions
+
+- Do not select the three features.
+- Do not implement automation scripts.
+- Do not invent HW02 test cases.
+- Do not execute browser tests.
+- Do not generate execution reports.
+- Do not create GitHub Issues.
+- Do not fabricate audit information.
+- Do not commit or push automatically.
+- Do not proceed to Phase 02.
+
+After completing this phase, provide a concise summary of actual changes, unresolved issues, and the path to 00-bootstrap.md.
+
+Stop at the Phase 01 review gate.
+````
+
+**AI Output:**
+
+````text
+Phase 01 is complete: repository structure, instructions, two reusable skills, audit templates, current audit record, and workflow plan are created.
+
+Both skills passed validation; local links and input integrity checks passed.
+
+Unresolved: HW02 cases/features and SUT checkout are missing; PDF contents remain unverified; full conversation capture is partial.
+
+No tests, execution reports, commits, or pushes were created. Stopped at **PENDING_HUMAN_REVIEW**.
+
+[Read the bootstrap report](E:/KiemThu/HW04/docs/workflow/00-bootstrap.md).
+````
+
+---
+
+## Interaction 02
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 13:51:24 (UTC+7)
+
+**User Prompt:**
+
+````text
+Apply the following reviewed corrections to the existing HW04 repository.
+
+1. Keep the existing repository structure and web-automation-testing skill unchanged.
+2. Simplify the ai-audit-logging skill and its audit-entry template. The AI Audit Report must contain exactly four columns:
+   - AI Tool Name
+   - Date and Time
+   - User Prompt
+   - AI Output
+
+   Preserve actual prompts and outputs. Do not fabricate unavailable information. Long prompts and outputs may reference complete transcript files.
+3. Remove human review, file manifests, AI decisions, hashes, and other additional fields from the AI Audit Report schema. Keep human review separate under docs/reviews/.
+4. Convert the existing Phase 01 audit entry into the four-column format. Preserve existing raw captures. Clearly indicate any missing timestamps or incomplete outputs.
+5. Update AGENTS.md and README.md to reflect the corrected audit requirements.
+6. Update .gitignore so that the required final HTML reports can be tracked in the public GitHub repository. Continue excluding dependencies, credentials, authentication state, and temporary execution files.
+7. Record this actual AI interaction using the corrected audit format.
+
+Do not redesign the automation skill, introduce new workflows, install dependencies, select features, implement tests, commit, or push.
+
+
+
+Report the actual modified files and stop.
+````
+
+**AI Output:**
+
+````text
+Applied and validated the corrections.
+
+Modified:
+
+- `AGENTS.md`
+- `README.md`
+- `.gitignore`
+- `.agents/skills/ai-audit-logging/SKILL.md`
+- `.agents/skills/ai-audit-logging/assets/audit-entry.md`
+- `.agents/skills/ai-audit-logging/references/capture-procedure.md`
+- `docs/audit/phase-01-bootstrap.md`
+
+Added this interaction’s audit record and captures:
+
+- `docs/audit/phase-01-audit-corrections.md`
+- `docs/audit/captures/phase-01-audit-corrections-user-prompt.txt`
+- `docs/audit/captures/phase-01-audit-corrections-ai-output-excerpt.md`
+
+Four-column schemas and report trackability passed checks. Repository structure, automation skill, and existing raw captures remain unchanged. No commits or pushes.
+````
+
+---
+
+## Interaction 03
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 14:07:22 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 02 – Kiểm tra môi trường và phân tích SUT
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Tôi cho phép chuyển sang Phase 02.
+
+
+
+Source code EShop đã được copy vào repository HW04. Hãy xác định vị trí source trong workspace.
+
+
+
+Ba feature cần thực hiện trong HW04:
+
+- FR-04 – Personal Profile Management.
+- FR-10 – Order State Machine.
+- FR-15 – Product Management CRUD.
+
+## 1. Kiểm tra môi trường
+
+- Kiểm tra phiên bản Node.js, npm và Git.
+- Đọc tài liệu hướng dẫn cài đặt và khởi chạy EShop.
+- Xác định các thành phần cần khởi chạy để kiểm thử Web Frontend.
+- Xác định các dependencies, cấu hình môi trường, cơ sở dữ liệu và tài khoản kiểm thử cần thiết.
+- Kiểm tra những thành phần nào đã có sẵn và những thành phần nào còn thiếu.
+- Kiểm tra source EShop có đang bị Git theo dõi trong repository HW04 hay không.
+
+Ghi kết quả vào docs/workflow/01-environment.md.
+
+## 2. Phân tích SUT
+
+Đọc SRS và source code liên quan đến FR-04, FR-10 và FR-15.
+
+
+
+Đối với mỗi feature, xác định:
+
+- Yêu cầu chức năng theo SRS.
+- Business rules và các ràng buộc dữ liệu.
+- Các trang và thao tác tương ứng trên Web UI.
+- Các thành phần giao diện và selector có thể sử dụng khi automation.
+- Điều kiện tiên quyết và dữ liệu cần chuẩn bị.
+- Những khác biệt giữa yêu cầu trong SRS và implementation nếu phát hiện.
+
+Đính kèm đường dẫn file và vị trí dòng code liên quan để thuận tiện kiểm chứng.
+
+
+
+Phân biệt rõ yêu cầu trong SRS với hành vi hiện tại của source code. Không mặc định implementation hiện tại là đúng.
+
+
+
+Nếu thiếu SRS hoặc có yêu cầu không rõ ràng, ghi nhận và báo lại, không tự suy diễn.
+
+
+
+Ghi kết quả vào docs/workflow/02-sut-analysis.md.
+
+## 3. AI Audit
+
+Ghi nhận tương tác này theo đúng bốn cột:
+
+- AI Tool Name
+- Date and Time
+- User Prompt
+- AI Output
+
+## 4. Giới hạn
+
+- Chưa thiết kế test cases.
+- Chưa cài đặt Playwright hoặc dependencies.
+- Chưa viết automation scripts.
+- Không thay đổi source code EShop.
+- Không kết luận bug chỉ dựa trên phân tích tĩnh.
+- Không tự commit hoặc push.
+- Không thực hiện công việc ngoài phạm vi Phase 02.
+
+Sau khi hoàn thành, tóm tắt kết quả, những vấn đề còn tồn tại và dừng lại để tôi review.
+````
+
+**AI Output:**
+
+````text
+Đã hoàn thành Phase 02:
+
+- [Kiểm tra môi trường](E:/KiemThu/HW04/docs/workflow/01-environment.md)
+- [Phân tích FR-04, FR-10, FR-15](E:/KiemThu/HW04/docs/workflow/02-sut-analysis.md)
+- [AI Audit đúng bốn cột](E:/KiemThu/HW04/docs/audit/phase-02-analysis.md)
+
+Source ở `eshop-sut/`, có Git riêng và đang bị HW04 ignore. SRS nằm trong README của source.
+
+Còn tồn tại: dependencies chưa cài; các cổng ứng dụng chưa hoạt động; backend reset DB khi khởi động; mật khẩu trong setup guide khác SRS/seed; quyền admin hủy đơn `shipping` chưa rõ; thiếu case HW02 gốc.
+
+Đã ghi các chênh lệch tĩnh kèm vị trí code, **chưa kết luận bug**. Xác minh source và SQLite không đổi. Không thiết kế/chạy test, commit hoặc push.
+
+Dừng tại **PENDING_HUMAN_REVIEW**.
+````
+
+---
+
+## Interaction 04
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 14:28:30 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 03 – Thiết lập môi trường và Playwright
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc kết quả Phase 02 trong:
+
+- docs/workflow/01-environment.md
+- docs/workflow/02-sut-analysis.md
+
+Tôi cho phép chuyển sang Phase 03.
+
+## 1. Thiết lập SUT
+
+- Cài đặt dependencies cho backend, frontend-web và frontend-admin dựa trên package-lock.json hiện có.
+- Không cài đặt frontend-mobile.
+- Sao lưu database.sqlite hiện tại trước khi khởi động Backend vì source có cơ chế reset database khi startup.
+- Khởi chạy Backend, Frontend Web và Frontend Admin.
+- Kiểm tra các service thực sự hoạt động.
+- Kiểm tra đăng nhập bằng tài khoản demo user và admin.
+- Ghi nhận URL và lệnh khởi chạy thực tế để có thể sử dụng lại.
+
+Không sửa source code EShop để xử lý lỗi ứng dụng. Nếu gặp lỗi môi trường, phân tích nguyên nhân và báo lại nếu cần thay đổi source.
+
+
+
+Không sử dụng run_servers.sh vì script không phù hợp với Windows.
+
+## 2. Thiết lập Playwright
+
+Tại thư mục gốc HW04:
+
+- Khởi tạo package.json.
+- Cài đặt Playwright Test.
+- Cài đặt Chromium, Firefox và WebKit.
+- Sử dụng JavaScript.
+- Tạo playwright.config.js.
+- Cấu hình ba browser projects.
+- Cấu hình Playwright HTML Reporter để có thể xuất report riêng cho từng feature trên từng browser.
+- Thiết lập cơ chế hiển thị "Run by: 23120274" và ISO timestamp thực tế trên HTML report.
+
+Đảm bảo có thể chạy từng feature trên từng browser và lưu report vào thư mục riêng mà không ghi đè kết quả của những lượt chạy khác.
+
+
+
+Không tạo thêm framework hoặc dependency không cần thiết.
+
+## 3. Kiểm tra môi trường
+
+Xác minh Playwright có thể khởi chạy cả ba browser và truy cập SUT.
+
+
+
+Chưa thiết kế hoặc triển khai test cases nghiệp vụ cho FR-04, FR-10 và FR-15.
+
+
+
+Nếu cần script tạm thời để kiểm tra môi trường, không tính script này vào số lượng test cases hoặc commit test scripts của bài tập.
+
+
+
+Không tạo báo cáo kết quả nghiệp vụ giả.
+
+## 4. Output
+
+Ghi kết quả thực tế vào:
+
+
+
+docs/workflow/03-setup.md
+
+
+
+Nội dung gồm:
+
+- Dependencies đã cài đặt.
+- Lệnh khởi chạy SUT.
+- URL thực tế của các service.
+- Kết quả kiểm tra đăng nhập.
+- Cấu hình Playwright.
+- Cách chạy từng browser và xuất HTML report.
+- Kết quả xác minh ba browser.
+- Các vấn đề còn tồn tại.
+
+Ghi nhận AI Audit theo đúng bốn cột đã quy định trong Skill.
+
+## 5. Giới hạn
+
+- Không yêu cầu test cases HW02.
+- Không sửa source code EShop.
+- Không thiết kế test cases nghiệp vụ.
+- Không tạo bug report ở phase này.
+- Không tự commit hoặc push.
+- Không chuyển sang phase tiếp theo.
+
+Hoàn thành việc thiết lập môi trường, báo cáo kết quả thực tế và dừng lại để tôi review.
+````
+
+**AI Output:**
+
+````text
+Đã hoàn thành Phase 03:
+
+- Backend, Web và Admin đang chạy tại các cổng **3000, 5173, 5174**.
+- Đã sao lưu SQLite trước startup; bản sao giữ nguyên **3 đơn hàng cũ**.
+- Đã cài Playwright Test **1.66.0** và ba browser.
+- Chromium, Firefox, WebKit đều truy cập SUT và đăng nhập user/admin thành công.
+- Đã xác minh HTML report hiển thị **“Run by: 23120274”**, timestamp ISO thực tế và đường dẫn riêng cho từng lượt.
+
+Lưu ý: backend đã reset DB theo source; DB hiện có **0 đơn hàng**. Code và lockfile SUT không đổi.
+
+Chi tiết lệnh chạy, cấu hình, backup và kết quả: [03-setup.md](E:/KiemThu/HW04/docs/workflow/03-setup.md). [AI Audit](E:/KiemThu/HW04/docs/audit/phase-03-setup.md) có đúng bốn cột.
+
+Không triển khai test nghiệp vụ, commit hoặc push. Dừng tại **PENDING_HUMAN_REVIEW**.
+````
+
+---
+
+## Interaction 05
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 14:53:28 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 04 – Automation FR-04: Từ thiết kế đến Human Review
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc SRS trong eshop-sut/README.md và các báo cáo Phase 02, Phase 03.
+
+
+
+Tôi cho phép thực hiện liên tục các bước dưới đây cho FR-04 – Personal Profile Management. Không cần dừng hoặc hỏi xác nhận giữa các bước, trừ khi có yêu cầu nghiệp vụ chưa rõ ảnh hưởng trực tiếp đến kết quả kiểm thử.
+
+## Bước 1 – Phân tích yêu cầu và giao diện
+
+- Đọc lại các yêu cầu FR-04 trong SRS.
+- Kiểm tra SUT đang hoạt động.
+- Quan sát Web UI thực tế để xác minh selectors và luồng thao tác.
+- Xác định điều kiện tiên quyết và cách chuẩn bị dữ liệu độc lập cho mỗi test case.
+
+## Bước 2 – Thiết kế test cases
+
+Thiết kế tối thiểu 12 test cases khác nhau cho FR-04, có thể automation thông qua Web Frontend.
+
+
+
+Tập trung vào các yêu cầu trong SRS:
+
+- Cập nhật họ tên.
+- Cập nhật số điện thoại.
+- Cập nhật địa chỉ giao hàng.
+- Điện thoại bắt đầu bằng 0.
+- Điện thoại dài 10–11 chữ số.
+- Email không được thay đổi qua giao diện.
+- Các yêu cầu FR-04 khác có thể kiểm thử qua Web UI.
+
+Sử dụng Positive, Negative và Edge cases khi phù hợp.
+
+
+
+Mỗi test case cần có ID, mục tiêu, điều kiện tiên quyết, test data, các bước thực hiện và Expected Result.
+
+
+
+Không tự bổ sung business rules ngoài SRS. Không thiết kế test case dựa hoàn toàn vào những lỗi đã phát hiện trong source code.
+
+## Bước 3 – Chuẩn bị test data
+
+- Chuyển dữ liệu kiểm thử sang file JSON riêng trong test-data/.
+- Liên kết dữ liệu với Test Case ID tương ứng.
+- Lưu input và expected result cần thiết.
+- Không hardcode bộ test data dưới dạng array hoặc object trong test scripts.
+- Đảm bảo dữ liệu và điều kiện tiên quyết không làm các test case phụ thuộc vào thứ tự chạy.
+
+## Bước 4 – Sinh automation scripts
+
+Sử dụng Playwright Test và JavaScript với framework hiện có.
+
+- Đặt test scripts trong tests/FR-04/.
+- Chuyển toàn bộ test cases đã thiết kế thành automation scripts.
+- Sử dụng external JSON test data.
+- Áp dụng ít nhất ba assertion patterns khác nhau, phù hợp với mục tiêu kiểm thử.
+- Ưu tiên selectors ổn định và cơ chế auto-wait của Playwright.
+- Xử lý native JavaScript alert đúng cách.
+- Kiểm tra kết quả thực tế và dữ liệu được lưu khi phù hợp, không chỉ kiểm tra thông báo thành công.
+- Không thay đổi Expected Result để phù hợp với hành vi sai của SUT.
+- Chỉ tạo helper hoặc Page Object khi thực sự cần thiết.
+
+Giữ nguyên cấu hình Playwright hiện tại nếu không phát hiện vấn đề ảnh hưởng trực tiếp đến việc triển khai.
+
+## Bước 5 – AI Self-review
+
+Sau khi sinh scripts, tự kiểm tra:
+
+- Số lượng test cases và mức độ bao phủ yêu cầu FR-04.
+- Sự tương ứng giữa test cases, JSON data và automation scripts.
+- Tính chính xác của Expected Result.
+- Chất lượng selectors và assertions.
+- Việc xử lý dữ liệu giữa các test case.
+- Khả năng chạy trên ba browsers.
+- Những hạn chế, thiếu sót hoặc giả định còn tồn tại.
+
+Kiểm tra syntax và sử dụng Playwright --list để xác minh test cases được nhận diện đúng.
+
+
+
+Không coi AI Self-review là Human Review.
+
+
+
+Giữ lại phiên bản script ban đầu và ghi nhận các chỉnh sửa thực tế trong quá trình AI Self-review để phục vụ phân tích AI.
+
+## Bước 6 – Chuẩn bị kết quả cho Human Review
+
+Ghi kết quả vào docs/workflow/04-fr04.md, gồm:
+
+- Yêu cầu FR-04 được kiểm thử.
+- Danh sách test cases.
+- Cách tổ chức JSON test data.
+- Các automation scripts đã tạo.
+- Các assertion patterns đã sử dụng.
+- Kết quả AI Self-review.
+- Những hạn chế hoặc điểm cần Human Review.
+
+Ghi nhận tương tác AI theo đúng bốn cột của AI Audit Report.
+
+
+
+Đề xuất các mốc Git commit có ý nghĩa dựa trên những thay đổi test scripts thực tế. Không tạo commit giả hoặc chia nhỏ thay đổi một cách hình thức.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-04.
+- Không bắt buộc sử dụng lại test cases HW02.
+- Không sửa source code EShop.
+- Chưa thực thi bộ test nghiệp vụ.
+- Không tạo HTML report nghiệp vụ hoặc kết quả Pass/Fail giả.
+- Không tạo bug report hoặc GitHub Issues khi chưa xác minh lỗi.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Không triển khai FR-10 và FR-15.
+
+Thực hiện tuần tự tất cả các bước trên trong cùng phiên làm việc. Sau khi hoàn thành, liệt kê các file đã tạo hoặc sửa và dừng tại Human Review với trạng thái PENDING_HUMAN_REVIEW.
+````
+
+**AI Output:**
+
+````text
+Đã thiết kế và triển khai **14 case FR-04**. Syntax hợp lệ; `--list` nhận diện **42 mục trên ba browser**. Tất cả case nghiệp vụ vẫn **NOT_RUN**.
+
+Báo cáo đầy đủ: [04-fr04.md](E:/KiemThu/HW04/docs/workflow/04-fr04.md).
+
+Các file tạo/sửa:
+
+```text
+README.md
+tests/FR-04/profile.spec.js
+test-data/fr04-profile.json
+fixtures/fr04.fixture.js
+pages/ProfilePage.js
+docs/workflow/04-fr04.md
+docs/workflow/04-fr04-self-review.diff
+docs/reviews/phase-04-fr04.md
+docs/reviews/phase-04-discovery.txt
+docs/audit/phase-04-fr04.md
+docs/audit/captures/phase-04-user-prompt.txt
+docs/audit/captures/phase-04-ai-output-excerpt.md
+docs/audit/captures/phase-04-initial/
+  profile.spec.js
+  fr04.fixture.js
+  ProfilePage.js
+  fr04-profile.json
+```
+
+Artifacts local bị ignore trong `tmp/fr04/`: `observe-ui.js`, `ui-observation.json`, `profile-ui.png`, `source-baseline.json`, `render-catalogue.py`.
+
+Đã giữ bản đầu và diff self-review thực tế. Không đổi Expected Result, source SUT hoặc cấu hình Playwright; không chạy suite, tạo report nghiệp vụ, commit hay push.
+
+Dừng tại **PENDING_HUMAN_REVIEW**.
+````
+
+---
+
+## Interaction 06
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 15:26:36 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 04 – Chỉnh sửa, thực thi và hoàn thành FR-04
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc báo cáo docs/workflow/04-fr04.md và toàn bộ automation FR-04 hiện tại.
+
+Thực hiện liên tục các bước sau đến khi hoàn thành FR-04. Không cần dừng giữa các bước, trừ khi có blocker hoặc yêu cầu nghiệp vụ chưa rõ.
+
+## Bước 1 – Xử lý nhận xét review
+
+Các file FR-04 đã được ChatGPT hỗ trợ review. Giữ nguyên 14 test cases, input, Expected Result và cấu trúc hiện tại.
+
+Thực hiện các nội dung sau:
+
+1. Giữ nguyên fr04-profile.json vì dữ liệu và Expected Result đã phù hợp với SRS.
+
+2. Giữ nguyên thiết kế tạo tài khoản riêng và cleanup trong fr04.fixture.js. Kiểm tra các endpoint setup, oracle và cleanup có tương thích với implementation không. Đặc biệt, API helper hiện luôn gọi response.json(); xác minh các response thành công có body JSON hay không và chỉ sửa nếu cần.
+
+3. Giữ nguyên selectors trong ProfilePage.js nếu hoạt động đúng.
+
+4. Review submitAndAcceptAlert(). Listener hiện được đăng ký trước khi click và accept dialog đúng cách, nhưng helper bắt buộc xuất hiện dialog mới hoàn tất. Không biến native alert thành yêu cầu nghiệp vụ. Cải thiện cơ chế xử lý feedback nếu cần, đồng thời bảo đảm thao tác submit đã hoàn tất trước khi kiểm tra dữ liệu lưu.
+
+5. Loại bỏ assertion bắt buộc feedback.type phải bằng alert trong profile.spec.js vì SRS không quy định loại thông báo này. Vẫn thu thập nội dung alert thực tế để hỗ trợ phân tích lỗi.
+
+6. Đảm bảo test case âm không Pass sai do kiểm tra baseline trước khi thao tác cập nhật bất đồng bộ hoàn tất. Đối chiếu luồng validation và PUT trong source để chọn cơ chế đồng bộ phù hợp. Không dùng waitForTimeout hoặc fixed sleep.
+
+7. Giữ nguyên profile.expectValues() vì helper đã kiểm tra tên, điện thoại, địa chỉ và email.
+
+8. Review FR04-013 và FR04-014. Kiểm tra ownership và role dựa trên dữ liệu sau khi thao tác hoàn tất. Không kết luận invariant đã được xác minh sau cập nhật thành công nếu chính thao tác cập nhật thất bại. Giữ phạm vi kiểm thử Web UI, không mở rộng thành API security testing.
+
+Chỉ chỉnh sửa những vấn đề thực sự tồn tại. Không thêm framework, dependency, test cases hoặc business rules ngoài phạm vi.
+
+Ghi lại nhận xét, thay đổi trước/sau và lý do sửa. Phân biệt nhận xét do ChatGPT hỗ trợ review, AI Self-review và quyết định thực tế của người dùng. Không tự xác nhận Human Review thay người dùng.
+
+## Bước 2 – Thực thi automation
+
+Kiểm tra SUT đang hoạt động.
+
+Không restart backend nếu không cần thiết vì startup sẽ reset database.
+
+Kiểm tra syntax và test discovery sau chỉnh sửa.
+
+Chạy đầy đủ 14 test cases trên ba browser:
+
+npm.cmd run test:feature -- FR-04 chromium
+
+npm.cmd run test:feature -- FR-04 firefox
+
+npm.cmd run test:feature -- FR-04 webkit
+
+Không dừng các lượt chạy tiếp theo chỉ vì một lượt trả exit code khác 0 do test Fail.
+
+Mỗi browser phải có HTML report riêng, hiển thị Run by: 23120274 và ISO timestamp thực tế.
+
+## Bước 3 – Phân tích kết quả
+
+Đối với mỗi test case Fail, xác định nguyên nhân:
+
+- Lỗi automation.
+- Lỗi dữ liệu hoặc môi trường.
+- Lỗi SUT.
+- Lỗi chưa xác định được.
+
+Kiểm tra các test case đã thực sự đi qua hành động nghiệp vụ, không chỉ thất bại ở setup hoặc cleanup.
+
+Nếu phát hiện lỗi automation, chỉnh sửa và chạy lại các test bị ảnh hưởng. Sau khi sửa hoàn tất, chạy lại đầy đủ feature trên cả ba browser nếu thay đổi ảnh hưởng đến kết quả trước đó.
+
+Giữ lại bằng chứng các lượt chạy thực tế. Xác định rõ ba report chính thức dùng cho bài nộp.
+
+Không sửa Expected Result hoặc source EShop để ép test Pass.
+
+Kiểm tra cleanup và xác nhận các tài khoản synthetic đã được xóa. Không xóa dữ liệu ngoài phạm vi test.
+
+## Bước 4 – Bug reporting
+
+Đối với các lỗi SUT đã được xác minh:
+
+- Ghi bug report bằng Markdown.
+- Có Bug ID, tiêu đề, Steps to Reproduce, Expected Result và Actual Result.
+- Liên kết test case ID và browser bị ảnh hưởng.
+- Lưu screenshot thực tế thể hiện lỗi.
+- Gom các test case Fail do cùng nguyên nhân gốc vào một bug phù hợp.
+
+Nếu screenshot tự động chưa thể hiện rõ lỗi, tái hiện và chụp bằng chứng phù hợp.
+
+Chưa tự tạo GitHub Issues. Chuẩn bị nội dung và screenshot để tôi review trước khi đăng.
+
+Không kết luận những nghi vấn từ phân tích tĩnh là bug khi chưa tái hiện thực tế.
+
+## Bước 5 – Tổng hợp kết quả
+
+Cập nhật docs/workflow/04-fr04.md với:
+
+- Nội dung review và các chỉnh sửa thực tế.
+- Kết quả từng test case trên ba browser.
+- Tổng số test cases automated, executed, passed và failed.
+- Đường dẫn ba HTML reports chính thức.
+- Danh sách bug đã xác minh.
+- Các hạn chế hoặc test case chưa thực thi được nếu có.
+- Những vấn đề AI làm sai hoặc bỏ sót và nguyên nhân nếu có căn cứ.
+
+Mở HTML reports để xác nhận MSSV và ISO timestamp thực sự hiển thị.
+
+Kiểm tra report, trace, screenshot và log trước khi đưa lên public GitHub. Không công khai token hoặc dữ liệu nhạy cảm.
+
+Ghi nhận AI Audit theo đúng bốn cột của đề bài.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-04.
+- Không sửa source EShop.
+- Không thay đổi Expected Result để ép test Pass.
+- Không tạo bằng chứng giả.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Không triển khai FR-10 và FR-15.
+- Không thêm công việc ngoài yêu cầu đề bài.
+
+Hoàn thành các bước trên, tóm tắt kết quả thực tế, liệt kê các file tạo/sửa, đề xuất commit dựa trên thay đổi test scripts thực tế và dừng để tôi review lần cuối FR-04.
+````
+
+**AI Output:**
+
+````text
+Đã hoàn tất chỉnh sửa và chạy **14 case FR-04 trên ba browser**:
+
+| Browser | Pass | Fail |
+|---|---:|---:|
+| Chromium | 6 | 8 |
+| Firefox | 6 | 8 |
+| WebKit | 6 | 8 |
+| **Tổng 42 lượt** | **18** | **24** |
+
+24 Fail được gom vào [FR04-BUG-001](E:/KiemThu/HW04/docs/bugs/FR04-BUG-001.md): validation điện thoại sai SRS. Có screenshot và dữ liệu tái hiện thật. FR04-013/014 chưa xác minh invariant sau cập nhật thành công vì thao tác lưu bị chặn.
+
+Đã xác nhận **0 tài khoản synthetic còn lại**. JSON, fixture, selectors và source SUT được giữ nguyên. Reports hiển thị MSSV/ISO; mật khẩu trong step labels đã được che, bản gốc giữ private.
+
+Các file sửa chính: `ProfilePage.js`, `profile.spec.js`, README, báo cáo FR-04 và record review. Các file mới gồm reports, bug/evidence, diff, kết quả JSON và audit:
+
+- [Báo cáo và ba report chính thức](E:/KiemThu/HW04/docs/workflow/04-fr04.md)
+- [Danh sách file đầy đủ](E:/KiemThu/HW04/docs/workflow/04-fr04-execution-files.txt)
+
+Đề xuất commit: `test(fr04): synchronize profile writes and gate post-update invariants`.
+
+Chưa tạo GitHub Issue, commit hoặc push. **PENDING_HUMAN_REVIEW**.
+````
+
+---
+
+## Interaction 07
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 17:07:12 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Hoàn tất FR-04 và chuẩn hóa AI Audit Report
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Chỉ hoàn thiện FR-04 và chuẩn hóa AI Audit Report. Chưa triển khai FR-15 hoặc FR-10.
+
+## Bước 1 – Cập nhật thông tin GitHub
+
+Repository:
+
+
+
+[https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation)
+
+
+
+GitHub Issue FR04-BUG-001:
+
+
+
+[https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1)
+
+
+
+Issue đã được tạo với bốn screenshot evidence.
+
+
+
+Cập nhật URL repository và Issue vào README.md, docs/workflow/04-fr04.md và docs/bugs/FR04-BUG-001.md tại những vị trí phù hợp.
+
+
+
+Giữ trạng thái bug đã tái hiện và đã báo cáo trên GitHub. Không đánh dấu bug đã được sửa.
+
+## Bước 2 – Hoàn tất Human Review FR-04
+
+Tôi xác nhận các quyết định review sau khi gửi prompt này:
+
+- Chấp nhận 14 test cases và automation scripts hiện tại.
+- Chấp nhận kết quả 42 lượt thực thi, gồm 18 Pass và 24 Fail.
+- Chấp nhận FR04-BUG-001 với severity Major.
+- Bốn screenshot trước submit và sau reload của FR04-002, FR04-006 phù hợp với kết quả kiểm thử.
+- Chấp nhận những chỉnh sửa automation sau review.
+- Ghi nhận FR04-013 và FR04-014 chưa xác minh được invariant sau cập nhật thành công.
+
+Cập nhật record Human Review hiện có, báo cáo FR-04, bug report và README.md.
+
+
+
+Phân biệt Human Review, AI Self-review và các nhận xét do ChatGPT hỗ trợ.
+
+
+
+Không tự bổ sung quyết định Human Review ngoài nội dung tôi xác nhận.
+
+## Bước 3 – Tổng hợp AI Audit Report
+
+Hiện tại AI Audit đang được lưu thành nhiều file Markdown riêng theo từng phase.
+
+
+
+Tổng hợp toàn bộ bản ghi hiện có vào một file duy nhất:
+
+
+
+docs/audit/ai-audit.md
+
+
+
+Sử dụng lời khai báo:
+
+
+
+"I use AI tools for the following tasks."
+
+
+
+Mỗi tương tác được trình bày theo cấu trúc Markdown sau:
+
+## Interaction 01
+
+**AI Tool Name:** Tên công cụ AI thực tế.
+
+
+
+**Date and Time:** Thời gian tương tác thực tế.
+
+
+
+**User Prompt:**
+
+
+
+Nội dung prompt nguyên bản.
+
+
+
+**AI Output:**
+
+
+
+Nội dung phản hồi thực tế.
+
+---
+
+Yêu cầu:
+
+- Không sử dụng bảng Markdown.
+- Mỗi tương tác chỉ có đúng bốn trường thông tin trên.
+- Tổng hợp đầy đủ các tương tác hiện có, không tạo bản ghi trùng lặp.
+- Sắp xếp theo thời gian nếu có đủ thông tin.
+- Ưu tiên lưu trực tiếp nội dung prompt và output trong ai-audit.md.
+- Không tự tóm tắt hoặc rút gọn nội dung rồi coi đó là bản ghi nguyên bản.
+- Không bịa timestamp, prompt hoặc output bị thiếu.
+- Đánh dấu rõ nội dung chưa đầy đủ để tôi bổ sung từ lịch sử chat.
+
+Sau khi xác minh việc tổng hợp không làm mất dữ liệu, loại bỏ các file báo cáo audit riêng theo phase đã được thay thế.
+
+
+
+Giữ nguyên bản ghi gốc, snapshot và bằng chứng trong captures/.
+
+
+
+Cập nhật các liên kết đang trỏ tới những file audit riêng đã được thay thế.
+
+## Bước 4 – Cập nhật Agent Skill ghi AI Audit
+
+Cập nhật các file:
+
+- .agents/skills/ai-audit-logging/SKILL.md
+- Template audit hiện có.
+- Các quy định liên quan trong AGENTS.md.
+
+Áp dụng chính xác các quy tắc sau:
+
+1. Chỉ sử dụng docs/audit/ai-audit.md làm file AI Audit Report chính.
+2. Sau mỗi tương tác, ghi thêm một mục Interaction mới vào cuối file.
+3. Mỗi mục chỉ gồm AI Tool Name, Date and Time, User Prompt và AI Output.
+4. Không sử dụng bảng.
+5. Không tạo thêm file báo cáo audit riêng cho từng phase.
+6. Không ghi đè hoặc xóa các tương tác trước đó.
+7. Ghi nội dung prompt và output thực tế, không thay bằng bản tóm tắt.
+8. Nếu chưa thể truy cập đầy đủ output hoặc timestamp, ghi rõ phần còn thiếu để người dùng bổ sung từ lịch sử chat.
+9. Không gộp Human Review hoặc AI Critique vào AI Audit Report.
+
+Chỉ chỉnh sửa Skill AI Audit theo các quy tắc trên. Không thiết kế lại Skill automation.
+
+
+
+Ghi nhận cả tương tác hiện tại vào ai-audit.md bằng thông tin thực tế có thể truy cập.
+
+## Bước 5 – Kiểm tra hoàn tất FR-04
+
+Kiểm tra các nội dung:
+
+- 14 automated test cases.
+- External JSON test data.
+- Automation scripts và assertion patterns.
+- 42 lượt thực thi trên ba browser.
+- Ba HTML reports có MSSV và ISO timestamp.
+- Bug report, GitHub Issue và screenshot evidence.
+- Human Review và các chỉnh sửa automation.
+- AI Audit Report đã được tổng hợp đúng định dạng.
+
+Nếu thiếu nội dung nào, báo lại cụ thể.
+
+## Giới hạn
+
+- Không chạy lại FR-04.
+- Không sửa automation scripts FR-04.
+- Không sửa HTML reports hoặc kết quả kiểm thử.
+- Không sửa source EShop.
+- Không tạo thêm GitHub Issue.
+- Không tự commit hoặc push.
+- Không triển khai FR-15 hoặc FR-10.
+- Không bổ sung công việc ngoài phạm vi trên.
+
+Sau khi hoàn thành, liệt kê các file đã tạo, sửa hoặc loại bỏ; báo cáo những thông tin AI Audit còn thiếu và dừng lại để tôi kiểm tra.
+````
+
+**AI Output:**
+
+````text
+Đã hoàn tất:
+
+- FR-04 được ghi nhận **Human Review ACCEPTED** đúng sáu quyết định bạn xác nhận.
+- [Issue #1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1) được liên kết, severity **Major**, trạng thái **Open/chưa fixed**. Bốn ảnh trên GitHub khớp evidence local.
+- [AI Audit mới](E:/KiemThu/HW04/docs/audit/ai-audit.md) có **7 Interaction**, mỗi mục đúng bốn trường, không dùng bảng.
+
+Các file thay đổi:
+
+- **Sửa:** `AGENTS.md`, `README.md`; skill audit, template và capture procedure; `docs/bugs/FR04-BUG-001.md`; `docs/reviews/phase-04-fr04.md`; các workflow `00-bootstrap.md`, `02-sut-analysis.md`, `03-setup.md`, `04-fr04.md`.
+- **Tạo:** `docs/audit/ai-audit.md`; các capture prompt/output hiện tại, phản hồi cuối đang thấy, kiểm chứng hợp nhất và GitHub; chín snapshot gốc trong `captures/pre-consolidation/`.
+- **Loại bỏ sau kiểm chứng:** sáu audit riêng `phase-01-bootstrap.md`, `phase-01-audit-corrections.md`, `phase-02-analysis.md`, `phase-03-setup.md`, `phase-04-fr04.md`, `phase-04-execution.md`.
+
+**Audit còn thiếu:** timestamp tin nhắn chính xác và toàn bộ commentary/tool transcript của cả bảy tương tác; Interaction 07 chưa có bản export phản hồi cuối. Các phần thiếu đã đánh dấu để bạn bổ sung.
+
+Không chạy lại test, sửa scripts/reports/results/source, tạo Issue mới, commit hoặc push. Dừng để bạn kiểm tra.
+````
+
+---
+
+## Interaction 08
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 17:29:21 (UTC+7)
+
+**User Prompt:**
+
+````text
+Sử dụng $ai-audit-logging để hoàn thiện hai nội dung sau:
+
+1. Cập nhật SKILL.md và hướng dẫn capture liên quan: khi bổ sung timestamp hoặc AI Output còn thiếu của một Interaction cũ, cập nhật trực tiếp trường tương ứng trong Interaction đó. Không tạo Interaction mới chỉ để bổ sung dữ liệu cũ. Giữ nguyên những nội dung thực tế đã ghi nhận.
+2. AI Audit chỉ cần ghi đúng bốn trường theo đề bài. Không bắt buộc thu thập toàn bộ commentary, tool calls/results hoặc metadata của tin nhắn. Ưu tiên ghi đầy đủ prompt nguyên bản, phản hồi cuối thực tế và liên kết đến các artifact do AI tạo ra. Ghi thời gian thực tế có thể xác minh, không bịa timestamp.
+
+Nếu có thể truy cập phản hồi cuối của Interaction 07, bổ sung trực tiếp vào AI Output của Interaction 07.
+
+
+
+Ghi nhận tương tác hiện tại vào docs/audit/ai-audit.md theo Skill đã cập nhật.
+
+
+
+Không tạo thêm file audit riêng, không thay đổi automation scripts, reports hoặc source SUT. Không tự commit hoặc push. Chưa triển khai FR-15.
+````
+
+**AI Output:**
+
+````text
+Đã cập nhật Skill, hướng dẫn capture, template, `AGENTS.md` và `README.md`:
+
+- Bổ sung dữ liệu thiếu trực tiếp trong Interaction cũ, giữ nguyên nội dung thực tế.
+- Chỉ yêu cầu bốn trường; commentary, tool calls/results và metadata không bắt buộc.
+- Đã thêm nguyên văn phản hồi cuối vào **Interaction 07**.
+- Đã ghi tương tác hiện tại thành **Interaction 08** trong [ai-audit.md](docs/audit/ai-audit.md), với thời gian quan sát thực tế được ghi rõ.
+
+Kiểm tra đạt: tám Interaction, đúng bốn trường, không dùng bảng. Phản hồi cuối của Interaction 08 chưa được capture tại thời điểm ghi file.
+
+Không tạo audit riêng, sửa scripts/reports/SUT, commit, push hoặc triển khai FR-15.
+````
+
+---
+
+## Interaction 09
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 17:39:29 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Tinh gọn AI Audit Report
+
+Sử dụng $ai-audit-logging và chỉnh sửa trực tiếp docs/audit/ai-audit.md.
+
+
+
+Hiện tại AI Audit Report chứa quá nhiều nội dung giải thích không cần thiết. Tôi muốn báo cáo đơn giản, dễ đọc và chỉ tập trung vào đúng bốn trường thông tin của đề bài.
+
+## 1. Loại bỏ nội dung dư thừa
+
+Xóa các đoạn chú thích do quá trình ghi audit bổ sung, bao gồm:
+
+- Các đoạn giải thích PARTIAL, complete transcript, commentary, tool calls/results và metadata.
+- Các câu như "Nguyên văn prompt trong capture", "Nguyên văn file capture output hiện có", "Phản hồi cuối nguyên văn hiện thấy trong ngữ cảnh cuộc trò chuyện này".
+- Các đoạn giải thích về việc export lịch sử hội thoại.
+- Các đoạn commentary thông báo AI chuẩn bị thực hiện công việc.
+- Các ghi chú cập nhật, giải thích quá trình hợp nhất audit và thông tin trùng lặp.
+- Các đường dẫn capture dư thừa khi nội dung đã được lưu trực tiếp trong báo cáo.
+- Các dòng trống dư thừa ngoài nội dung prompt và output nguyên bản.
+
+Chỉ loại bỏ phần chú thích được thêm trong quá trình ghi audit. Không chỉnh sửa nội dung prompt hoặc phản hồi cuối thực tế của các tương tác trước đó.
+
+## 2. Chuẩn hóa bốn trường thông tin
+
+Mỗi Interaction chỉ trình bày theo định dạng:
+
+## Interaction 01
+
+**AI Tool Name:** Codex
+
+
+
+**Date and Time:** YYYY-MM-DD HH:mm:ss (UTC+7)
+
+
+
+**User Prompt:**
+
+
+
+Nội dung prompt nguyên bản.
+
+
+
+**AI Output:**
+
+
+
+Nội dung phản hồi cuối thực tế của AI.
+
+---
+
+Đối với Date and Time, sử dụng thời gian quan sát thực tế hiện có, bỏ phần mili giây và các đoạn giải thích dài. Ghi một chú thích chung ở đầu báo cáo rằng thời gian được ghi nhận trong quá trình tương tác, thay vì lặp lại ở từng Interaction.
+
+
+
+Đối với AI Output, ưu tiên phản hồi cuối nguyên bản và các đường dẫn artifact cần thiết.
+
+
+
+Nếu thực sự chưa có phản hồi cuối, chỉ ghi một dòng ngắn: "[Chưa ghi nhận phản hồi cuối.]"
+
+
+
+Không tự tạo nội dung còn thiếu.
+
+## 3. Cập nhật quy tắc ghi audit về sau
+
+Cập nhật SKILL.md, audit-entry template, capture-procedure.md và quy định liên quan trong AGENTS.md để áp dụng định dạng tinh gọn trên.
+
+
+
+Từ những tương tác tiếp theo:
+
+- Chỉ ghi đúng bốn trường thông tin.
+- Không ghi commentary mở đầu, tool logs hoặc giải thích quá trình capture.
+- Không lặp lại các cảnh báo về transcript hoặc metadata.
+- Ghi thêm Interaction mới vào cuối docs/audit/ai-audit.md.
+- Khi có phản hồi cuối còn thiếu, bổ sung trực tiếp vào Interaction tương ứng.
+- Không tạo thêm file audit riêng cho từng phase.
+
+## 4. Kiểm tra sau chỉnh sửa
+
+- Giữ đầy đủ các Interaction hiện có.
+- Giữ nguyên prompt và phản hồi cuối thực tế.
+- Bổ sung phản hồi cuối của Interaction 08 nếu có thể truy cập.
+- Ghi nhận tương tác hiện tại theo định dạng mới.
+- Giữ nguyên các capture và bằng chứng đã có.
+
+Không tạo script hoặc tài liệu phụ chỉ để thực hiện việc tinh gọn này. Không sửa automation scripts, HTML reports, bug reports hoặc source SUT.
+
+
+
+Không tự commit, push hoặc triển khai FR-15.
+
+
+
+Sau khi hoàn thành, chỉ cần trả lời ngắn gọn những nội dung đã chỉnh sửa.
+````
+
+**AI Output:**
+````
+Đã tinh gọn docs/audit/ai-audit.md, giữ nguyên prompt và phản hồi cuối thực tế; chuẩn hóa thời gian UTC+7, bổ sung phản hồi cuối Interaction 08 và ghi Interaction 09.
+
+Đã cập nhật Skill, template, hướng dẫn capture và AGENTS.md. Kiểm tra đủ chín Interaction, mỗi mục đúng bốn trường.
+
+Captures, bằng chứng, scripts, reports, bug reports và source SUT giữ nguyên. Không tạo file phụ, commit hoặc push.
+````

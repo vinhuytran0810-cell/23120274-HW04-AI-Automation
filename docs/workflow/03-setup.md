@@ -189,4 +189,4 @@ Không commit, push, tạo issue/bug report hoặc thực hiện thao tác FR-04
 - Backup, browser cache, dependencies, service logs và report hạ tầng là tài nguyên local; không có sẵn chỉ bằng cách clone public HW04. Máy khác cần cài từ lockfile/tải browser và chạy service theo hướng dẫn.
 - Service đang chạy chỉ phục vụ review local tại thời điểm báo cáo; không có cơ chế tự khởi động backend để tránh reset ngoài ý muốn.
 
-Dừng Phase 03 tại [review riêng](../reviews/phase-03-setup.md). [AI Audit](../audit/phase-03-setup.md) có đúng bốn cột, phân biệt output capture thiếu với bản transcript đầy đủ. Chưa được phép chuyển phase.
+Dừng Phase 03 tại [review riêng](../reviews/phase-03-setup.md). [AI Audit](../audit/ai-audit.md#interaction-04) đã được hợp nhất trong Interaction 04 với bốn trường và không dùng bảng; vẫn phân biệt capture thiếu với transcript đầy đủ. Chưa được phép chuyển phase.

@@ -1,0 +1,32 @@
+﻿{
+    "observedAt":  "2026-12-12T17:12:20.3921615+07:00",
+    "issue":  "https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1",
+    "state":  "open",
+    "images":  [
+                   {
+                       "file":  "FR04-002-before-submit.png",
+                       "url":  "https://raw.githubusercontent.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/main/docs/bugs/FR04-BUG-001/FR04-002-before-submit.png",
+                       "matchesLocal":  true,
+                       "sha256":  "581FEBFC06399CBDD7BE761191C876870E8A48820E54C3FD8D44633519FCBD27"
+                   },
+                   {
+                       "file":  "FR04-002-after-reload.png",
+                       "url":  "https://raw.githubusercontent.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/main/docs/bugs/FR04-BUG-001/FR04-002-after-reload.png",
+                       "matchesLocal":  true,
+                       "sha256":  "D979E926DBD4A2167ADD6A997C6328D349F888933675EB25C99E097C6B1ECC06"
+                   },
+                   {
+                       "file":  "FR04-006-before-submit.png",
+                       "url":  "https://raw.githubusercontent.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/main/docs/bugs/FR04-BUG-001/FR04-006-before-submit.png",
+                       "matchesLocal":  true,
+                       "sha256":  "E51F08A533844B0C42F1CA641C6F1858FBE0DA1673767C1301DEAAA6FCA82818"
+                   },
+                   {
+                       "file":  "FR04-006-after-reload.png",
+                       "url":  "https://raw.githubusercontent.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/main/docs/bugs/FR04-BUG-001/FR04-006-after-reload.png",
+                       "matchesLocal":  true,
+                       "sha256":  "C488A800FFE3087EACF574752105A6D7BA3E8862763B75DCBA98B239E63A935D"
+                   }
+               ],
+    "readOnly":  true
+}

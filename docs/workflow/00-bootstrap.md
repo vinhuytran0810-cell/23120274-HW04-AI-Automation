@@ -1,5 +1,7 @@
 # Phase 01 bootstrap report
 
+Historical bootstrap record. The current canonical AI Audit Report is [ai-audit.md, Interaction 01](../audit/ai-audit.md#interaction-01); old phase report filenames below describe the original bootstrap and have since been consolidated. Captures remain unchanged.
+
 Status: **PENDING_HUMAN_REVIEW**. This report describes repository bootstrap, not test execution. Inspection and creation occurred on 2026-12-12 in Asia/Saigon (UTC+07:00). An actual validation clock reading was `2026-12-12T11:35:14.5711473+07:00`; it is not a browser execution timestamp.
 
 ## 1. Workspace inspection

@@ -1,20 +1,20 @@
 ---
 name: ai-audit-logging
-description: Record actual AI tool names, interaction times, user prompts, and AI outputs in a four-column AI Audit Report with honest capture limitations.
+description: Record original prompts and actual final responses in one concise four-field AI Audit Report.
 ---
 
 # AI audit logging
 
-Use for actual AI interactions within the authorized task. Read the repository audit requirements and use [assets/audit-entry.md](assets/audit-entry.md).
+Use only `docs/audit/ai-audit.md`. Begin with `I use AI tools for the following tasks.` and one shared note: `Thời gian được ghi nhận trong quá trình tương tác (UTC+7).`
 
-The AI Audit Report must contain exactly these four columns, in order:
+Append one sequential `## Interaction NN` for each new interaction. Use exactly four fields in order: **AI Tool Name**, **Date and Time**, **User Prompt**, **AI Output**. Use [assets/audit-entry.md](assets/audit-entry.md); no tables or separate phase audit reports.
 
-| AI Tool Name | Date and Time | User Prompt | AI Output |
-| --- | --- | --- | --- |
+Record the actual tool name (Codex here). Format the existing verifiable observation time as `YYYY-MM-DD HH:mm:ss (UTC+7)`, dropping fractional seconds. Never invent a time; if unavailable, write `[Chưa ghi nhận thời gian.]`. Do not repeat time-provenance explanations in entries.
 
-1. Record the actual AI tool name. Do not guess an unavailable model version.
-2. Record an actual timestamp with timezone. If only a clock observation/capture time is available, label it as such in the cell and mark the message timestamp unavailable. Never invent or backdate timestamps.
-3. Preserve the exact user prompt and actual AI output. Long content may link to complete transcript files. Keep existing raw captures unchanged.
-4. Mark incomplete output captures as `PARTIAL` in the AI Output cell and identify what is missing. Never substitute a summary for an exact transcript or claim access to unavailable historical logs. Use [references/capture-procedure.md](references/capture-procedure.md) for manual capture when needed.
+Preserve the complete original prompt and actual final response verbatim, including their internal formatting. Use sufficiently long fenced blocks when necessary to keep embedded headings, tables or fields separate from the audit structure. Prefer inline content and retain only necessary artifact links. If no final response is available, write only `[Chưa ghi nhận phản hồi cuối.]` in AI Output.
 
-Do not add human review, file manifests, AI decisions, hashes, or any other fields to the report or template. Keep human review separate under `docs/reviews/`; the existing [human-review template](assets/human-review.md) is for that separate record only. Check column count, capture accuracy, and link targets before finishing. Missing information remains explicitly unavailable; never fabricate it. This skill does not authorize later-phase work.
+Do not record opening commentary, tool logs, capture-process explanations, repeated transcript/metadata warnings, redundant capture links or duplicate content. Remove excess blank lines only outside original prompts and final responses.
+
+Supplement a missing timestamp or final response directly in its existing Interaction. Preserve actual prompt/final-response content and all existing interactions. Do not create another Interaction solely to supplement an old one. Keep captures, snapshots and evidence unchanged.
+
+Check sequential numbering, exactly four fields, original-content preservation and real timestamps. Human Review and AI Critique remain separate. See [references/capture-procedure.md](references/capture-procedure.md). This skill does not authorize other phases or actions.

@@ -1,7 +1,13 @@
-# Capturing prompts and outputs
+# Concise audit recording
 
-Preserve the exact available prompt and actual AI output. Long content may be stored in transcript files linked from the corresponding table cells. Keep existing raw captures unchanged. Do not claim that excerpts, generated-file lists, or summaries are complete transcripts.
+Use only `docs/audit/ai-audit.md`. Keep the declaration and one shared observation-time note at the beginning.
 
-If automatic full capture is unavailable, mark the AI Output cell `PARTIAL` and state which content is missing. After the response finishes, use the chat interface's export/copy function to save the actual interaction under `docs/audit/captures/` in its original export format or UTF-8 text. Include the actual messages and available tool results; identify any omissions. Link that capture from the appropriate cell and call it complete only after checking it.
+For each genuinely new interaction, append the next numbered entry with only AI Tool Name, Date and Time, User Prompt and AI Output. Use real verifiable observation times in `YYYY-MM-DD HH:mm:ss (UTC+7)`, without milliseconds or per-entry explanations. If a time is unavailable, write `[Chưa ghi nhận thời gian.]`; never guess.
 
-Use actual message times when available. Otherwise, clearly label an observed clock/capture time and mark the exact message time unavailable in the Date and Time cell. Never reconstruct missing output or timestamps. Do not add metadata fields or extra columns to the four-column report. Human review belongs separately under `docs/reviews/`.
+Copy the complete original prompt and actual final response verbatim. Preserve internal whitespace and formatting; use sufficiently long fenced blocks when needed. Retain necessary artifact links. If the final response is unavailable, AI Output contains only `[Chưa ghi nhận phản hồi cuối.]`.
+
+Do not add opening commentary, tool logs, capture/export explanations, repeated transcript/metadata warnings or redundant capture links. Remove extra blank lines only outside original content.
+
+When missing time or a final response becomes accessible, supplement its existing field directly. Do not append an Interaction merely for that supplement. Keep all existing interactions and original prompt/final-response content.
+
+Keep existing captures, snapshots and evidence unchanged. Do not create separate audit reports, auxiliary capture documents or scripts just to simplify an audit. Human Review and AI Critique remain separate.

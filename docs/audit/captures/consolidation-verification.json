@@ -1,0 +1,78 @@
+{
+  "verifiedAt": "2026-12-12T17:07:12.242478+07:00",
+  "sourceRecords": [
+    {
+      "source": "phase-01-bootstrap.md",
+      "sourceSHA256": "19dd4ed5d020b53e2d0f2968281637737bef502430cb420c74f4dd04d24b467d",
+      "interaction": "01",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    },
+    {
+      "source": "phase-01-audit-corrections.md",
+      "sourceSHA256": "87f6316108d111d55d0624a636b8c378e7f5a27c322a78a3b69748a948a24df0",
+      "interaction": "02",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    },
+    {
+      "source": "phase-02-analysis.md",
+      "sourceSHA256": "e6b824acc067024ebf10946aaf7093200f7a54bc2b00da47b0c4526bc96502b4",
+      "interaction": "03",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    },
+    {
+      "source": "phase-03-setup.md",
+      "sourceSHA256": "ebe2e386a1532cd98de4b47b54ea7a7b5b913b9d64503f04c8ff49c294218edc",
+      "interaction": "04",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    },
+    {
+      "source": "phase-04-fr04.md",
+      "sourceSHA256": "c341418c6e9aa2c961993893293d916edf84263f2b0eaadd16e5260255bec744",
+      "interaction": "05",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    },
+    {
+      "source": "phase-04-execution.md",
+      "sourceSHA256": "5acb725112995eb4f82b8ae982da5a1f9ccc21310d399cfaa578e43b1ad66f20",
+      "interaction": "06",
+      "allFourOriginalFieldsPreserved": true,
+      "fullAvailablePromptInline": true,
+      "fullAvailableOutputCaptureInline": true,
+      "visibleFinalInline": true
+    }
+  ],
+  "oldRecords": 6,
+  "currentInteraction": "07",
+  "totalInteractions": 7,
+  "historicalCapturesUnchanged": true,
+  "limitation": "All seven entries retain unavailable exact message timestamps and partial full-conversation output.",
+  "finalVerifiedAt": "2026-12-12T10:13:37.374072+00:00",
+  "removedSupersededReports": [
+    "phase-01-audit-corrections.md",
+    "phase-01-bootstrap.md",
+    "phase-02-analysis.md",
+    "phase-03-setup.md",
+    "phase-04-execution.md",
+    "phase-04-fr04.md"
+  ],
+  "protectedFileCount": 160,
+  "protectedFilesUnchanged": true,
+  "exactlyFourFieldsPerInteraction": true,
+  "noRenderedAuditTables": true,
+  "activeLinksValid": true
+}

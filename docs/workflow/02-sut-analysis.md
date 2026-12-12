@@ -191,4 +191,4 @@ Cần backend/admin, phiên admin hợp lệ, danh mục tồn tại, sản ph�
 4. Cần review việc backend reset DB khi startup và cách chuẩn bị dữ liệu được phép ở giai đoạn sau. Không dựa vào order hiện có sau restart.
 5. Các khác biệt tĩnh chưa phải bug đã xác minh. Cần môi trường thực, kiểm tra hành vi và bằng chứng trước kết luận/issue; không tạo GitHub Issue trong Phase 02.
 
-Đã áp dụng hai skill trong phạm vi đọc yêu cầu/source và ghi audit. Chưa thiết kế test cases, cài dependencies/Playwright, viết scripts, mở browser, chạy SUT, sửa source, commit/push hoặc chuyển sang phase tiếp theo. Xem [review riêng](../reviews/phase-02-analysis.md) và [AI Audit bốn cột](../audit/phase-02-analysis.md).
+Đã áp dụng hai skill trong phạm vi đọc yêu cầu/source và ghi audit. Chưa thiết kế test cases, cài dependencies/Playwright, viết scripts, mở browser, chạy SUT, sửa source, commit/push hoặc chuyển sang phase tiếp theo. Xem [review riêng](../reviews/phase-02-analysis.md) và [AI Audit hợp nhất](../audit/ai-audit.md#interaction-03).

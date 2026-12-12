@@ -10,6 +10,6 @@
 
 **AI Output:**
 
-<actual final response, verbatim, with necessary artifact links; if unavailable: [Chưa ghi nhận phản hồi cuối.]>
+<exact finalized completion response, saved here before sending the same final response; necessary artifact links included. Use [Chưa ghi nhận phản hồi cuối.] only for unavailable historical output or interrupted/incomplete tasks.>
 
 ---

@@ -18,3 +18,5 @@ Do not record opening commentary, tool logs, capture-process explanations, repea
 Supplement a missing timestamp or final response directly in its existing Interaction. Preserve actual prompt/final-response content and all existing interactions. Do not create another Interaction solely to supplement an old one. Keep captures, snapshots and evidence unchanged.
 
 Check sequential numbering, exactly four fields, original-content preservation and real timestamps. Human Review and AI Critique remain separate. See [references/capture-procedure.md](references/capture-procedure.md). This skill does not authorize other phases or actions.
+
+Before ending every completed repository task, finalize the exact user-facing completion response, save that same text in its Interaction's AI Output, then send it unchanged as the final response. Do not leave the current completed task with an output placeholder or require the user to remind you. If a final response changes before sending, update that same AI Output to match. Missing-output placeholders are only for genuinely unavailable historical output or interrupted/incomplete tasks.

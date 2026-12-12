@@ -11,3 +11,5 @@ Do not add opening commentary, tool logs, capture/export explanations, repeated 
 When missing time or a final response becomes accessible, supplement its existing field directly. Do not append an Interaction merely for that supplement. Keep all existing interactions and original prompt/final-response content.
 
 Keep existing captures, snapshots and evidence unchanged. Do not create separate audit reports, auxiliary capture documents or scripts just to simplify an audit. Human Review and AI Critique remain separate.
+
+Before ending every completed repository task, finalize the exact user-facing completion response, save that same text in its Interaction's AI Output, then send it unchanged as the final response. Do not leave the current completed task with an output placeholder or require the user to remind you. If a final response changes before sending, update that same AI Output to match. Missing-output placeholders are only for genuinely unavailable historical output or interrupted/incomplete tasks.

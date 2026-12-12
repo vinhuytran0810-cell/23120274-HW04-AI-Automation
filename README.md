@@ -2,9 +2,9 @@
 
 Student: **23120274**. System under test (SUT): EShop.
 
-Phase 03 setup is complete: SUT dependencies and Playwright are installed locally, and all three browsers passed environment/login checks. No business test cases are implemented. Review status: **PENDING_HUMAN_REVIEW**. See [the actual setup report](docs/workflow/03-setup.md) for commands, URLs, backup details, and verification limits.
+FR-04 now has **14 automated cases executed on all three browsers: 42 executions, 18 passed, 24 failed**. Each browser has 6 passed/8 failed; failures map to the reproduced phone-validation defect. Final status: **PENDING_HUMAN_REVIEW**. See [the FR-04 results and official reports](docs/workflow/04-fr04.md), [the prepared bug report](docs/bugs/FR04-BUG-001.md), and [the setup report](docs/workflow/03-setup.md).
 
-Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. The current Phase 03 authorization permits setup only; older bootstrap phase labels do not authorize business implementation.
+Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. The latest user request authorized FR-04 correction/execution only; older phase labels do not broaden that scope.
 
 ## Repository layout
 
@@ -39,4 +39,4 @@ Root `package.json` and lockfile pin Playwright Test `1.66.0`. Observed Node.js 
 
 `npm.cmd run check:environment` checks services and demo logins on Chromium, Firefox, and WebKit; it is an infrastructure helper, excluded from business case/commit counts. Future authorized business runs use `npm.cmd run test:feature -- FR-04 chromium` (substitute FR-10/FR-15 and firefox/webkit). The helper refuses absent cases and creates no report for them. Each actual feature/browser run gets a unique report directory and a visible student ID plus real ISO timestamp. The temporary setup HTML report stays under ignored `tmp/setup/`.
 
-Phase 03 results await human review. No business test design or next-phase work is authorized. Do not proceed automatically.
+FR-04 final results await human review. The three official HTML reports contain disclosed password-redacted step labels; raw copies remain private and ignored. No GitHub Issues were created, and no commit/push was performed. FR-10/FR-15 and later phases remain outside scope.

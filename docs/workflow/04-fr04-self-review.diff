@@ -1,0 +1,104 @@
+diff --git a/docs/audit/captures/phase-04-initial/profile.spec.js b/tests/FR-04/profile.spec.js
+index ea1ec7f..181209f 100644
+--- a/docs/audit/captures/phase-04-initial/profile.spec.js
++++ b/tests/FR-04/profile.spec.js
+@@ -8,6 +8,8 @@ test.describe('FR-04 – Personal Profile Management', () => {
+       test(`${scenario.id} – ${scenario.title}`, async ({ page }) => {
+         const profile = new ProfilePage(page);
+         await page.goto('/profile');
++        // Wait for React to render before asserting the absence of update controls.
++        await expect(page.locator('a[href="/login"]')).toBeVisible();
+         await expect(profile.form).toHaveCount(scenario.expected.profileFormCount);
+         await expect(profile.updateButton).toHaveCount(scenario.expected.updateButtonCount);
+       });
+@@ -16,10 +18,13 @@ test.describe('FR-04 – Personal Profile Management', () => {
+ 
+     test(`${scenario.id} – ${scenario.title}`, async ({ profileSession, accountFactory }, testInfo) => {
+       const { account, profile } = profileSession;
++      testInfo.annotations.push({ type: 'requirements', description: scenario.requirements.join(', ') });
+       if (scenario.action === 'inspect-email') {
+-        await expect(profile.email).toHaveValue(account.email);
+-        await expect(profile.email).not.toBeEditable();
+-        expect((await account.readProfile()).email).toBe(account.email);
++        const expectedEmail = scenario.expected.email === '$ACCOUNT_EMAIL'
++          ? account.email : scenario.expected.email;
++        await expect(profile.email).toHaveValue(expectedEmail);
++        await expect(profile.email).toBeEditable({ editable: scenario.expected.editable });
++        expect((await account.readProfile()).email).toBe(expectedEmail);
+         return;
+       }
+ 
+@@ -38,14 +43,16 @@ test.describe('FR-04 – Personal Profile Management', () => {
+         const saved = await account.readProfile();
+         return { name: saved.name, phone: saved.phone, shipping_address: saved.shipping_address };
+       };
+-      await expect.poll(readSaved, { message: `${scenario.id}: persisted profile must follow SRS` }).toEqual(expectedProfile);
+-
++      // Independent invariants must not disappear behind a primary save failure.
+       if (observer) {
+-        expect(await observer.readProfile(), 'Updating A must not change B').toEqual(observer.baseline);
++        const expectedObserver = scenario.expected.observerProfile === '$OBSERVER_BASELINE'
++          ? observer.baseline : scenario.expected.observerProfile;
++        expect.soft(await observer.readProfile(), 'Updating A must not change B').toEqual(expectedObserver);
+       }
+       if (scenario.action === 'submit-check-role') {
+-        expect((await account.readProfile()).role).toBe(scenario.expected.role);
++        expect.soft((await account.readProfile()).role).toBe(scenario.expected.role);
+       }
++      await expect.poll(readSaved, { message: `${scenario.id}: persisted profile must follow SRS` }).toEqual(expectedProfile);
+       await profile.page.reload();
+       await profile.expectValues(expectedProfile, account.email);
+     });
+
+diff --git a/docs/audit/captures/phase-04-initial/fr04.fixture.js b/fixtures/fr04.fixture.js
+index addce34..9b8562f 100644
+--- a/docs/audit/captures/phase-04-initial/fr04.fixture.js
++++ b/fixtures/fr04.fixture.js
+@@ -40,10 +40,11 @@ const test = base.extend({
+       const login = await api('POST', '/api/login', { body: { email, password } });
+       const token = login.token;
+       expect(typeof token, 'Setup login must return a token').toBe('string');
++      expect(token.length, 'Setup token must not be empty').toBeGreaterThan(0);
+       const readProfile = async () => safeProfile(await api('GET', '/api/users/me', { token }));
+       await api('PUT', '/api/users/me', { token, body: profile });
+       const baseline = await readProfile();
+-      expect(baseline).toMatchObject({ ...profile, email, id: registered.id });
++      expect(baseline).toMatchObject({ ...profile, email, id: registered.id, role: data.setup.expectedRole });
+       return { id: registered.id, email, password, baseline, readProfile };
+     };
+     try {
+@@ -55,11 +56,19 @@ const test = base.extend({
+           password: process.env.ESHOP_ADMIN_PASSWORD || data.setup.cleanupAdmin.password,
+         };
+         const admin = await api('POST', '/api/login', { body: credentials });
++        expect(admin.user.role, 'Cleanup requires an actual admin account').toBe('admin');
++        const cleanupErrors = [];
+         for (const id of createdIds.reverse()) {
+-          await api('DELETE', `/api/admin/users/${id}`, { token: admin.token });
++          try {
++            await api('DELETE', `/api/admin/users/${id}`, { token: admin.token });
++          } catch (error) {
++            cleanupErrors.push(error);
++          }
+         }
+         const remaining = await api('GET', '/api/admin/users', { token: admin.token });
+-        expect(remaining.filter((user) => createdIds.includes(user.id)), 'Cleanup must remove only this test account set').toEqual([]);
++        const remainingIds = remaining.filter((user) => createdIds.includes(user.id)).map((user) => user.id);
++        if (remainingIds.length) cleanupErrors.push(new Error(`FR04 cleanup left temporary account IDs: ${remainingIds.join(', ')}`));
++        if (cleanupErrors.length) throw new AggregateError(cleanupErrors, 'FR04 temporary account cleanup failed');
+       }
+     }
+   },
+
+diff --git a/docs/audit/captures/phase-04-initial/fr04-profile.json b/test-data/fr04-profile.json
+index 290c2e9..86cea54 100644
+--- a/docs/audit/captures/phase-04-initial/fr04-profile.json
++++ b/test-data/fr04-profile.json
+@@ -6,6 +6,7 @@
+     "emailPrefix": "hw04-fr04-",
+     "emailDomain": "example.test",
+     "password": "Fr04Fixture123!",
++    "expectedRole": "user",
+     "profile": {
+       "name": "Nguyễn An Khởi Tạo",
+       "phone": "0901234567",

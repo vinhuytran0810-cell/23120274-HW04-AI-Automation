@@ -1,0 +1,2020 @@
+{
+  "recordedAt": "2026-12-12T08:22:41.727015+00:00",
+  "uniqueAutomatedCases": 14,
+  "executedBrowserCases": 42,
+  "passed": 18,
+  "failed": 24,
+  "skipped": 0,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "runId": "2026-12-12T08-12-51-103Z-c01df371-e68b-4991-8a8b-05f0b17f9df8",
+      "runStartedAt": "2026-12-12T08:12:51.103Z",
+      "runnerStartTimeEpochMs": 1797063171106,
+      "durationMs": 58685.209,
+      "exitCode": 1,
+      "officialReport": "reports/chromium/FR-04/2026-12-12T08-12-51-103Z-c01df371-e68b-4991-8a8b-05f0b17f9df8/index.html",
+      "stats": {
+        "total": 14,
+        "expected": 6,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "privacyScan": {
+        "knownPasswordOccurrences": 0,
+        "jwtOccurrences": 0,
+        "traceFiles": 0
+      },
+      "cases": [
+        {
+          "id": "FR04-001",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-001",
+              "expected": {
+                "name": "Trần Minh An",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/d04fdd2e7777f4f786d9eaa528e31ef0956b42c0.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/4463a4cf2eb90289cae39476f9fe91404a70c074.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-002",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-002",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/6e7adfe4e921d4ae4f501cac5fb59a59665fd102.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/b17aeeb9d96b086ea5029545c5837fe0bf77a0a2.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-003",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-003",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "09123456789",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/27dc1839cfdd9d10f769c4377df590eb973be2f7.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/8e1f63b8f84109f004f7dabb2b13770b6077a475.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-004",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-004",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "48 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/912f9081dc0143ddc960ec28cee4a18e9b449ec6.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/e379904214cecad253f2953e57ef8ed5e241afac.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-005",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-005",
+              "expected": {
+                "name": "Phạm Hoàng Mai",
+                "phone": "0934567890",
+                "shipping_address": "60 Nguyễn Trãi, Quận 5, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/79571e1357f6ee8c89d63c6409044e6d788f0272.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/f55049e2b69d29603fe94a97c7ab6a29d2afa5a0.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-006",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "put-finished",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Cập nhật thành công!"
+                }
+              ],
+              "updates": [
+                {
+                  "method": "PUT",
+                  "path": "/api/users/me",
+                  "status": 200
+                }
+              ],
+              "completion": "put-finished"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-006",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "1912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/d4c85c1c4758b1de9213645e9141ed2a6de1272b.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/2ec7425c80403f2b1e61483930f4ebf44d28dcd9.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-007",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-007",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-008",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-008",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-009",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-009",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-010",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-010",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-011",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "email UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-012",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "anonymous UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-013",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-013",
+              "expected": {
+                "name": "Võ Thanh Hà",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/46ee92499cbb479bce11774a1214ed379196518d.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/0f1badb43628800f2c19b6831770a02a002ac52e.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-014",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-014",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "18 Hai Bà Trưng, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/14dea3ce5fd07e6f63a7617d7fc9586305d0fbaf.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/4c54232d8ec20518288b78d29e9e41a5692e5dcc.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "runId": "2026-12-12T08-14-40-046Z-572a26c0-300a-43c4-a736-93140c32fdac",
+      "runStartedAt": "2026-12-12T08:14:40.046Z",
+      "runnerStartTimeEpochMs": 1797063280049,
+      "durationMs": 95514.511,
+      "exitCode": 1,
+      "officialReport": "reports/firefox/FR-04/2026-12-12T08-14-40-046Z-572a26c0-300a-43c4-a736-93140c32fdac/index.html",
+      "stats": {
+        "total": 14,
+        "expected": 6,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "privacyScan": {
+        "knownPasswordOccurrences": 0,
+        "jwtOccurrences": 0,
+        "traceFiles": 0
+      },
+      "cases": [
+        {
+          "id": "FR04-001",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-001",
+              "expected": {
+                "name": "Trần Minh An",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/af9902208247fbae0841a3ebd249c25f6e6fd42a.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/2212295f5df1b778122741b945d33a39d14b55a2.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-002",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-002",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/9d5b872b9fa01293cba75ae4aa1aedf6b64f0331.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/6904dfa265a9f96efbb82002ef5b8d6d0937d6fd.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-003",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-003",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "09123456789",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/272d84dda7719cf3f56c8f17e149bc2487b176ca.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/01b767269371ca5ca850af308cf276487e2fa254.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-004",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-004",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "48 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/1952a30949f0f6ca5cd355af494c1c87c61ec3c9.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/207686fb2f2f28bcc0abda12e58fe795296267a8.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-005",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-005",
+              "expected": {
+                "name": "Phạm Hoàng Mai",
+                "phone": "0934567890",
+                "shipping_address": "60 Nguyễn Trãi, Quận 5, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/bab6101348d012c8b9f89f191fab93ab31e3f624.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/0b141d07f5a2dbff13f281bb25462f21599b1524.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-006",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "put-finished",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Cập nhật thành công!"
+                }
+              ],
+              "updates": [
+                {
+                  "method": "PUT",
+                  "path": "/api/users/me",
+                  "status": 200
+                }
+              ],
+              "completion": "put-finished"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-006",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "1912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/7b5c37a344d2403a7ae83c973e5bb7a2d7c8dcea.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/6c44082c5b469a35f8d333100ea1fae3ddf0523b.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-007",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-007",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-008",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-008",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-009",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-009",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-010",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-010",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-011",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "email UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-012",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "anonymous UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-013",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-013",
+              "expected": {
+                "name": "Võ Thanh Hà",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/4a305dbf55083037b3702bc2fdda4f58891de25b.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/a6a9633c2202b99a7982128b9e63198674c60fcb.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-014",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-014",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "18 Hai Bà Trưng, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/3497c69484ed910b80f6aeae1fced15e2f9eb884.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/43ca0771af3579dd715f22ea0daeb7b198a1b004.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "runId": "2026-12-12T08-16-38-363Z-ace5b8df-8a55-4654-8382-a06122946338",
+      "runStartedAt": "2026-12-12T08:16:38.363Z",
+      "runnerStartTimeEpochMs": 1797063398366,
+      "durationMs": 56817.539,
+      "exitCode": 1,
+      "officialReport": "reports/webkit/FR-04/2026-12-12T08-16-38-363Z-ace5b8df-8a55-4654-8382-a06122946338/index.html",
+      "stats": {
+        "total": 14,
+        "expected": 6,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "privacyScan": {
+        "knownPasswordOccurrences": 0,
+        "jwtOccurrences": 0,
+        "traceFiles": 0
+      },
+      "cases": [
+        {
+          "id": "FR04-001",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-001",
+              "expected": {
+                "name": "Trần Minh An",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/e29e44af85e91bb31ead79f83103ef35004c93e0.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/77822fe8aacfeb985fef2550af1b046069ed855d.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-002",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-002",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/081a2b95f8c1f654c32dd01c684f307348378b91.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/208269b20b32fbad5202d6567a7577212110bd09.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-003",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-003",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "09123456789",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/05d0d43b51b68603ed9878d6bb1f250c61f9cc02.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/f2694b053e5e4eca8e21b4ad06d605048b29f070.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-004",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-004",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "48 Điện Biên Phủ, Bình Thạnh, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/99000063f0caa7a1532cfd1abdd1845759ce62c5.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/75e70a5d6a09c1ba1e43b4b8c6c984c5af84ffdd.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-005",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-005",
+              "expected": {
+                "name": "Phạm Hoàng Mai",
+                "phone": "0934567890",
+                "shipping_address": "60 Nguyễn Trãi, Quận 5, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/b76134f0765025ed561f3ceb167c8661d612b5bb.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/c8f6d33c0892ed1d05eb6a8d4346aeaf7c4c16af.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-006",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "put-finished",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Cập nhật thành công!"
+                }
+              ],
+              "updates": [
+                {
+                  "method": "PUT",
+                  "path": "/api/users/me",
+                  "status": 200
+                }
+              ],
+              "completion": "put-finished"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-006",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "1912345678",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/b74e6d7de7ebd871caf78eb4ab4a9cfc73af3ae9.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/00b370303eec53d4ccfbc275f7163902d018eaa0.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-007",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-007",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-008",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-008",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-009",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-009",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-010",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-010",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            }
+          ]
+        },
+        {
+          "id": "FR04-011",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "email UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-012",
+          "status": "passed",
+          "failureCategory": null,
+          "bugId": null,
+          "businessStage": "anonymous UI check",
+          "postUpdateInvariant": "not applicable",
+          "evidence": {},
+          "attachments": []
+        },
+        {
+          "id": "FR04-013",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-013",
+              "expected": {
+                "name": "Võ Thanh Hà",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/0ad35b22ce674ce343484f1ad4b6635eb902f6ad.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/30ef694dbc6c4b2465fbbed606ff32378517ac71.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        {
+          "id": "FR04-014",
+          "status": "failed",
+          "failureCategory": "SUT defect",
+          "bugId": "FR04-BUG-001",
+          "businessStage": "client-handler-returned",
+          "postUpdateInvariant": "NOT_VERIFIED: own update failed",
+          "evidence": {
+            "profile-feedback": {
+              "dialogs": [
+                {
+                  "type": "alert",
+                  "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+                }
+              ],
+              "updates": [],
+              "completion": "client-handler-returned"
+            },
+            "profile-persistence": {
+              "caseId": "FR04-014",
+              "expected": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "18 Hai Bà Trưng, Quận 1, TP.HCM"
+              },
+              "actual": {
+                "name": "Nguyễn An Khởi Tạo",
+                "phone": "0901234567",
+                "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+              }
+            }
+          },
+          "attachments": [
+            {
+              "name": "profile-feedback",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "profile-persistence",
+              "path": null,
+              "contentType": "application/json"
+            },
+            {
+              "name": "screenshot",
+              "path": "data/cbef9a942f35837578d424e8a3c1252145a8cd53.png",
+              "contentType": "image/png"
+            },
+            {
+              "name": "error-context",
+              "path": "data/e937fc5c50b22b143b7cc9d96623141ac85623e9.md",
+              "contentType": "text/markdown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

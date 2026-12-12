@@ -1,0 +1,123 @@
+# Phase 04 – Automation FR-04: Từ thiết kế đến Human Review
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc SRS trong eshop-sut/README.md và các báo cáo Phase 02, Phase 03.
+
+
+
+Tôi cho phép thực hiện liên tục các bước dưới đây cho FR-04 – Personal Profile Management. Không cần dừng hoặc hỏi xác nhận giữa các bước, trừ khi có yêu cầu nghiệp vụ chưa rõ ảnh hưởng trực tiếp đến kết quả kiểm thử.
+
+## Bước 1 – Phân tích yêu cầu và giao diện
+
+- Đọc lại các yêu cầu FR-04 trong SRS.
+- Kiểm tra SUT đang hoạt động.
+- Quan sát Web UI thực tế để xác minh selectors và luồng thao tác.
+- Xác định điều kiện tiên quyết và cách chuẩn bị dữ liệu độc lập cho mỗi test case.
+
+## Bước 2 – Thiết kế test cases
+
+Thiết kế tối thiểu 12 test cases khác nhau cho FR-04, có thể automation thông qua Web Frontend.
+
+
+
+Tập trung vào các yêu cầu trong SRS:
+
+- Cập nhật họ tên.
+- Cập nhật số điện thoại.
+- Cập nhật địa chỉ giao hàng.
+- Điện thoại bắt đầu bằng 0.
+- Điện thoại dài 10–11 chữ số.
+- Email không được thay đổi qua giao diện.
+- Các yêu cầu FR-04 khác có thể kiểm thử qua Web UI.
+
+Sử dụng Positive, Negative và Edge cases khi phù hợp.
+
+
+
+Mỗi test case cần có ID, mục tiêu, điều kiện tiên quyết, test data, các bước thực hiện và Expected Result.
+
+
+
+Không tự bổ sung business rules ngoài SRS. Không thiết kế test case dựa hoàn toàn vào những lỗi đã phát hiện trong source code.
+
+## Bước 3 – Chuẩn bị test data
+
+- Chuyển dữ liệu kiểm thử sang file JSON riêng trong test-data/.
+- Liên kết dữ liệu với Test Case ID tương ứng.
+- Lưu input và expected result cần thiết.
+- Không hardcode bộ test data dưới dạng array hoặc object trong test scripts.
+- Đảm bảo dữ liệu và điều kiện tiên quyết không làm các test case phụ thuộc vào thứ tự chạy.
+
+## Bước 4 – Sinh automation scripts
+
+Sử dụng Playwright Test và JavaScript với framework hiện có.
+
+- Đặt test scripts trong tests/FR-04/.
+- Chuyển toàn bộ test cases đã thiết kế thành automation scripts.
+- Sử dụng external JSON test data.
+- Áp dụng ít nhất ba assertion patterns khác nhau, phù hợp với mục tiêu kiểm thử.
+- Ưu tiên selectors ổn định và cơ chế auto-wait của Playwright.
+- Xử lý native JavaScript alert đúng cách.
+- Kiểm tra kết quả thực tế và dữ liệu được lưu khi phù hợp, không chỉ kiểm tra thông báo thành công.
+- Không thay đổi Expected Result để phù hợp với hành vi sai của SUT.
+- Chỉ tạo helper hoặc Page Object khi thực sự cần thiết.
+
+Giữ nguyên cấu hình Playwright hiện tại nếu không phát hiện vấn đề ảnh hưởng trực tiếp đến việc triển khai.
+
+## Bước 5 – AI Self-review
+
+Sau khi sinh scripts, tự kiểm tra:
+
+- Số lượng test cases và mức độ bao phủ yêu cầu FR-04.
+- Sự tương ứng giữa test cases, JSON data và automation scripts.
+- Tính chính xác của Expected Result.
+- Chất lượng selectors và assertions.
+- Việc xử lý dữ liệu giữa các test case.
+- Khả năng chạy trên ba browsers.
+- Những hạn chế, thiếu sót hoặc giả định còn tồn tại.
+
+Kiểm tra syntax và sử dụng Playwright --list để xác minh test cases được nhận diện đúng.
+
+
+
+Không coi AI Self-review là Human Review.
+
+
+
+Giữ lại phiên bản script ban đầu và ghi nhận các chỉnh sửa thực tế trong quá trình AI Self-review để phục vụ phân tích AI.
+
+## Bước 6 – Chuẩn bị kết quả cho Human Review
+
+Ghi kết quả vào docs/workflow/04-fr04.md, gồm:
+
+- Yêu cầu FR-04 được kiểm thử.
+- Danh sách test cases.
+- Cách tổ chức JSON test data.
+- Các automation scripts đã tạo.
+- Các assertion patterns đã sử dụng.
+- Kết quả AI Self-review.
+- Những hạn chế hoặc điểm cần Human Review.
+
+Ghi nhận tương tác AI theo đúng bốn cột của AI Audit Report.
+
+
+
+Đề xuất các mốc Git commit có ý nghĩa dựa trên những thay đổi test scripts thực tế. Không tạo commit giả hoặc chia nhỏ thay đổi một cách hình thức.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-04.
+- Không bắt buộc sử dụng lại test cases HW02.
+- Không sửa source code EShop.
+- Chưa thực thi bộ test nghiệp vụ.
+- Không tạo HTML report nghiệp vụ hoặc kết quả Pass/Fail giả.
+- Không tạo bug report hoặc GitHub Issues khi chưa xác minh lỗi.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Không triển khai FR-10 và FR-15.
+
+Thực hiện tuần tự tất cả các bước trên trong cùng phiên làm việc. Sau khi hoàn thành, liệt kê các file đã tạo hoặc sửa và dừng tại Human Review với trạng thái PENDING_HUMAN_REVIEW.

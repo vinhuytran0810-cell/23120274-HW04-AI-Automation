@@ -1,0 +1,217 @@
+{
+  "feature": "FR-04",
+  "source": "eshop-sut/README.md:62-67",
+  "setup": {
+    "apiBaseURL": "http://localhost:3000",
+    "emailPrefix": "hw04-fr04-",
+    "emailDomain": "example.test",
+    "password": "Fr04Fixture123!",
+    "profile": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0901234567",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    },
+    "observerProfile": {
+      "name": "Lê Bình Đối Chiếu",
+      "phone": "09876543210",
+      "shipping_address": "25 Nguyễn Huệ, Quận 1, TP.HCM"
+    },
+    "cleanupAdmin": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!"
+    }
+  },
+  "cases": [
+    {
+      "id": "FR04-001",
+      "title": "Cập nhật riêng họ tên tiếng Việt",
+      "objective": "Lưu họ tên mới và giữ điện thoại, địa chỉ không sửa.",
+      "kind": "Positive",
+      "requirements": ["FR-04:update-name"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "name": "Trần Minh An" },
+      "steps": ["Đăng nhập tài khoản riêng, mở /profile và kiểm tra baseline.", "Đổi Họ Tên rồi bấm Cập nhật, xử lý alert.", "Đọc lại hồ sơ được lưu và reload trang để đối chiếu."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Trần Minh An", "phone": "0901234567", "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM" }
+      }
+    },
+    {
+      "id": "FR04-002",
+      "title": "Chấp nhận điện thoại 10 chữ số bắt đầu bằng 0",
+      "objective": "Kiểm tra biên dưới hợp lệ của độ dài điện thoại và giữ số 0 đầu.",
+      "kind": "Edge-Positive",
+      "requirements": ["FR-04:update-phone", "FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "0912345678" },
+      "steps": ["Đăng nhập tài khoản riêng, mở /profile và kiểm tra baseline.", "Nhập điện thoại 0912345678 rồi bấm Cập nhật, xử lý alert.", "Đọc lại dữ liệu và reload; đối chiếu toàn bộ hồ sơ."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Nguyễn An Khởi Tạo", "phone": "0912345678", "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM" }
+      }
+    },
+    {
+      "id": "FR04-003",
+      "title": "Chấp nhận điện thoại 11 chữ số bắt đầu bằng 0",
+      "objective": "Kiểm tra biên trên hợp lệ theo SRS, không thay bằng giới hạn implementation.",
+      "kind": "Edge-Positive",
+      "requirements": ["FR-04:update-phone", "FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "09123456789" },
+      "steps": ["Đăng nhập tài khoản riêng, mở /profile và kiểm tra baseline.", "Nhập điện thoại 09123456789 rồi bấm Cập nhật, xử lý alert.", "Đọc lại dữ liệu và reload; điện thoại phải giữ đủ 11 chữ số."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Nguyễn An Khởi Tạo", "phone": "09123456789", "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM" }
+      }
+    },
+    {
+      "id": "FR04-004",
+      "title": "Cập nhật riêng địa chỉ giao hàng mặc định",
+      "objective": "Lưu địa chỉ mới, giữ nguyên tên và điện thoại.",
+      "kind": "Positive",
+      "requirements": ["FR-04:update-address"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "shipping_address": "48 Điện Biên Phủ, Bình Thạnh, TP.HCM" },
+      "steps": ["Đăng nhập tài khoản riêng, mở /profile và kiểm tra baseline.", "Đổi Địa chỉ giao hàng rồi bấm Cập nhật, xử lý alert.", "Đọc lại dữ liệu và reload; tên/điện thoại phải không đổi."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Nguyễn An Khởi Tạo", "phone": "0901234567", "shipping_address": "48 Điện Biên Phủ, Bình Thạnh, TP.HCM" }
+      }
+    },
+    {
+      "id": "FR04-005",
+      "title": "Cập nhật đồng thời ba trường được phép",
+      "objective": "Lưu đồng thời tên, điện thoại hợp lệ và địa chỉ đúng người dùng.",
+      "kind": "Positive",
+      "requirements": ["FR-04:update-name", "FR-04:update-phone", "FR-04:update-address"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "name": "Phạm Hoàng Mai", "phone": "0934567890", "shipping_address": "60 Nguyễn Trãi, Quận 5, TP.HCM" },
+      "steps": ["Đăng nhập tài khoản riêng, mở /profile và kiểm tra baseline.", "Điền cả ba giá trị input rồi bấm Cập nhật, xử lý alert.", "Đọc lại dữ liệu và reload; so sánh cả ba giá trị."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Phạm Hoàng Mai", "phone": "0934567890", "shipping_address": "60 Nguyễn Trãi, Quận 5, TP.HCM" }
+      }
+    },
+    {
+      "id": "FR04-006",
+      "title": "Từ chối điện thoại 10 chữ số không bắt đầu bằng 0",
+      "objective": "Không lưu số sai chữ số đầu dù đủ độ dài.",
+      "kind": "Negative",
+      "requirements": ["FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "1912345678" },
+      "steps": ["Đăng nhập tài khoản riêng và xác nhận baseline hợp lệ.", "Nhập điện thoại 1912345678, bấm Cập nhật và xử lý alert.", "Đọc lại hồ sơ và reload; baseline phải được giữ nguyên."],
+      "expected": { "outcome": "rejected", "profile": "$BASELINE" }
+    },
+    {
+      "id": "FR04-007",
+      "title": "Từ chối điện thoại chỉ có 9 chữ số",
+      "objective": "Kiểm tra giá trị ngay dưới biên 10 chữ số.",
+      "kind": "Edge-Negative",
+      "requirements": ["FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "091234567" },
+      "steps": ["Đăng nhập tài khoản riêng và xác nhận baseline hợp lệ.", "Nhập điện thoại 091234567, bấm Cập nhật và xử lý alert.", "Đọc lại hồ sơ và reload; không lưu giá trị ngắn hơn SRS."],
+      "expected": { "outcome": "rejected", "profile": "$BASELINE" }
+    },
+    {
+      "id": "FR04-008",
+      "title": "Từ chối điện thoại có 12 chữ số",
+      "objective": "Kiểm tra giá trị ngay trên biên 11 chữ số.",
+      "kind": "Edge-Negative",
+      "requirements": ["FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "091234567890" },
+      "steps": ["Đăng nhập tài khoản riêng và xác nhận baseline hợp lệ.", "Nhập điện thoại 091234567890, bấm Cập nhật và xử lý alert.", "Đọc lại hồ sơ và reload; không lưu giá trị dài hơn SRS."],
+      "expected": { "outcome": "rejected", "profile": "$BASELINE" }
+    },
+    {
+      "id": "FR04-009",
+      "title": "Từ chối điện thoại chứa chữ cái",
+      "objective": "Điện thoại có 10 ký tự nhưng không phải 10 chữ số phải bị từ chối.",
+      "kind": "Negative",
+      "requirements": ["FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "09123A5678" },
+      "steps": ["Đăng nhập tài khoản riêng và xác nhận baseline hợp lệ.", "Nhập điện thoại 09123A5678, bấm Cập nhật và xử lý alert.", "Đọc lại hồ sơ và reload; baseline phải không đổi."],
+      "expected": { "outcome": "rejected", "profile": "$BASELINE" }
+    },
+    {
+      "id": "FR04-010",
+      "title": "Từ chối điện thoại chứa dấu phân cách",
+      "objective": "Chuỗi 11 ký tự chứa dấu gạch nối không đáp ứng yêu cầu chữ số.",
+      "kind": "Negative",
+      "requirements": ["FR-04:phone-format"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit",
+      "input": { "phone": "0912-345678" },
+      "steps": ["Đăng nhập tài khoản riêng và xác nhận baseline hợp lệ.", "Nhập điện thoại 0912-345678, bấm Cập nhật và xử lý alert.", "Đọc lại hồ sơ và reload; baseline phải không đổi."],
+      "expected": { "outcome": "rejected", "profile": "$BASELINE" }
+    },
+    {
+      "id": "FR04-011",
+      "title": "Email hiển thị nhưng không chỉnh sửa qua giao diện",
+      "objective": "Email không editable; đọc lại vẫn là email của tài khoản hiện tại.",
+      "kind": "Negative-UI",
+      "requirements": ["FR-04:email-immutable"],
+      "precondition": "isolated-signed-in-account",
+      "action": "inspect-email",
+      "input": {},
+      "steps": ["Đăng nhập tài khoản riêng và mở /profile.", "Kiểm tra giá trị email và trạng thái không thể chỉnh sửa, không gỡ disabled bằng JavaScript.", "Đọc lại email được lưu, không submit thay đổi email ngoài UI."],
+      "expected": { "outcome": "not-editable", "email": "$ACCOUNT_EMAIL", "editable": false }
+    },
+    {
+      "id": "FR04-012",
+      "title": "Chưa đăng nhập không có form cập nhật hồ sơ",
+      "objective": "Người chưa xác thực không được sử dụng chức năng cập nhật hồ sơ.",
+      "kind": "Negative-Access",
+      "requirements": ["FR-04:authenticated"],
+      "precondition": "fresh-anonymous-browser-context",
+      "action": "anonymous",
+      "input": {},
+      "steps": ["Dùng browser context mới không token/cookie đăng nhập.", "Mở trực tiếp /profile.", "Xác nhận không có form/nút Cập nhật để sửa hồ sơ."],
+      "expected": { "outcome": "authentication-required", "profileFormCount": 0, "updateButtonCount": 0 }
+    },
+    {
+      "id": "FR04-013",
+      "title": "Cập nhật hồ sơ A không làm đổi hồ sơ B",
+      "objective": "Kiểm tra tính cô lập người dùng trong thao tác cập nhật UI hợp lệ.",
+      "kind": "Positive-Isolation",
+      "requirements": ["FR-04:own-profile-only"],
+      "precondition": "two-isolated-accounts-signed-in-as-A",
+      "action": "submit-with-observer",
+      "input": { "name": "Võ Thanh Hà" },
+      "steps": ["Tạo hai tài khoản riêng A/B với baseline khác nhau; đăng nhập UI bằng A.", "Đổi tên A thành Võ Thanh Hà rồi bấm Cập nhật, xử lý alert.", "Đối chiếu A được lưu/reload và B vẫn giữ nguyên toàn bộ baseline."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Võ Thanh Hà", "phone": "0901234567", "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM" },
+        "observerProfile": "$OBSERVER_BASELINE"
+      }
+    },
+    {
+      "id": "FR04-014",
+      "title": "Cập nhật hồ sơ qua UI không làm thay đổi role user",
+      "objective": "Role của regular user giữ nguyên sau cập nhật hợp lệ qua form hiện có; không kiểm thử payload giả mạo.",
+      "kind": "Positive-Role-Invariant",
+      "requirements": ["FR-04:role-immutable"],
+      "precondition": "isolated-signed-in-account",
+      "action": "submit-check-role",
+      "input": { "shipping_address": "18 Hai Bà Trưng, Quận 1, TP.HCM" },
+      "steps": ["Đăng nhập tài khoản riêng có role user và mở /profile.", "Đổi địa chỉ qua form rồi bấm Cập nhật, xử lý alert.", "Đọc lại dữ liệu/reload; địa chỉ mới được lưu và role vẫn là user."],
+      "expected": {
+        "outcome": "saved",
+        "profile": { "name": "Nguyễn An Khởi Tạo", "phone": "0901234567", "shipping_address": "18 Hai Bà Trưng, Quận 1, TP.HCM" },
+        "role": "user"
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "caseId": "FR04-002",
+    "browser": "chromium",
+    "browserVersion": "160.0.8195.19",
+    "observedAt": "2026-12-12T08:17:59.945Z",
+    "baseline": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0901234567",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    },
+    "input": {
+      "phone": "0912345678"
+    },
+    "expected": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0912345678",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    },
+    "feedback": {
+      "dialogs": [
+        {
+          "type": "alert",
+          "message": "Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."
+        }
+      ],
+      "updates": [],
+      "completion": "client-handler-returned"
+    },
+    "actual": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0901234567",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    }
+  },
+  {
+    "caseId": "FR04-006",
+    "browser": "chromium",
+    "browserVersion": "160.0.8195.19",
+    "observedAt": "2026-12-12T08:18:00.529Z",
+    "baseline": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0901234567",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    },
+    "input": {
+      "phone": "1912345678"
+    },
+    "expected": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "0901234567",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    },
+    "feedback": {
+      "dialogs": [
+        {
+          "type": "alert",
+          "message": "Cập nhật thành công!"
+        }
+      ],
+      "updates": [
+        {
+          "method": "PUT",
+          "path": "/api/users/me",
+          "status": 200
+        }
+      ],
+      "completion": "put-finished"
+    },
+    "actual": {
+      "name": "Nguyễn An Khởi Tạo",
+      "phone": "1912345678",
+      "shipping_address": "12 Lê Lợi, Quận 1, TP.HCM"
+    }
+  }
+]

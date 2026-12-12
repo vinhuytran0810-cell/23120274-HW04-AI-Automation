@@ -1,0 +1,189 @@
+{
+  "processedAt": "2026-12-12T08:19:09.006375+00:00",
+  "purpose": "Disclosed password redaction in public report step labels; native outcomes and evidence unchanged",
+  "reports": [
+    {
+      "browser": "chromium",
+      "publicReport": "reports/chromium/FR-04/2026-12-12T08-12-51-103Z-c01df371-e68b-4991-8a8b-05f0b17f9df8",
+      "privateOriginal": "evidence/fr04-private/chromium/2026-12-12T08-12-51-103Z-c01df371-e68b-4991-8a8b-05f0b17f9df8",
+      "originalIndexSHA256": "9be79b2215d1ac86f3e10659b1be56b903bda2ab8169b8862b8f591c5a563606",
+      "sanitizedIndexSHA256": "e403853d05d3dbcb42f25fa5f8e391f7cc0b29d77d16bf19a057e32c2999deae",
+      "redactedStepLabels": [
+        {
+          "field": "aee72179e88876a519e7.json/tests/0/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/1/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/2/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/3/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/4/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/5/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/6/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/7/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/8/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/9/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/10/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/12/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/13/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "publicReport": "reports/firefox/FR-04/2026-12-12T08-14-40-046Z-572a26c0-300a-43c4-a736-93140c32fdac",
+      "privateOriginal": "evidence/fr04-private/firefox/2026-12-12T08-14-40-046Z-572a26c0-300a-43c4-a736-93140c32fdac",
+      "originalIndexSHA256": "8414ba4258824b8d9aa4c8885992e257bc752ad8f81784ac8b56407351ff8708",
+      "sanitizedIndexSHA256": "1a8082d8b2d9bc7cc09bc75dc081770489ed848afcf299e88994c22a792113a3",
+      "redactedStepLabels": [
+        {
+          "field": "aee72179e88876a519e7.json/tests/0/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/1/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/2/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/3/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/4/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/5/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/6/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/7/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/8/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/9/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/10/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/12/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/13/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "publicReport": "reports/webkit/FR-04/2026-12-12T08-16-38-363Z-ace5b8df-8a55-4654-8382-a06122946338",
+      "privateOriginal": "evidence/fr04-private/webkit/2026-12-12T08-16-38-363Z-ace5b8df-8a55-4654-8382-a06122946338",
+      "originalIndexSHA256": "e56b803786811691aafaf80494afa35e37b10b12904fed7fc39689e31eb6b322",
+      "sanitizedIndexSHA256": "8ac6be5aae952bc1370e8d0436ceefe5186e11b90b87fbc6d4184ccf3176d317",
+      "redactedStepLabels": [
+        {
+          "field": "aee72179e88876a519e7.json/tests/0/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/1/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/2/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/3/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/4/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/5/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/6/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/7/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/8/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/9/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/10/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/12/results/0/steps/0/steps/3/steps/6/title",
+          "count": 1
+        },
+        {
+          "field": "aee72179e88876a519e7.json/tests/13/results/0/steps/0/steps/4/steps/6/title",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

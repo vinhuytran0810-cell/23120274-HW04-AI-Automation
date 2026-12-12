@@ -1,0 +1,122 @@
+# Phase 04 – Chỉnh sửa, thực thi và hoàn thành FR-04
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc báo cáo docs/workflow/04-fr04.md và toàn bộ automation FR-04 hiện tại.
+
+Thực hiện liên tục các bước sau đến khi hoàn thành FR-04. Không cần dừng giữa các bước, trừ khi có blocker hoặc yêu cầu nghiệp vụ chưa rõ.
+
+## Bước 1 – Xử lý nhận xét review
+
+Các file FR-04 đã được ChatGPT hỗ trợ review. Giữ nguyên 14 test cases, input, Expected Result và cấu trúc hiện tại.
+
+Thực hiện các nội dung sau:
+
+1. Giữ nguyên fr04-profile.json vì dữ liệu và Expected Result đã phù hợp với SRS.
+
+2. Giữ nguyên thiết kế tạo tài khoản riêng và cleanup trong fr04.fixture.js. Kiểm tra các endpoint setup, oracle và cleanup có tương thích với implementation không. Đặc biệt, API helper hiện luôn gọi response.json(); xác minh các response thành công có body JSON hay không và chỉ sửa nếu cần.
+
+3. Giữ nguyên selectors trong ProfilePage.js nếu hoạt động đúng.
+
+4. Review submitAndAcceptAlert(). Listener hiện được đăng ký trước khi click và accept dialog đúng cách, nhưng helper bắt buộc xuất hiện dialog mới hoàn tất. Không biến native alert thành yêu cầu nghiệp vụ. Cải thiện cơ chế xử lý feedback nếu cần, đồng thời bảo đảm thao tác submit đã hoàn tất trước khi kiểm tra dữ liệu lưu.
+
+5. Loại bỏ assertion bắt buộc feedback.type phải bằng alert trong profile.spec.js vì SRS không quy định loại thông báo này. Vẫn thu thập nội dung alert thực tế để hỗ trợ phân tích lỗi.
+
+6. Đảm bảo test case âm không Pass sai do kiểm tra baseline trước khi thao tác cập nhật bất đồng bộ hoàn tất. Đối chiếu luồng validation và PUT trong source để chọn cơ chế đồng bộ phù hợp. Không dùng waitForTimeout hoặc fixed sleep.
+
+7. Giữ nguyên profile.expectValues() vì helper đã kiểm tra tên, điện thoại, địa chỉ và email.
+
+8. Review FR04-013 và FR04-014. Kiểm tra ownership và role dựa trên dữ liệu sau khi thao tác hoàn tất. Không kết luận invariant đã được xác minh sau cập nhật thành công nếu chính thao tác cập nhật thất bại. Giữ phạm vi kiểm thử Web UI, không mở rộng thành API security testing.
+
+Chỉ chỉnh sửa những vấn đề thực sự tồn tại. Không thêm framework, dependency, test cases hoặc business rules ngoài phạm vi.
+
+Ghi lại nhận xét, thay đổi trước/sau và lý do sửa. Phân biệt nhận xét do ChatGPT hỗ trợ review, AI Self-review và quyết định thực tế của người dùng. Không tự xác nhận Human Review thay người dùng.
+
+## Bước 2 – Thực thi automation
+
+Kiểm tra SUT đang hoạt động.
+
+Không restart backend nếu không cần thiết vì startup sẽ reset database.
+
+Kiểm tra syntax và test discovery sau chỉnh sửa.
+
+Chạy đầy đủ 14 test cases trên ba browser:
+
+npm.cmd run test:feature -- FR-04 chromium
+
+npm.cmd run test:feature -- FR-04 firefox
+
+npm.cmd run test:feature -- FR-04 webkit
+
+Không dừng các lượt chạy tiếp theo chỉ vì một lượt trả exit code khác 0 do test Fail.
+
+Mỗi browser phải có HTML report riêng, hiển thị Run by: 23120274 và ISO timestamp thực tế.
+
+## Bước 3 – Phân tích kết quả
+
+Đối với mỗi test case Fail, xác định nguyên nhân:
+
+- Lỗi automation.
+- Lỗi dữ liệu hoặc môi trường.
+- Lỗi SUT.
+- Lỗi chưa xác định được.
+
+Kiểm tra các test case đã thực sự đi qua hành động nghiệp vụ, không chỉ thất bại ở setup hoặc cleanup.
+
+Nếu phát hiện lỗi automation, chỉnh sửa và chạy lại các test bị ảnh hưởng. Sau khi sửa hoàn tất, chạy lại đầy đủ feature trên cả ba browser nếu thay đổi ảnh hưởng đến kết quả trước đó.
+
+Giữ lại bằng chứng các lượt chạy thực tế. Xác định rõ ba report chính thức dùng cho bài nộp.
+
+Không sửa Expected Result hoặc source EShop để ép test Pass.
+
+Kiểm tra cleanup và xác nhận các tài khoản synthetic đã được xóa. Không xóa dữ liệu ngoài phạm vi test.
+
+## Bước 4 – Bug reporting
+
+Đối với các lỗi SUT đã được xác minh:
+
+- Ghi bug report bằng Markdown.
+- Có Bug ID, tiêu đề, Steps to Reproduce, Expected Result và Actual Result.
+- Liên kết test case ID và browser bị ảnh hưởng.
+- Lưu screenshot thực tế thể hiện lỗi.
+- Gom các test case Fail do cùng nguyên nhân gốc vào một bug phù hợp.
+
+Nếu screenshot tự động chưa thể hiện rõ lỗi, tái hiện và chụp bằng chứng phù hợp.
+
+Chưa tự tạo GitHub Issues. Chuẩn bị nội dung và screenshot để tôi review trước khi đăng.
+
+Không kết luận những nghi vấn từ phân tích tĩnh là bug khi chưa tái hiện thực tế.
+
+## Bước 5 – Tổng hợp kết quả
+
+Cập nhật docs/workflow/04-fr04.md với:
+
+- Nội dung review và các chỉnh sửa thực tế.
+- Kết quả từng test case trên ba browser.
+- Tổng số test cases automated, executed, passed và failed.
+- Đường dẫn ba HTML reports chính thức.
+- Danh sách bug đã xác minh.
+- Các hạn chế hoặc test case chưa thực thi được nếu có.
+- Những vấn đề AI làm sai hoặc bỏ sót và nguyên nhân nếu có căn cứ.
+
+Mở HTML reports để xác nhận MSSV và ISO timestamp thực sự hiển thị.
+
+Kiểm tra report, trace, screenshot và log trước khi đưa lên public GitHub. Không công khai token hoặc dữ liệu nhạy cảm.
+
+Ghi nhận AI Audit theo đúng bốn cột của đề bài.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-04.
+- Không sửa source EShop.
+- Không thay đổi Expected Result để ép test Pass.
+- Không tạo bằng chứng giả.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Không triển khai FR-10 và FR-15.
+- Không thêm công việc ngoài yêu cầu đề bài.
+
+Hoàn thành các bước trên, tóm tắt kết quả thực tế, liệt kê các file tạo/sửa, đề xuất commit dựa trên thay đổi test scripts thực tế và dừng để tôi review lần cuối FR-04.

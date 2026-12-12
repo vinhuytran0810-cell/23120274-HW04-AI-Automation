@@ -1,0 +1,26 @@
+[
+  {
+    "browser": "chromium",
+    "report": "reports/chromium/FR-04/2026-12-12T08-12-51-103Z-c01df371-e68b-4991-8a8b-05f0b17f9df8",
+    "checkedAt": "2026-12-12T08:20:13.592Z",
+    "visibleTitle": "Run by: 23120274 | Run started at: 2026-12-12T08:12:51.103Z | FR-04 | chromium",
+    "screenshot": "docs/reviews/phase-04-report-check/chromium-header.png",
+    "verified": true
+  },
+  {
+    "browser": "firefox",
+    "report": "reports/firefox/FR-04/2026-12-12T08-14-40-046Z-572a26c0-300a-43c4-a736-93140c32fdac",
+    "checkedAt": "2026-12-12T08:20:14.009Z",
+    "visibleTitle": "Run by: 23120274 | Run started at: 2026-12-12T08:14:40.046Z | FR-04 | firefox",
+    "screenshot": "docs/reviews/phase-04-report-check/firefox-header.png",
+    "verified": true
+  },
+  {
+    "browser": "webkit",
+    "report": "reports/webkit/FR-04/2026-12-12T08-16-38-363Z-ace5b8df-8a55-4654-8382-a06122946338",
+    "checkedAt": "2026-12-12T08:20:14.469Z",
+    "visibleTitle": "Run by: 23120274 | Run started at: 2026-12-12T08:16:38.363Z | FR-04 | webkit",
+    "screenshot": "docs/reviews/phase-04-report-check/webkit-header.png",
+    "verified": true
+  }
+]

@@ -1,0 +1,44 @@
+Listing tests:
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-001 – Cập nhật riêng họ tên tiếng Việt
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-002 – Chấp nhận điện thoại 10 chữ số bắt đầu bằng 0
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-003 – Chấp nhận điện thoại 11 chữ số bắt đầu bằng 0
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-004 – Cập nhật riêng địa chỉ giao hàng mặc định
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-005 – Cập nhật đồng thời ba trường được phép
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-006 – Từ chối điện thoại 10 chữ số không bắt đầu bằng 0
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-007 – Từ chối điện thoại chỉ có 9 chữ số
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-008 – Từ chối điện thoại có 12 chữ số
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-009 – Từ chối điện thoại chứa chữ cái
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-010 – Từ chối điện thoại chứa dấu phân cách
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-011 – Email hiển thị nhưng không chỉnh sửa qua giao diện
+  [chromium] › FR-04\profile.spec.js:8:7 › FR-04 – Personal Profile Management › FR04-012 – Chưa đăng nhập không có form cập nhật hồ sơ
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-013 – Cập nhật hồ sơ A không làm đổi hồ sơ B
+  [chromium] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-014 – Cập nhật hồ sơ qua UI không làm thay đổi role user
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-001 – Cập nhật riêng họ tên tiếng Việt
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-002 – Chấp nhận điện thoại 10 chữ số bắt đầu bằng 0
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-003 – Chấp nhận điện thoại 11 chữ số bắt đầu bằng 0
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-004 – Cập nhật riêng địa chỉ giao hàng mặc định
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-005 – Cập nhật đồng thời ba trường được phép
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-006 – Từ chối điện thoại 10 chữ số không bắt đầu bằng 0
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-007 – Từ chối điện thoại chỉ có 9 chữ số
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-008 – Từ chối điện thoại có 12 chữ số
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-009 – Từ chối điện thoại chứa chữ cái
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-010 – Từ chối điện thoại chứa dấu phân cách
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-011 – Email hiển thị nhưng không chỉnh sửa qua giao diện
+  [firefox] › FR-04\profile.spec.js:8:7 › FR-04 – Personal Profile Management › FR04-012 – Chưa đăng nhập không có form cập nhật hồ sơ
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-013 – Cập nhật hồ sơ A không làm đổi hồ sơ B
+  [firefox] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-014 – Cập nhật hồ sơ qua UI không làm thay đổi role user
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-001 – Cập nhật riêng họ tên tiếng Việt
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-002 – Chấp nhận điện thoại 10 chữ số bắt đầu bằng 0
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-003 – Chấp nhận điện thoại 11 chữ số bắt đầu bằng 0
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-004 – Cập nhật riêng địa chỉ giao hàng mặc định
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-005 – Cập nhật đồng thời ba trường được phép
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-006 – Từ chối điện thoại 10 chữ số không bắt đầu bằng 0
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-007 – Từ chối điện thoại chỉ có 9 chữ số
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-008 – Từ chối điện thoại có 12 chữ số
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-009 – Từ chối điện thoại chứa chữ cái
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-010 – Từ chối điện thoại chứa dấu phân cách
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-011 – Email hiển thị nhưng không chỉnh sửa qua giao diện
+  [webkit] › FR-04\profile.spec.js:8:7 › FR-04 – Personal Profile Management › FR04-012 – Chưa đăng nhập không có form cập nhật hồ sơ
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-013 – Cập nhật hồ sơ A không làm đổi hồ sơ B
+  [webkit] › FR-04\profile.spec.js:19:5 › FR-04 – Personal Profile Management › FR04-014 – Cập nhật hồ sơ qua UI không làm thay đổi role user
+Total: 42 tests in 1 file

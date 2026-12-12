@@ -1,0 +1,198 @@
+# Phase 01 – Repository Bootstrap and Agent Skill Development
+
+## Context
+
+I am completing HW04 – AI Automation Testing, an individual Software Testing assignment.
+
+Student ID: 23120274
+Working directory: E:\KiemThu\HW04
+System Under Test: EShop
+SUT repository: https://github.com/ttbhanh/eshop-sut
+
+The assignment specification is provided in the HW04 PDF under docs/input/ if available.
+
+The planned technology stack is JavaScript, Node.js, Playwright Test, JSON test data, and Playwright HTML Reporter.
+
+## Objective
+
+Establish a clean, maintainable repository foundation and create reusable Agent Skills before implementing any automation tests.
+
+This phase is limited to repository initialization, skill development, documentation conventions, and workflow planning.
+
+## Assignment constraints
+
+The future implementation must satisfy the following requirements:
+
+- Automate the same three web features selected in HW02, one from each of Pools A, B, and C.
+- At least 12 automated test cases per feature.
+- External JSON or CSV test data.
+- At least three distinct assertion patterns.
+- Each feature must execute on Chromium, Firefox, and WebKit.
+- At least nine feature-browser HTML reports.
+- Each HTML report must visibly display "Run by: 23120274" and a real ISO execution timestamp.
+- Genuine SUT defects must be documented with screenshots and GitHub Issues.
+- At least eight meaningful Git commits modifying actual test scripts.
+- Mandatory AI Audit Report, Human Review, gap analysis, and a 200–300-word AI Critique.
+- An unlisted Vietnamese-narrated demonstration video.
+- No fabricated execution results, timestamps, defects, screenshots, human decisions, or audit records.
+
+## Task 1 – Inspect the workspace
+
+Inspect the current working directory.
+
+Identify:
+
+- Existing files and folders.
+- Current Git status.
+- Installed Node.js and npm versions.
+- Whether the assignment PDF is available.
+- Whether an existing SUT or HW02 test case file is present.
+
+Do not install packages, clone the SUT, or modify unrelated files during this inspection.
+
+If some input files are unavailable, document the missing inputs and continue with the independent bootstrap tasks.
+
+## Task 2 – Initialize the repository structure
+
+Create a minimal repository structure supporting:
+
+- Reusable Agent Skills.
+- Automation test scripts.
+- External test data.
+- Page objects and fixtures.
+- Execution helpers.
+- Browser-specific HTML reports.
+- Test evidence.
+- Workflow documentation.
+- AI audit and human review records.
+- Final submission documents.
+
+Create AGENTS.md, README.md, .gitignore, and necessary directory placeholders.
+
+Do not create fake automation tests, empty test files solely for future commit counting, or dummy HTML reports.
+
+Do not introduce unnecessary frameworks, CI/CD configurations, or dependencies.
+
+## Task 3 – Create the web-automation-testing skill
+
+Create the skill under:
+
+.agents/skills/web-automation-testing/SKILL.md
+
+Use valid Agent Skill frontmatter and a clear, reusable description.
+
+The skill must guide an agent through these stages:
+
+1. Inspect requirements and existing test cases.
+2. Analyze actual SUT source code and relevant web interfaces.
+3. Identify business rules, dependencies, preconditions, and observable expected results.
+4. Map existing test cases to automation scenarios without silently changing their intent.
+5. Prepare external JSON or CSV test data.
+6. Design stable selectors and reusable page interactions.
+7. Generate data-driven Playwright test scripts.
+8. Apply meaningful assertion patterns.
+9. Perform static review and identify gaps.
+10. Request actual human review before marking reviewed work as accepted.
+11. Execute tests on the required browsers.
+12. Classify failures as SUT defects, automation defects, test-data problems, environmental problems, or unresolved failures.
+13. Generate genuine execution evidence and reports.
+14. Maintain traceability between requirements, test cases, scripts, results, defects, and review decisions.
+
+Include clear entry conditions, required inputs, expected outputs, quality gates, and stopping conditions.
+
+The skill must prohibit:
+
+- Inventing business rules.
+- Weakening assertions to force passing results.
+- Silently replacing expected results with actual behavior.
+- Using arbitrary fixed waits without justification.
+- Generating fake execution evidence.
+- Treating AI self-review as human review.
+
+Keep the core SKILL.md concise. Place detailed checklists, report templates, and supporting guidance in references or assets directories where appropriate.
+
+The core automation skill must be reusable for other web testing assignments and must not hardcode EShop-specific business rules.
+
+## Task 4 – Create the ai-audit-logging skill
+
+Create the skill under:
+
+.agents/skills/ai-audit-logging/SKILL.md
+
+The skill must support recording:
+
+- AI tool name.
+- Actual interaction date and time.
+- Exact user prompt.
+- Actual AI output.
+- Modified files.
+- Decisions made by AI.
+- Known limitations and unresolved assumptions.
+- Human feedback and corrections when actually provided.
+- Relevant evidence references.
+
+Create an audit-entry template and a human-review template.
+
+Clearly distinguish AI self-review from actual human review.
+
+If human feedback is not available, use PENDING_HUMAN_REVIEW.
+
+Do not claim access to historical conversation logs that are not available in the current environment.
+
+If full AI output cannot be captured automatically, document the limitation and specify a manual capture procedure.
+
+Record the current interaction using the information actually available.
+
+## Task 5 – Create repository-level instructions
+
+In AGENTS.md, define:
+
+- Assignment constraints.
+- Skill invocation rules.
+- Phase-based workflow.
+- Documentation conventions.
+- Git commit conventions.
+- Evidence integrity rules.
+- Human review requirements.
+- Scope control.
+- Rules for handling unavailable information.
+
+Do not allow the agent to proceed to later phases automatically.
+
+## Task 6 – Produce the bootstrap report
+
+Create:
+
+docs/workflow/00-bootstrap.md
+
+The report must include:
+
+1. Workspace inspection results.
+2. Assignment requirements understood.
+3. Repository structure created.
+4. Files created or modified.
+5. Agent Skill design and usage instructions.
+6. Skill quality self-review.
+7. Proposed implementation workflow.
+8. Proposed meaningful Git commit plan.
+9. Missing inputs and unresolved assumptions.
+10. Decisions requiring human approval.
+11. Exact next steps for Phase 02.
+
+Use plain Markdown and explain technical abbreviations when first introduced.
+
+## Restrictions
+
+- Do not select the three features.
+- Do not implement automation scripts.
+- Do not invent HW02 test cases.
+- Do not execute browser tests.
+- Do not generate execution reports.
+- Do not create GitHub Issues.
+- Do not fabricate audit information.
+- Do not commit or push automatically.
+- Do not proceed to Phase 02.
+
+After completing this phase, provide a concise summary of actual changes, unresolved issues, and the path to 00-bootstrap.md.
+
+Stop at the Phase 01 review gate.

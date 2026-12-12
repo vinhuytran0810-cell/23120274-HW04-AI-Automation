@@ -1,0 +1,30 @@
+# Dependencies and local caches
+node_modules/
+.npm/
+.cache/
+tmp/
+
+# Local configuration and authentication
+.env
+.env.*
+!.env.example
+playwright/.auth/
+*.log
+
+# Temporary Playwright execution artifacts
+test-results/
+blob-report/
+coverage/
+
+# Final HTML reports and supporting assets in reports/ and playwright-report/
+# are intentionally trackable for the public GitHub submission.
+# Raw evidence remains excluded by default.
+evidence/*
+!evidence/.gitkeep
+
+# Operating system noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Source
+eshop-sut/

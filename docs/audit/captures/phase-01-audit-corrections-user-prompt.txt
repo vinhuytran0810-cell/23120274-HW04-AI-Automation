@@ -1,0 +1,21 @@
+Apply the following reviewed corrections to the existing HW04 repository.
+
+1. Keep the existing repository structure and web-automation-testing skill unchanged.
+2. Simplify the ai-audit-logging skill and its audit-entry template. The AI Audit Report must contain exactly four columns:
+   - AI Tool Name
+   - Date and Time
+   - User Prompt
+   - AI Output
+
+   Preserve actual prompts and outputs. Do not fabricate unavailable information. Long prompts and outputs may reference complete transcript files.
+3. Remove human review, file manifests, AI decisions, hashes, and other additional fields from the AI Audit Report schema. Keep human review separate under docs/reviews/.
+4. Convert the existing Phase 01 audit entry into the four-column format. Preserve existing raw captures. Clearly indicate any missing timestamps or incomplete outputs.
+5. Update AGENTS.md and README.md to reflect the corrected audit requirements.
+6. Update .gitignore so that the required final HTML reports can be tracked in the public GitHub repository. Continue excluding dependencies, credentials, authentication state, and temporary execution files.
+7. Record this actual AI interaction using the corrected audit format.
+
+Do not redesign the automation skill, introduce new workflows, install dependencies, select features, implement tests, commit, or push.
+
+
+
+Report the actual modified files and stop.

@@ -1,0 +1,81 @@
+# Phase 02 – Kiểm tra môi trường và phân tích SUT
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Tôi cho phép chuyển sang Phase 02.
+
+
+
+Source code EShop đã được copy vào repository HW04. Hãy xác định vị trí source trong workspace.
+
+
+
+Ba feature cần thực hiện trong HW04:
+
+- FR-04 – Personal Profile Management.
+- FR-10 – Order State Machine.
+- FR-15 – Product Management CRUD.
+
+## 1. Kiểm tra môi trường
+
+- Kiểm tra phiên bản Node.js, npm và Git.
+- Đọc tài liệu hướng dẫn cài đặt và khởi chạy EShop.
+- Xác định các thành phần cần khởi chạy để kiểm thử Web Frontend.
+- Xác định các dependencies, cấu hình môi trường, cơ sở dữ liệu và tài khoản kiểm thử cần thiết.
+- Kiểm tra những thành phần nào đã có sẵn và những thành phần nào còn thiếu.
+- Kiểm tra source EShop có đang bị Git theo dõi trong repository HW04 hay không.
+
+Ghi kết quả vào docs/workflow/01-environment.md.
+
+## 2. Phân tích SUT
+
+Đọc SRS và source code liên quan đến FR-04, FR-10 và FR-15.
+
+
+
+Đối với mỗi feature, xác định:
+
+- Yêu cầu chức năng theo SRS.
+- Business rules và các ràng buộc dữ liệu.
+- Các trang và thao tác tương ứng trên Web UI.
+- Các thành phần giao diện và selector có thể sử dụng khi automation.
+- Điều kiện tiên quyết và dữ liệu cần chuẩn bị.
+- Những khác biệt giữa yêu cầu trong SRS và implementation nếu phát hiện.
+
+Đính kèm đường dẫn file và vị trí dòng code liên quan để thuận tiện kiểm chứng.
+
+
+
+Phân biệt rõ yêu cầu trong SRS với hành vi hiện tại của source code. Không mặc định implementation hiện tại là đúng.
+
+
+
+Nếu thiếu SRS hoặc có yêu cầu không rõ ràng, ghi nhận và báo lại, không tự suy diễn.
+
+
+
+Ghi kết quả vào docs/workflow/02-sut-analysis.md.
+
+## 3. AI Audit
+
+Ghi nhận tương tác này theo đúng bốn cột:
+
+- AI Tool Name
+- Date and Time
+- User Prompt
+- AI Output
+
+## 4. Giới hạn
+
+- Chưa thiết kế test cases.
+- Chưa cài đặt Playwright hoặc dependencies.
+- Chưa viết automation scripts.
+- Không thay đổi source code EShop.
+- Không kết luận bug chỉ dựa trên phân tích tĩnh.
+- Không tự commit hoặc push.
+- Không thực hiện công việc ngoài phạm vi Phase 02.
+
+Sau khi hoàn thành, tóm tắt kết quả, những vấn đề còn tồn tại và dừng lại để tôi review.

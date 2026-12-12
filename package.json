@@ -1,0 +1,17 @@
+{
+  "name": "hw04-ai-automation-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HW04 setup and Playwright automation for student 23120274",
+  "scripts": {
+    "test": "playwright test",
+    "test:feature": "node scripts/run-feature.js",
+    "check:environment": "node scripts/check-environment.js"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

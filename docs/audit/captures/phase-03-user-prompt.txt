@@ -1,0 +1,98 @@
+# Phase 03 – Thiết lập môi trường và Playwright
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc kết quả Phase 02 trong:
+
+- docs/workflow/01-environment.md
+- docs/workflow/02-sut-analysis.md
+
+Tôi cho phép chuyển sang Phase 03.
+
+## 1. Thiết lập SUT
+
+- Cài đặt dependencies cho backend, frontend-web và frontend-admin dựa trên package-lock.json hiện có.
+- Không cài đặt frontend-mobile.
+- Sao lưu database.sqlite hiện tại trước khi khởi động Backend vì source có cơ chế reset database khi startup.
+- Khởi chạy Backend, Frontend Web và Frontend Admin.
+- Kiểm tra các service thực sự hoạt động.
+- Kiểm tra đăng nhập bằng tài khoản demo user và admin.
+- Ghi nhận URL và lệnh khởi chạy thực tế để có thể sử dụng lại.
+
+Không sửa source code EShop để xử lý lỗi ứng dụng. Nếu gặp lỗi môi trường, phân tích nguyên nhân và báo lại nếu cần thay đổi source.
+
+
+
+Không sử dụng run_servers.sh vì script không phù hợp với Windows.
+
+## 2. Thiết lập Playwright
+
+Tại thư mục gốc HW04:
+
+- Khởi tạo package.json.
+- Cài đặt Playwright Test.
+- Cài đặt Chromium, Firefox và WebKit.
+- Sử dụng JavaScript.
+- Tạo playwright.config.js.
+- Cấu hình ba browser projects.
+- Cấu hình Playwright HTML Reporter để có thể xuất report riêng cho từng feature trên từng browser.
+- Thiết lập cơ chế hiển thị "Run by: 23120274" và ISO timestamp thực tế trên HTML report.
+
+Đảm bảo có thể chạy từng feature trên từng browser và lưu report vào thư mục riêng mà không ghi đè kết quả của những lượt chạy khác.
+
+
+
+Không tạo thêm framework hoặc dependency không cần thiết.
+
+## 3. Kiểm tra môi trường
+
+Xác minh Playwright có thể khởi chạy cả ba browser và truy cập SUT.
+
+
+
+Chưa thiết kế hoặc triển khai test cases nghiệp vụ cho FR-04, FR-10 và FR-15.
+
+
+
+Nếu cần script tạm thời để kiểm tra môi trường, không tính script này vào số lượng test cases hoặc commit test scripts của bài tập.
+
+
+
+Không tạo báo cáo kết quả nghiệp vụ giả.
+
+## 4. Output
+
+Ghi kết quả thực tế vào:
+
+
+
+docs/workflow/03-setup.md
+
+
+
+Nội dung gồm:
+
+- Dependencies đã cài đặt.
+- Lệnh khởi chạy SUT.
+- URL thực tế của các service.
+- Kết quả kiểm tra đăng nhập.
+- Cấu hình Playwright.
+- Cách chạy từng browser và xuất HTML report.
+- Kết quả xác minh ba browser.
+- Các vấn đề còn tồn tại.
+
+Ghi nhận AI Audit theo đúng bốn cột đã quy định trong Skill.
+
+## 5. Giới hạn
+
+- Không yêu cầu test cases HW02.
+- Không sửa source code EShop.
+- Không thiết kế test cases nghiệp vụ.
+- Không tạo bug report ở phase này.
+- Không tự commit hoặc push.
+- Không chuyển sang phase tiếp theo.
+
+Hoàn thành việc thiết lập môi trường, báo cáo kết quả thực tế và dừng lại để tôi review.

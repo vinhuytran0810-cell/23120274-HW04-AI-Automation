@@ -1,0 +1,390 @@
+--- initial/tests/FR-15/crud.spec.js
++++ tests/FR-15/crud.spec.js
+@@ -1,4 +1,4 @@
+-const { test, expect, productFields, attachFeedback } = require('../../fixtures/fr15.fixture');
++const { test, expect, productFields, sorted, attachFeedback } = require('../../fixtures/fr15.fixture');
+ const data = require('../../test-data/fr15-products.json');
+ 
+ test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
+@@ -39,7 +39,7 @@
+       }
+ 
+       if (scenario.action === 'category-options') {
+-        expect(await ui.categoryOptions()).toEqual(store.categories.map((c) => ({ id: c.id, name: c.name })));
++        expect(sorted(await ui.categoryOptions())).toEqual(sorted(store.categories.map((c) => ({ id: c.id, name: c.name }))));
+         const selected = await ui.category.inputValue();
+         expect(store.categories.some((c) => String(c.id) === selected)).toBe(scenario.expected.selectedCategoryExists);
+         // No empty or invented option, DOM injection or fabricated category is used.
+@@ -62,14 +62,17 @@
+           : all.filter((p) => p.description === candidate.description);
+         saved = matches.length === 1 ? matches[0] : null;
+         return matches.map(productFields);
+-      }, { message: `${scenario.id}: exact product saved by the UI` })).toEqual([productFields(candidate)]);
+-      await ui.expectRow(saved, scenario.expected.rowCount);
++      }, { message: `${scenario.id}: exact product saved by the UI` }).toEqual([productFields(candidate)]);
++      // Persistence is already proven. Keep recording B/reload even if A's immediate UI is stale.
++      await ui.expectRow(saved, scenario.expected.rowCount, { soft: true });
+ 
+       if (scenario.expected.othersUnchanged) {
+         // First prove the target save; only then inspect non-target invariants.
+         expect(await store.others(target.id), 'All non-target saved products must remain unchanged').toEqual(otherBefore);
+         await expect.soft(ui.row(observer).getByRole('cell', { name: observer.name, exact: true }),
+           'Observer B must retain its name in the immediate UI, before reload').toBeVisible();
++        await expect.soft(ui.row(observer).getByRole('cell', { name: `${observer.price} ₫`, exact: true }),
++          'Observer B must retain its price in the immediate UI, before reload').toBeVisible();
+       }
+ 
+       await ui.open(store.categories.length);
+--- initial/tests/FR-15/create-validation.spec.js
++++ tests/FR-15/create-validation.spec.js
+@@ -1,4 +1,4 @@
+-const { test, expect, sorted, attachFeedback } = require('../../fixtures/fr15.fixture');
++const { test, expect, sorted, attachFeedback, submitInvalidAttempt } = require('../../fixtures/fr15.fixture');
+ const data = require('../../test-data/fr15-products.json');
+ 
+ test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
+@@ -11,10 +11,7 @@
+       const before = sorted(await store.list());
+       await ui.open(store.categories.length);
+       await ui.fill(candidate);
+-      // Prove a 256-character value reached the real control; do not force-fill beyond maxlength.
+-      await expect(ui.name).toHaveValue(candidate.name);
+-      await expect(ui.price).toHaveValue(String(candidate.price));
+-      const feedback = await ui.submit();
++      const feedback = await submitInvalidAttempt(ui, candidate, scenario);
+       await attachFeedback(testInfo, feedback);
+       // Any rejection layer is acceptable. Success/error text alone is not the oracle.
+       await expect.poll(async () => sorted(await store.discover()), {
+--- initial/tests/FR-15/edit-validation.spec.js
++++ tests/FR-15/edit-validation.spec.js
+@@ -1,4 +1,4 @@
+-const { test, expect, productFields, attachFeedback } = require('../../fixtures/fr15.fixture');
++const { test, expect, productFields, attachFeedback, submitInvalidAttempt } = require('../../fixtures/fr15.fixture');
+ const data = require('../../test-data/fr15-products.json');
+ 
+ test.use({ baseURL: data.setup.adminBaseURL, trace: 'off' });
+@@ -14,9 +14,7 @@
+       await ui.open(store.categories.length);
+       await ui.edit(target);
+       await ui.fill(candidate);
+-      await expect(ui.name).toHaveValue(candidate.name);
+-      await expect(ui.price).toHaveValue(String(candidate.price));
+-      const feedback = await ui.submit(target.id);
++      const feedback = await submitInvalidAttempt(ui, candidate, scenario, target.id);
+       await attachFeedback(testInfo, feedback);
+       await expect.poll(async () => (await store.discover()).find((p) => p.id === target.id), {
+         message: `${scenario.id}: invalid edit must leave the original product unchanged`,
+--- initial/fixtures/fr15.fixture.js
++++ fixtures/fr15.fixture.js
+@@ -118,4 +118,17 @@
+   });
+ }
+ 
+-module.exports = { test, expect, productFields, sorted, attachFeedback };
++async function submitInvalidAttempt(ui, candidate, scenario, id) {
++  const enteredName = await ui.name.inputValue();
++  if (scenario.expected.nameLength > data.rules.nameMax && enteredName !== candidate.name) {
++    // A correct maxlength/input guard may reject excess characters before submit.
++    // Do not submit a truncated, now-valid name and call its save a defect.
++    expect(enteredName.length, 'The UI must not accept an oversized name').toBeLessThanOrEqual(data.rules.nameMax);
++    return { updates: [], dialogs: [], completion: 'oversized-name-prevented-at-input' };
++  }
++  await expect(ui.name).toHaveValue(candidate.name);
++  await expect(ui.price).toHaveValue(String(candidate.price));
++  return ui.submit(id);
++}
++
++module.exports = { test, expect, productFields, sorted, attachFeedback, submitInvalidAttempt };
+--- initial/pages/AdminProductsPage.js
++++ pages/AdminProductsPage.js
+@@ -46,12 +46,13 @@
+     if (Object.hasOwn(input, 'category_id')) await this.category.selectOption(String(input.category_id));
+   }
+ 
+-  async expectRow(product, count = 1) {
++  async expectRow(product, count = 1, { soft = false } = {}) {
++    const check = soft ? expect.soft : expect;
+     const row = this.row(product);
+-    await expect(row).toHaveCount(count);
++    await check(row).toHaveCount(count);
+     if (count) {
+-      await expect(row.getByRole('cell', { name: product.name, exact: true })).toBeVisible();
+-      await expect(row.getByRole('cell', { name: `${product.price} ₫`, exact: true })).toBeVisible();
++      await check(row.getByRole('cell', { name: product.name, exact: true })).toBeVisible();
++      await check(row.getByRole('cell', { name: `${product.price} ₫`, exact: true })).toBeVisible();
+     }
+   }
+ 
+--- initial/test-data/fr15-products.json
++++ test-data/fr15-products.json
+@@ -46,11 +46,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -101,11 +100,10 @@
+         "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "API tạo sản phẩm A riêng; mở tab Sản phẩm và mở Sửa ở row A.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ của A.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -132,7 +130,7 @@
+         "Bấm Xóa ở row A; xử lý dialog nếu có; chờ DELETE hoàn tất.",
+         "Kiểm tra A biến mất, API không còn A; reload; các sản phẩm khác giữ nguyên."
+       ],
+-      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
++      "expectedResult": "A không còn trong UI/API cả sau reload; các sản phẩm khác giữ nguyên."
+     },
+     {
+       "id": "FR15-005",
+@@ -156,11 +154,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+     },
+@@ -187,11 +184,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -218,13 +214,12 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+-      ],
+-      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Thử nhập đủ 256 ký tự. Nếu UI ngăn vượt 255 ngay khi nhập, không submit tên bị rút còn hợp lệ; kiểm tra dữ liệu lưu không đổi. Nếu nhập đủ 256, bấm Lưu và chờ request/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
++      ],
++      "expectedResult": "UI chặn tên vượt 255 ngay khi nhập, hoặc từ chối lưu giá trị 256 ký tự; sản phẩm lưu không đổi, không chấp nhận tên vượt giới hạn."
+     },
+     {
+       "id": "FR15-008",
+@@ -248,11 +243,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+     },
+@@ -278,11 +272,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+     },
+@@ -308,11 +301,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+     },
+@@ -338,11 +330,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -368,11 +359,10 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -400,12 +390,11 @@
+         "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Với FR15-013, đối chiếu toàn bộ options/selection với danh mục API, không sửa DOM.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "Đăng nhập admin; mở tab Sản phẩm; ghi nhận danh sách lưu trước thao tác, chưa tạo sản phẩm qua API cho case này.",
++        "Đối chiếu toàn bộ option và lựa chọn mặc định với danh mục có sẵn từ API; không sửa DOM hoặc tạo danh mục.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ trong setup.product.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có."
+       ],
+       "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+     },
+@@ -433,13 +422,13 @@
+         "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+-      ],
+-      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
++        "API tạo sản phẩm A riêng; tạo thêm B khác A; mở tab Sản phẩm và mở Sửa ở row A.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ của A.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có.",
++        "Chỉ sau khi xác minh A đã lưu thành công, kiểm tra B ngay trên UI trước reload và toàn bộ sản phẩm khác trong API; lặp lại sau reload."
++      ],
++      "expectedResult": "A lưu đúng input; B và tất cả sản phẩm khác giữ nguyên ở dữ liệu lưu. Row B giữ đúng tên/giá ngay sau sửa A và sau reload."
+     },
+     {
+       "id": "FR15-015",
+@@ -463,11 +452,11 @@
+         "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "API tạo sản phẩm A riêng; tạo thêm B khác A; mở tab Sản phẩm và mở Sửa ở row A.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ của A.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có.",
++        "Kiểm tra A giữ nguyên toàn bộ dữ liệu; B ở UI và toàn bộ sản phẩm khác ở API không đổi."
+       ],
+       "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
+     },
+@@ -493,11 +482,11 @@
+         "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
++        "API tạo sản phẩm A riêng; tạo thêm B khác A; mở tab Sản phẩm và mở Sửa ở row A.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ của A.",
++        "Bấm Lưu sản phẩm bằng UI; accept native dialog nếu xuất hiện; chờ request ghi/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có.",
++        "Kiểm tra A giữ nguyên toàn bộ dữ liệu; B ở UI và toàn bộ sản phẩm khác ở API không đổi."
+       ],
+       "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
+     },
+@@ -524,13 +513,16 @@
+         "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+       ],
+       "steps": [
+-        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+-        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+-        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+-        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+-        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+-      ],
+-      "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
++        "API tạo sản phẩm A riêng; tạo thêm B khác A; mở tab Sản phẩm và mở Sửa ở row A.",
++        "Điền input của record JSON; các field không ghi trong input dùng template hợp lệ của A.",
++        "Thử nhập đủ 256 ký tự. Nếu UI ngăn vượt 255 ngay khi nhập, không submit tên bị rút còn hợp lệ; kiểm tra dữ liệu lưu không đổi. Nếu nhập đủ 256, bấm Lưu và chờ request/handler hoàn tất.",
++        "Đối chiếu dữ liệu lưu với Expected Result, kiểm tra row ngay sau thao tác; reload Admin, mở lại Sản phẩm và kiểm tra lại row/form nếu có.",
++        "Kiểm tra A giữ nguyên toàn bộ dữ liệu; B ở UI và toàn bộ sản phẩm khác ở API không đổi."
++      ],
++      "expectedResult": "UI chặn tên vượt 255 ngay khi nhập, hoặc từ chối lưu giá trị 256 ký tự; sản phẩm lưu không đổi, không chấp nhận tên vượt giới hạn."
+     }
+-  ]
++  ],
++  "rules": {
++    "nameMax": 255
++  }
+ }

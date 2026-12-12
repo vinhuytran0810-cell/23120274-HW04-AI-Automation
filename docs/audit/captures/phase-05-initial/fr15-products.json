@@ -1,0 +1,536 @@
+{
+  "feature": "FR-15",
+  "source": "eshop-sut/README.md:191–198",
+  "setup": {
+    "apiBaseURL": "http://localhost:3000",
+    "adminBaseURL": "http://localhost:5174",
+    "adminEmail": "admin@eshop.com",
+    "markerPrefix": "HW04-FR15-",
+    "categoryNames": {
+      "primary": "Điện thoại",
+      "alternate": "Laptop"
+    },
+    "product": {
+      "name": "FR15 baseline $KEY",
+      "price": "125000",
+      "description": "$KEY baseline description",
+      "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3E$KEY%3C%2Ftitle%3E%3C%2Fsvg%3E",
+      "category": "primary"
+    },
+    "observer": {
+      "name": "FR15 observer $KEY",
+      "price": "175000",
+      "category": "alternate"
+    }
+  },
+  "cases": [
+    {
+      "id": "FR15-001",
+      "title": "Thêm sản phẩm hợp lệ",
+      "group": "crud",
+      "action": "create",
+      "ruleLines": "193,195–197",
+      "input": {
+        "name": "FR15 create $KEY",
+        "price": "125000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1
+      },
+      "goal": "Thêm sản phẩm hợp lệ.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-002",
+      "title": "Xem danh sách và thông tin sản phẩm",
+      "group": "crud",
+      "action": "read",
+      "ruleLines": "193",
+      "expected": {
+        "stored": "$BASELINE",
+        "rowCount": 1
+      },
+      "goal": "Xem danh sách và thông tin sản phẩm.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API tạo A; mở tab Sản phẩm.",
+        "Kiểm tra tên và giá trong row A; mở Sửa để đọc tất cả thông tin.",
+        "Hủy sửa; reload; kiểm tra A và dữ liệu lưu không đổi."
+      ],
+      "expectedResult": "Row hiển thị đúng tên/giá; form thông tin đúng A; xem/hủy không đổi dữ liệu."
+    },
+    {
+      "id": "FR15-003",
+      "title": "Sửa thông tin sản phẩm hợp lệ",
+      "group": "crud",
+      "action": "edit",
+      "ruleLines": "193,195–198",
+      "input": {
+        "name": "FR15 revised $KEY",
+        "price": "225000",
+        "category": "alternate",
+        "description": "$KEY revised description"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1
+      },
+      "goal": "Sửa thông tin sản phẩm hợp lệ.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-004",
+      "title": "Xóa sản phẩm đã tạo",
+      "group": "crud",
+      "action": "delete",
+      "ruleLines": "193",
+      "expected": {
+        "accepted": true,
+        "rowCount": 0,
+        "stored": "$ABSENT",
+        "othersUnchanged": true
+      },
+      "goal": "Xóa sản phẩm đã tạo.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API tạo A và B; mở tab Sản phẩm.",
+        "Bấm Xóa ở row A; xử lý dialog nếu có; chờ DELETE hoàn tất.",
+        "Kiểm tra A biến mất, API không còn A; reload; các sản phẩm khác giữ nguyên."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-005",
+      "title": "Không tạo khi thiếu tên",
+      "group": "create-validation",
+      "action": "create",
+      "ruleLines": "195",
+      "input": {
+        "name": "",
+        "price": "125000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$ABSENT",
+        "rowCount": 0
+      },
+      "goal": "Không tạo khi thiếu tên.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-006",
+      "title": "Chấp nhận tên đúng 255 ký tự",
+      "group": "crud",
+      "action": "create",
+      "ruleLines": "195",
+      "input": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "price": "125000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1,
+        "nameLength": 255
+      },
+      "goal": "Chấp nhận tên đúng 255 ký tự.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-007",
+      "title": "Không tạo tên 256 ký tự",
+      "group": "create-validation",
+      "action": "create",
+      "ruleLines": "195",
+      "input": {
+        "name": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+        "price": "125000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$ABSENT",
+        "rowCount": 0,
+        "nameLength": 256
+      },
+      "goal": "Không tạo tên 256 ký tự.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-008",
+      "title": "Không tạo khi thiếu giá",
+      "group": "create-validation",
+      "action": "create",
+      "ruleLines": "196",
+      "input": {
+        "name": "FR15 empty price $KEY",
+        "price": "",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$ABSENT",
+        "rowCount": 0
+      },
+      "goal": "Không tạo khi thiếu giá.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-009",
+      "title": "Không tạo với giá bằng 0",
+      "group": "create-validation",
+      "action": "create",
+      "ruleLines": "196",
+      "input": {
+        "name": "FR15 zero price $KEY",
+        "price": "0",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$ABSENT",
+        "rowCount": 0
+      },
+      "goal": "Không tạo với giá bằng 0.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-010",
+      "title": "Không tạo với giá âm",
+      "group": "create-validation",
+      "action": "create",
+      "ruleLines": "196",
+      "input": {
+        "name": "FR15 negative price $KEY",
+        "price": "-1",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$ABSENT",
+        "rowCount": 0
+      },
+      "goal": "Không tạo với giá âm.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Input không hợp lệ không được tạo thành sản phẩm; không thêm row hoặc thay đổi danh sách lưu."
+    },
+    {
+      "id": "FR15-011",
+      "title": "Chấp nhận giá nguyên dương 1",
+      "group": "crud",
+      "action": "create",
+      "ruleLines": "196",
+      "input": {
+        "name": "FR15 price one $KEY",
+        "price": "1",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1
+      },
+      "goal": "Chấp nhận giá nguyên dương 1.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-012",
+      "title": "Thêm sản phẩm vào danh mục có sẵn khác",
+      "group": "crud",
+      "action": "create",
+      "ruleLines": "197",
+      "input": {
+        "name": "FR15 alternate $KEY",
+        "price": "125000",
+        "category": "alternate"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1
+      },
+      "goal": "Thêm sản phẩm vào danh mục có sẵn khác.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-013",
+      "title": "Danh mục chỉ chọn từ danh sách có sẵn",
+      "group": "crud",
+      "action": "category-options",
+      "ruleLines": "197",
+      "input": {
+        "name": "FR15 category $KEY",
+        "price": "125000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1,
+        "options": "$EXISTING_CATEGORIES",
+        "selectedCategoryExists": true
+      },
+      "goal": "Danh mục chỉ chọn từ danh sách có sẵn.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Với FR15-013, đối chiếu toàn bộ options/selection với danh mục API, không sửa DOM.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-014",
+      "title": "Sửa A không thay đổi B ở UI và dữ liệu lưu",
+      "group": "crud",
+      "action": "isolation",
+      "ruleLines": "198",
+      "input": {
+        "name": "FR15 isolated $KEY",
+        "price": "135000",
+        "category": "primary"
+      },
+      "expected": {
+        "accepted": true,
+        "stored": "$INPUT",
+        "rowCount": 1,
+        "othersUnchanged": true
+      },
+      "goal": "Sửa A không thay đổi B ở UI và dữ liệu lưu.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Lưu đúng input vào đúng sản phẩm, row và form sau reload khớp dữ liệu lưu; danh mục tồn tại."
+    },
+    {
+      "id": "FR15-015",
+      "title": "Không sửa sản phẩm thành tên rỗng",
+      "group": "edit-validation",
+      "action": "edit",
+      "ruleLines": "195",
+      "input": {
+        "name": ""
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$BASELINE",
+        "rowCount": 1,
+        "othersUnchanged": true
+      },
+      "goal": "Không sửa sản phẩm thành tên rỗng.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
+    },
+    {
+      "id": "FR15-016",
+      "title": "Không sửa sản phẩm thành giá 0",
+      "group": "edit-validation",
+      "action": "edit",
+      "ruleLines": "196",
+      "input": {
+        "price": "0"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$BASELINE",
+        "rowCount": 1,
+        "othersUnchanged": true
+      },
+      "goal": "Không sửa sản phẩm thành giá 0.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
+    },
+    {
+      "id": "FR15-017",
+      "title": "Không sửa tên thành 256 ký tự",
+      "group": "edit-validation",
+      "action": "edit",
+      "ruleLines": "195",
+      "input": {
+        "name": "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE"
+      },
+      "expected": {
+        "accepted": false,
+        "stored": "$BASELINE",
+        "rowCount": 1,
+        "nameLength": 256,
+        "othersUnchanged": true
+      },
+      "goal": "Không sửa tên thành 256 ký tự.",
+      "preconditions": [
+        "Backend và Admin hoạt động; đăng nhập admin; có danh mục primary/alternate theo setup.",
+        "Mỗi case có namespace UUID riêng; không dùng sản phẩm seed làm đối tượng ghi.",
+        "API tạo sản phẩm A hợp lệ riêng cho case; trường hợp isolation/validation sửa tạo thêm B độc lập."
+      ],
+      "steps": [
+        "API chuẩn bị A/B nếu cần; mở tab Sản phẩm; với sửa, mở Sửa ở row A.",
+        "Điền input từ record JSON; chọn danh mục có sẵn nếu input có category.",
+        "Bấm Lưu sản phẩm; xử lý dialog nếu có; chờ request ghi và handler kết thúc.",
+        "Đối chiếu dữ liệu API với Expected Result; kiểm tra UI sau thao tác và sau reload.",
+        "Với isolation hoặc validation sửa, đối chiếu các sản phẩm khác ở API và row B."
+      ],
+      "expectedResult": "Không lưu cập nhật không hợp lệ; A và các sản phẩm khác giữ nguyên."
+    }
+  ]
+}

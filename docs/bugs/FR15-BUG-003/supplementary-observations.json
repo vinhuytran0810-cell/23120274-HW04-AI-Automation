@@ -1,0 +1,1649 @@
+[
+  {
+    "browser": "chromium",
+    "runId": "2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0",
+    "report": "reports/chromium/FR-15/2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0/index.html",
+    "case": {
+      "id": "FR15-014",
+      "title": "FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu",
+      "status": "failed",
+      "startedAt": "2026-12-12T11:29:42.607Z",
+      "durationMs": 12179,
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">125000 ₫</td>\u001b[22m\n\u001b[2m       - unexpected value \"125000 ₫\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pages\\AdminProductsPage.js:65\n\n \u001b[90m 63 |\u001b[39m     \u001b[36mif\u001b[39m (count) {\n \u001b[90m 64 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mnameCell(product))\u001b[33m.\u001b[39mtoHaveText(product\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 65 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpriceCell(product))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${product.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   }\n \u001b[90m 68 |\u001b[39m\n\u001b[2m    at AdminProductsPage.expectRow (E:\\KiemThu\\HW04\\pages\\AdminProductsPage.js:65:44)\u001b[22m\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:68:7\u001b[22m",
+        "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-\u001b[7me0826e87-6a32-4ee6-ba7b-a633365b5312\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"FR15 \u001b[7misolated\u001b[27m HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-\u001b[7mfcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Observer B must retain its name in the immediate UI, before reload getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-1…</td>\u001b[22m\n\u001b[2m       - unexpected value \"FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c\"\u001b[22m\n\n\n \u001b[90m 72 |\u001b[39m         expect(\u001b[36mawait\u001b[39m store\u001b[33m.\u001b[39mothers(target\u001b[33m.\u001b[39mid)\u001b[33m,\u001b[39m \u001b[32m'All non-target saved products must remain unchanged'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(otherBefore)\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mnameCell(observer)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 74 |\u001b[39m           \u001b[32m'Observer B must retain its name in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(observer\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 75 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mpriceCell(observer)\u001b[33m,\u001b[39m\n \u001b[90m 76 |\u001b[39m           \u001b[32m'Observer B must retain its price in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${observer.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m       }\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:74:81\u001b[22m"
+      ],
+      "feedback": {
+        "updates": [
+          {
+            "method": "PUT",
+            "path": "/api/products/132",
+            "status": 200
+          }
+        ],
+        "dialogs": [
+          {
+            "type": "alert",
+            "message": "Cập nhật thành công!"
+          }
+        ]
+      },
+      "cleanup": {
+        "marker": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141",
+        "ownedIds": [
+          132,
+          133
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true,
+        "success": true
+      },
+      "states": {
+        "before-submit-state": {
+          "observedAt": "2026-12-12T11:29:44.320Z",
+          "stage": "before-submit",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": "135000",
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 132,
+            "name": "FR15 baseline HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985",
+            "price": 125000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 133,
+            "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+            "price": 175000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 132,
+              "name": "FR15 baseline HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985",
+              "price": 125000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 133,
+              "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+              "price": 175000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": "135000",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 baseline HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "before-reload-state": {
+          "observedAt": "2026-12-12T11:29:54.499Z",
+          "stage": "before-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": "135000",
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 132,
+            "name": "FR15 baseline HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985",
+            "price": 125000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 133,
+            "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+            "price": 175000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 132,
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": 135000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 132,
+              "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+              "price": 135000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 133,
+              "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+              "price": 175000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "after-reload-state": {
+          "observedAt": "2026-12-12T11:29:54.659Z",
+          "stage": "after-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": "135000",
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 132,
+            "name": "FR15 baseline HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985",
+            "price": 125000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 133,
+            "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+            "price": 175000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 132,
+            "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+            "price": 135000,
+            "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 132,
+              "name": "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+              "price": 135000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 133,
+              "name": "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+              "price": 175000,
+              "description": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-fcb0bd53-bc5c-4fd3-b2c2-fb2171babe7c",
+                "135000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "name": "before-submit-screenshot",
+          "contentType": "image/png",
+          "path": "data/bdd4cc8a560c7f6f4baa1fb75d04fcbfac774dad.png"
+        },
+        {
+          "name": "before-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/0dc95e5fd4633c54c68b5f3bdc84e48138ebc6a4.png"
+        },
+        {
+          "name": "after-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/6b5490f3aa6ee081dfcdfd0f9f92967c8defaf9f.png"
+        },
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "data/0262079e69dd0bc4e1713fffa0a733946a7b57bf.png"
+        }
+      ]
+    }
+  },
+  {
+    "browser": "firefox",
+    "runId": "2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4",
+    "report": "reports/firefox/FR-15/2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4/index.html",
+    "case": {
+      "id": "FR15-014",
+      "title": "FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu",
+      "status": "failed",
+      "startedAt": "2026-12-12T11:29:56.493Z",
+      "durationMs": 16356,
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">125000 ₫</td>\u001b[22m\n\u001b[2m       - unexpected value \"125000 ₫\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pages\\AdminProductsPage.js:65\n\n \u001b[90m 63 |\u001b[39m     \u001b[36mif\u001b[39m (count) {\n \u001b[90m 64 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mnameCell(product))\u001b[33m.\u001b[39mtoHaveText(product\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 65 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpriceCell(product))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${product.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   }\n \u001b[90m 68 |\u001b[39m\n\u001b[2m    at AdminProductsPage.expectRow (E:\\KiemThu\\HW04\\pages\\AdminProductsPage.js:65:44)\u001b[22m\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:68:7\u001b[22m",
+        "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-\u001b[7m3bb74b30-3142-412b-bff3-0102acf0b8e9\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"FR15 \u001b[7misolated\u001b[27m HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-\u001b[7mb1cd147a-7e28-405c-a2b0-d8ad7c8b4bae\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Observer B must retain its name in the immediate UI, before reload getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-3…</td>\u001b[22m\n\u001b[2m       - unexpected value \"FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae\"\u001b[22m\n\n\n \u001b[90m 72 |\u001b[39m         expect(\u001b[36mawait\u001b[39m store\u001b[33m.\u001b[39mothers(target\u001b[33m.\u001b[39mid)\u001b[33m,\u001b[39m \u001b[32m'All non-target saved products must remain unchanged'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(otherBefore)\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mnameCell(observer)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 74 |\u001b[39m           \u001b[32m'Observer B must retain its name in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(observer\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 75 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mpriceCell(observer)\u001b[33m,\u001b[39m\n \u001b[90m 76 |\u001b[39m           \u001b[32m'Observer B must retain its price in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${observer.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m       }\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:74:81\u001b[22m"
+      ],
+      "feedback": {
+        "updates": [
+          {
+            "method": "PUT",
+            "path": "/api/products/134",
+            "status": 200
+          }
+        ],
+        "dialogs": [
+          {
+            "type": "alert",
+            "message": "Cập nhật thành công!"
+          }
+        ]
+      },
+      "cleanup": {
+        "marker": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1",
+        "ownedIds": [
+          134,
+          135
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true,
+        "success": true
+      },
+      "states": {
+        "before-submit-state": {
+          "observedAt": "2026-12-12T11:30:00.406Z",
+          "stage": "before-submit",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": "135000",
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 134,
+            "name": "FR15 baseline HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672",
+            "price": 125000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 135,
+            "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+            "price": 175000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 134,
+              "name": "FR15 baseline HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672",
+              "price": 125000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 135,
+              "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+              "price": 175000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": "135000",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 baseline HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "before-reload-state": {
+          "observedAt": "2026-12-12T11:30:10.727Z",
+          "stage": "before-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": "135000",
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 134,
+            "name": "FR15 baseline HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672",
+            "price": 125000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 135,
+            "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+            "price": 175000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 134,
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": 135000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 134,
+              "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+              "price": 135000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 135,
+              "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+              "price": 175000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "after-reload-state": {
+          "observedAt": "2026-12-12T11:30:13.047Z",
+          "stage": "after-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": "135000",
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 134,
+            "name": "FR15 baseline HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672",
+            "price": 125000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 135,
+            "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+            "price": 175000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 134,
+            "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+            "price": 135000,
+            "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 134,
+              "name": "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+              "price": 135000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 135,
+              "name": "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+              "price": 175000,
+              "description": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9 baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-b1cd147a-7e28-405c-a2b0-d8ad7c8b4bae",
+                "135000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "name": "before-submit-screenshot",
+          "contentType": "image/png",
+          "path": "data/1932ae07b47dfa17c86489c968b623d627b8ccd3.png"
+        },
+        {
+          "name": "before-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/40024839b56e8aca2f6e680b925e85896081db4c.png"
+        },
+        {
+          "name": "after-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/ddc0ee381b2c2e0ca071bb8882deae5e93ff21a6.png"
+        },
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "data/ab7a0aea09e86222b64d00b2305d271e2955a9c3.png"
+        }
+      ]
+    }
+  },
+  {
+    "browser": "webkit",
+    "runId": "2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041",
+    "report": "reports/webkit/FR-15/2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041/index.html",
+    "case": {
+      "id": "FR15-014",
+      "title": "FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu",
+      "status": "failed",
+      "startedAt": "2026-12-12T11:30:14.691Z",
+      "durationMs": 11940,
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">125000 ₫</td>\u001b[22m\n\u001b[2m       - unexpected value \"125000 ₫\"\u001b[22m\n\n\n\u001b[90m   at \u001b[39m..\\pages\\AdminProductsPage.js:65\n\n \u001b[90m 63 |\u001b[39m     \u001b[36mif\u001b[39m (count) {\n \u001b[90m 64 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mnameCell(product))\u001b[33m.\u001b[39mtoHaveText(product\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 65 |\u001b[39m       \u001b[36mawait\u001b[39m check(\u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mpriceCell(product))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${product.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                            \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 66 |\u001b[39m     }\n \u001b[90m 67 |\u001b[39m   }\n \u001b[90m 68 |\u001b[39m\n\u001b[2m    at AdminProductsPage.expectRow (E:\\KiemThu\\HW04\\pages\\AdminProductsPage.js:65:44)\u001b[22m\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:68:7\u001b[22m",
+        "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-\u001b[7m48b34be8-f0a0-4b29-8519-a3ee3e4de33d\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"FR15 \u001b[7misolated\u001b[27m HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-\u001b[7m95de7190-476c-4d91-93dc-6bdf3a16d34e\u001b[27m\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Observer B must retain its name in the immediate UI, before reload getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\u001b[22m\n\u001b[2m    14 × locator resolved to <td class=\"p-3\">FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-1…</td>\u001b[22m\n\u001b[2m       - unexpected value \"FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e\"\u001b[22m\n\n\n \u001b[90m 72 |\u001b[39m         expect(\u001b[36mawait\u001b[39m store\u001b[33m.\u001b[39mothers(target\u001b[33m.\u001b[39mid)\u001b[33m,\u001b[39m \u001b[32m'All non-target saved products must remain unchanged'\u001b[39m)\u001b[33m.\u001b[39mtoEqual(otherBefore)\u001b[33m;\u001b[39m\n \u001b[90m 73 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mnameCell(observer)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 74 |\u001b[39m           \u001b[32m'Observer B must retain its name in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(observer\u001b[33m.\u001b[39mname)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                 \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 75 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39msoft(ui\u001b[33m.\u001b[39mpriceCell(observer)\u001b[33m,\u001b[39m\n \u001b[90m 76 |\u001b[39m           \u001b[32m'Observer B must retain its price in the immediate UI, before reload'\u001b[39m)\u001b[33m.\u001b[39mtoHaveText(\u001b[32m`${observer.price} ₫`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 77 |\u001b[39m       }\n\u001b[2m    at E:\\KiemThu\\HW04\\tests\\FR-15\\crud.spec.js:74:81\u001b[22m"
+      ],
+      "feedback": {
+        "updates": [
+          {
+            "method": "PUT",
+            "path": "/api/products/136",
+            "status": 200
+          }
+        ],
+        "dialogs": [
+          {
+            "type": "alert",
+            "message": "Cập nhật thành công!"
+          }
+        ]
+      },
+      "cleanup": {
+        "marker": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7",
+        "ownedIds": [
+          136,
+          137
+        ],
+        "remainingOwnedIds": [],
+        "baselinePreserved": true,
+        "success": true
+      },
+      "states": {
+        "before-submit-state": {
+          "observedAt": "2026-12-12T11:30:15.320Z",
+          "stage": "before-submit",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": "135000",
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 136,
+            "name": "FR15 baseline HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e",
+            "price": 125000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 137,
+            "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+            "price": 175000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 136,
+              "name": "FR15 baseline HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e",
+              "price": 125000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 137,
+              "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+              "price": 175000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": "135000",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 baseline HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "before-reload-state": {
+          "observedAt": "2026-12-12T11:30:25.718Z",
+          "stage": "before-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": "135000",
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 136,
+            "name": "FR15 baseline HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e",
+            "price": 125000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 137,
+            "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+            "price": 175000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 136,
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": 135000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 136,
+              "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+              "price": 135000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 137,
+              "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+              "price": 175000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "125000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        },
+        "after-reload-state": {
+          "observedAt": "2026-12-12T11:30:26.105Z",
+          "stage": "after-reload",
+          "candidate": {
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": "135000",
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "target": {
+            "id": 136,
+            "name": "FR15 baseline HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e",
+            "price": 125000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "observer": {
+            "id": 137,
+            "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+            "price": 175000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 2
+          },
+          "saved": {
+            "id": 136,
+            "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+            "price": 135000,
+            "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+            "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+            "category_id": 1
+          },
+          "products": [
+            {
+              "id": 1,
+              "name": "iPhone 15 Pro Max",
+              "price": 30000000,
+              "description": "Điện thoại cao cấp của Apple",
+              "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15",
+              "category_id": 1
+            },
+            {
+              "id": 2,
+              "name": "Samsung Galaxy S24 Ultra",
+              "price": 28000000,
+              "description": "Màn hình hiển thị xuất sắc, camera siêu zoom",
+              "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+              "category_id": 1
+            },
+            {
+              "id": 3,
+              "name": "MacBook Pro M3",
+              "price": 45000000,
+              "description": "Laptop chuyên nghiệp mạnh mẽ",
+              "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+              "category_id": 2
+            },
+            {
+              "id": 4,
+              "name": "Tai nghe AirPods Pro 2",
+              "price": 6000000,
+              "description": "Chống ồn chủ động xuất sắc",
+              "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+              "category_id": 3
+            },
+            {
+              "id": 5,
+              "name": "Bàn phím cơ Keychron Q1",
+              "price": 4000000,
+              "description": "Gõ cực sướng, thiết kế kim loại",
+              "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+              "category_id": 3
+            },
+            {
+              "id": 136,
+              "name": "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+              "price": 135000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 1
+            },
+            {
+              "id": 137,
+              "name": "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+              "price": 175000,
+              "description": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d baseline description",
+              "imageUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E",
+              "category_id": 2
+            }
+          ],
+          "form": {
+            "name": "",
+            "price": "",
+            "category": "1",
+            "nameMaxLength": -1
+          },
+          "rows": [
+            {
+              "cells": [
+                "",
+                "iPhone 15 Pro Max",
+                "30000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=iPhone+15"
+            },
+            {
+              "cells": [
+                "",
+                "Samsung Galaxy S24 Ultra",
+                "28000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Samsung+S24"
+            },
+            {
+              "cells": [
+                "",
+                "MacBook Pro M3",
+                "45000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Macbook+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Tai nghe AirPods Pro 2",
+                "6000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=AirPods+Pro"
+            },
+            {
+              "cells": [
+                "",
+                "Bàn phím cơ Keychron Q1",
+                "4000000 ₫",
+                "SửaXóa"
+              ],
+              "image": "https://placehold.co/300x300/png?text=Keychron+Q1"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 isolated HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-95de7190-476c-4d91-93dc-6bdf3a16d34e",
+                "135000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            },
+            {
+              "cells": [
+                "",
+                "FR15 observer HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d",
+                "175000 ₫",
+                "SửaXóa"
+              ],
+              "image": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E"
+            }
+          ]
+        }
+      },
+      "screenshots": [
+        {
+          "name": "before-submit-screenshot",
+          "contentType": "image/png",
+          "path": "data/321c9582a8fae0ce049d8d5e83b27af05d5a5226.png"
+        },
+        {
+          "name": "before-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/569b57f066a83877815ad14a80e4b683f046adea.png"
+        },
+        {
+          "name": "after-reload-screenshot",
+          "contentType": "image/png",
+          "path": "data/a160696202ccfd8cb61db94a568afb32c270437e.png"
+        },
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "data/dfc767904b940c4fcc2d5c9524a0d30acada76f5.png"
+        }
+      ]
+    }
+  }
+]

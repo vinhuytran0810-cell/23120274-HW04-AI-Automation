@@ -1,0 +1,53 @@
+﻿Listing tests:
+  [chromium] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-005 – Không tạo khi thiếu tên
+  [chromium] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-007 – Không tạo tên 256 ký tự
+  [chromium] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-008 – Không tạo khi thiếu giá
+  [chromium] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-009 – Không tạo với giá bằng 0
+  [chromium] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-010 – Không tạo với giá âm
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-001 – Thêm sản phẩm hợp lệ
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-002 – Xem danh sách và thông tin sản phẩm
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-003 – Sửa thông tin sản phẩm hợp lệ
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-004 – Xóa sản phẩm đã tạo
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-006 – Chấp nhận tên đúng 255 ký tự
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-011 – Chấp nhận giá nguyên dương 1
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-012 – Thêm sản phẩm vào danh mục có sẵn khác
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-013 – Danh mục chỉ chọn từ danh sách có sẵn
+  [chromium] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu
+  [chromium] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-015 – Không sửa sản phẩm thành tên rỗng
+  [chromium] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-016 – Không sửa sản phẩm thành giá 0
+  [chromium] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-017 – Không sửa tên thành 256 ký tự
+  [firefox] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-005 – Không tạo khi thiếu tên
+  [firefox] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-007 – Không tạo tên 256 ký tự
+  [firefox] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-008 – Không tạo khi thiếu giá
+  [firefox] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-009 – Không tạo với giá bằng 0
+  [firefox] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-010 – Không tạo với giá âm
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-001 – Thêm sản phẩm hợp lệ
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-002 – Xem danh sách và thông tin sản phẩm
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-003 – Sửa thông tin sản phẩm hợp lệ
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-004 – Xóa sản phẩm đã tạo
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-006 – Chấp nhận tên đúng 255 ký tự
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-011 – Chấp nhận giá nguyên dương 1
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-012 – Thêm sản phẩm vào danh mục có sẵn khác
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-013 – Danh mục chỉ chọn từ danh sách có sẵn
+  [firefox] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu
+  [firefox] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-015 – Không sửa sản phẩm thành tên rỗng
+  [firefox] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-016 – Không sửa sản phẩm thành giá 0
+  [firefox] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-017 – Không sửa tên thành 256 ký tự
+  [webkit] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-005 – Không tạo khi thiếu tên
+  [webkit] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-007 – Không tạo tên 256 ký tự
+  [webkit] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-008 – Không tạo khi thiếu giá
+  [webkit] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-009 – Không tạo với giá bằng 0
+  [webkit] › FR-15\create-validation.spec.js:8:5 › FR-15 – Reject invalid product creation › FR15-010 – Không tạo với giá âm
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-001 – Thêm sản phẩm hợp lệ
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-002 – Xem danh sách và thông tin sản phẩm
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-003 – Sửa thông tin sản phẩm hợp lệ
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-004 – Xóa sản phẩm đã tạo
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-006 – Chấp nhận tên đúng 255 ký tự
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-011 – Chấp nhận giá nguyên dương 1
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-012 – Thêm sản phẩm vào danh mục có sẵn khác
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-013 – Danh mục chỉ chọn từ danh sách có sẵn
+  [webkit] › FR-15\crud.spec.js:8:5 › FR-15 – CRUD and valid boundaries › FR15-014 – Sửa A không thay đổi B ở UI và dữ liệu lưu
+  [webkit] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-015 – Không sửa sản phẩm thành tên rỗng
+  [webkit] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-016 – Không sửa sản phẩm thành giá 0
+  [webkit] › FR-15\edit-validation.spec.js:8:5 › FR-15 – Reject invalid edits without side effects › FR15-017 – Không sửa tên thành 256 ký tự
+Total: 51 tests in 3 files

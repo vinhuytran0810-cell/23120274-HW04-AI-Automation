@@ -1,0 +1,3507 @@
+{
+  "observedAt": "2026-12-12T15:50:06.221366+00:00",
+  "sutCommit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "testBaselineCommit": "49dd040",
+  "dataSha256": "4efa20765f2b621b85a13cb557026f935b0119c2a318be8a3e02178d5fda8260",
+  "currentScriptSha256": {
+    "fixtures/fr15.fixture.js": "ece9e8f1fef10cf0e52bb6be0e9493a5ac7de5fed4a0b7cc129c7b163a05d3ae",
+    "pages/AdminProductsPage.js": "c1396a54803e56fd5e51834a73a978d3c15e6435f8f16b638294804a33398228",
+    "tests/FR-15/crud.spec.js": "355f806d883d4b1855dcfab6b351b72a0723bdf74d6abbd343dafd4e1a02cce0",
+    "tests/FR-15/create-validation.spec.js": "6352c1274d8fe8b4b1bb3ae0252a99ce2592b9a50c13aba7267f1bd49696dc61",
+    "tests/FR-15/edit-validation.spec.js": "4597055c8fca123d8483d0322d91d0935668e3784a6efdecde7dd14275185442"
+  },
+  "officialTotals": {
+    "automatedCases": 17,
+    "executions": 51,
+    "passed": 27,
+    "failed": 24,
+    "skipped": 0
+  },
+  "initialTotals": {
+    "executions": 51,
+    "passed": 3,
+    "failed": 48
+  },
+  "supplementaryTotals": {
+    "executions": 3,
+    "passed": 0,
+    "failed": 3
+  },
+  "allInvocationTotals": {
+    "executions": 105,
+    "passed": 30,
+    "failed": 75
+  },
+  "cleanup": {
+    "successfulPerCase": 105,
+    "remainingSyntheticIds": [],
+    "baselineProductCollectionPreserved": true,
+    "protectedFilesUnchanged": 127,
+    "finalCheckMethod": "Read-only SQLite; backend unavailable during documentation finalization, not restarted"
+  },
+  "servicesAtStart": {
+    "http://localhost:3000/api/products": 200,
+    "http://localhost:5173/": 200,
+    "http://localhost:5174/": 200
+  },
+  "privacyScan": [
+    {
+      "runId": "2026-12-12T11-18-57-404Z-6f73b1c2-7de1-4477-8039-92b6328cc846",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-20-21-431Z-9fef11e5-9db7-404c-8b94-af7f0a89fc6f",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-22-36-089Z-324f8723-0d16-4b3e-8604-080ab764faba",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    }
+  ],
+  "runs": [
+    {
+      "browser": "chromium",
+      "runId": "2026-12-12T11-18-57-404Z-6f73b1c2-7de1-4477-8039-92b6328cc846",
+      "startedAt": "2026-12-12T11:18:57.404Z",
+      "durationMs": 82598.16500000001,
+      "report": "reports/chromium/FR-15/2026-12-12T11-18-57-404Z-6f73b1c2-7de1-4477-8039-92b6328cc846/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 1,
+        "unexpected": 16,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "initial",
+      "previousRunId": null,
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:29.740Z",
+          "durationMs": 1121,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-216f2357-19e8-44ce-8384-1bc6a2787f15",
+            "ownedIds": [
+              10
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-216f2357-19e8-44ce-8384-1bc6a2787f15-7438a0f6-2aa6-4215-b1eb-b2d7e22b3eaa%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-216f2357-19e8-44ce-8384-1bc6a2787f15-7438a0f6-2aa6-4215-b1eb-b2d7e22b3eaa', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table').",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-216f2357-19e8-44ce-8384-1bc6a2787f15-7438a0f6-2aa6-4215-b1eb-b2d7e22b3eaa%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-216f2357-19e8-44ce-8384-1bc6a2787f15-7438a0f6-2aa6-4215-b1eb-b2d7e22b3eaa', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')."
+          ]
+        },
+        {
+          "id": "FR15-002",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:31.919Z",
+          "durationMs": 825,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-bffc1223-397b-4b9a-9aff-6ec0d1c633c4",
+            "ownedIds": [
+              11
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-bffc1223-397b-4b9a-9aff-6ec0d1c633c4-7cfe34a1-198b-41c2-98fd-80100414926d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-bffc1223-397b-4b9a-9aff-6ec0d1c633c4-7cfe34a1-198b-41c2-98fd-80100414926d', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:19:33.336Z",
+          "durationMs": 6242,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/12",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf",
+            "ownedIds": [
+              12
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf-d3f7c45d-a11d-464c-bf5d-5cbe2afde971%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf-343c9be5-368f-40b0-b618-47ccf4000144', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf-d3f7c45d-a11d-464c-bf5d-5cbe2afde971%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '225000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf-d3f7c45d-a11d-464c-bf5d-5cbe2afde971%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-4411cf09-49d2-4293-beff-b4c4b553fccf-343c9be5-368f-40b0-b618-47ccf4000144', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:40.668Z",
+          "durationMs": 1077,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/13",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-40742091-eb3d-4c55-a456-5ef89231fac5",
+            "ownedIds": [
+              13,
+              14
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-40742091-eb3d-4c55-a456-5ef89231fac5-4f3f3514-8969-44c5-a066-73cbbed5e6a2%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-40742091-eb3d-4c55-a456-5ef89231fac5-4f3f3514-8969-44c5-a066-73cbbed5e6a2', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:18:57.834Z",
+          "durationMs": 1982,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e8748178-a115-45bd-a7c9-315913ae7168",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:42.806Z",
+          "durationMs": 1125,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-7b0416a8-bd21-420a-b05b-12cd027c169f",
+            "ownedIds": [
+              15
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-7b0416a8-bd21-420a-b05b-12cd027c169f-c8d822ed-75af-4a30-b89f-1fc051eb730e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-7b0416a8-bd21-420a-b05b-12cd027c169f-c8d822ed-75af-4a30-b89f-1fc051eb730e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+          ]
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:18:59.924Z",
+          "durationMs": 7547,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-024a1ea4-9c98-4077-8477-c5e6a3d6cd96",
+            "ownedIds": [
+              6
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-024a1ea4-9c98-4077-8477-c5e6a3d6cd96-9804f74e-171e-4b43-9d01-b6635a5d12d9 baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:19:08.507Z",
+          "durationMs": 6001,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-6263e746-f634-4f4a-a9f1-8df72d6840c7",
+            "ownedIds": [
+              7
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-6263e746-f634-4f4a-a9f1-8df72d6840c7-0ca2bb81-329f-4de1-b6bf-ccf4cd2c6e05 baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:19:15.598Z",
+          "durationMs": 5953,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-9c8f061e-8cab-47d5-bd20-3f7e339e470a",
+            "ownedIds": [
+              8
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-9c8f061e-8cab-47d5-bd20-3f7e339e470a-53f8d758-7215-499b-b838-cfbf2c8299bc baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:19:22.630Z",
+          "durationMs": 6005,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3b1f6a3b-997b-4987-8ab7-73999f0e29f4",
+            "ownedIds": [
+              9
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-3b1f6a3b-997b-4987-8ab7-73999f0e29f4-65a3eece-68cd-4a18-898a-89d60fdf31a2 baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:44.999Z",
+          "durationMs": 1095,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-927eb222-0b20-4c53-b44d-15d2efd5766c",
+            "ownedIds": [
+              16
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-927eb222-0b20-4c53-b44d-15d2efd5766c-c2088c55-7448-4797-9e7c-c4b2751e110a%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-927eb222-0b20-4c53-b44d-15d2efd5766c-c2088c55-7448-4797-9e7c-c4b2751e110a', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-927eb222-0b20-4c53-b44d-15d2efd5766c-c2088c55-7448-4797-9e7c-c4b2751e110a%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-927eb222-0b20-4c53-b44d-15d2efd5766c-c2088c55-7448-4797-9e7c-c4b2751e110a', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-012",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:47.229Z",
+          "durationMs": 1074,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-8db59ad7-2f4e-4da5-9a40-e65f49b74141",
+            "ownedIds": [
+              17
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-8db59ad7-2f4e-4da5-9a40-e65f49b74141-8a7ae386-a06a-455b-9bb7-1f7b2cadcd47%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-8db59ad7-2f4e-4da5-9a40-e65f49b74141-8a7ae386-a06a-455b-9bb7-1f7b2cadcd47', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-8db59ad7-2f4e-4da5-9a40-e65f49b74141-8a7ae386-a06a-455b-9bb7-1f7b2cadcd47%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-8db59ad7-2f4e-4da5-9a40-e65f49b74141-8a7ae386-a06a-455b-9bb7-1f7b2cadcd47', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-013",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:19:49.396Z",
+          "durationMs": 1155,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-4987155b-a9e9-48ba-9f21-99b4f07a0b7c",
+            "ownedIds": [
+              18
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-4987155b-a9e9-48ba-9f21-99b4f07a0b7c-42350458-bb16-4853-9962-2529e0aa2beb%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-4987155b-a9e9-48ba-9f21-99b4f07a0b7c-42350458-bb16-4853-9962-2529e0aa2beb', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-4987155b-a9e9-48ba-9f21-99b4f07a0b7c-42350458-bb16-4853-9962-2529e0aa2beb%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-4987155b-a9e9-48ba-9f21-99b4f07a0b7c-42350458-bb16-4853-9962-2529e0aa2beb', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:19:51.647Z",
+          "durationMs": 11251,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/19",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6",
+            "ownedIds": [
+              19,
+              20
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-89677684-96fd-4882-aa30-0ef2e5e86bc3%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-8a66c7f6-da70-4fa3-9318-256d1560d8e4', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-89677684-96fd-4882-aa30-0ef2e5e86bc3%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '135000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-3ddbe1d1-e33c-435c-9226-9a3fac3623d0%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-3ddbe1d1-e33c-435c-9226-9a3fac3623d0', exact: true ",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-89677684-96fd-4882-aa30-0ef2e5e86bc3%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-9712d6be-1d30-48fb-95fd-6ba932f0acb6-8a66c7f6-da70-4fa3-9318-256d1560d8e4', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:20:03.978Z",
+          "durationMs": 1105,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-92d48b5b-1d7c-4405-b69c-65ad2a9d886b",
+            "ownedIds": [
+              21,
+              22
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-92d48b5b-1d7c-4405-b69c-65ad2a9d886b-8579f1e1-4c45-45b3-ae8d-61b83d61feae%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-92d48b5b-1d7c-4405-b69c-65ad2a9d886b-8579f1e1-4c45-45b3-ae8d-61b83d61feae', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:20:06.133Z",
+          "durationMs": 6024,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/23",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-769d8448-d170-4e7a-ab2d-db7adf7dcf8d",
+            "ownedIds": [
+              23,
+              24
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-769d8448-d170-4e7a-ab2d-db7adf7dcf8d-bc85d4d1-9832-42a9-8500-471e8793bf53 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 23,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-769d8448-d170-4e7a-ab2d"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:20:13.212Z",
+          "durationMs": 6019,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/25",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b5dbd643-c119-4f37-ae59-77ed6644e667",
+            "ownedIds": [
+              25,
+              26
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-b5dbd643-c119-4f37-ae59-77ed6644e667-e6150f16-e94b-454d-9599-a6f48aa2bd7b baseline description\",\u001b[22m\n\u001b[2m    \"id\": 25,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b5dbd643-c119-4f37-ae59-77ed6"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "chromium",
+        "command": "npm.cmd run test:feature -- FR-15 chromium",
+        "startedAt": "2026-12-12T11:18:53.4813582Z",
+        "endedAt": "2026-12-12T11:20:20.2728288Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "chromium",
+      "runId": "2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6",
+      "startedAt": "2026-12-12T11:24:40.548Z",
+      "durationMs": 68739.196,
+      "report": "reports/chromium/FR-15/2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 9,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "official",
+      "previousRunId": "2026-12-12T11-18-57-404Z-6f73b1c2-7de1-4477-8039-92b6328cc846",
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:10.432Z",
+          "durationMs": 1083,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3ba1afdb-d59b-4751-859c-75e8857c64c6",
+            "ownedIds": [
+              73
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-002",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:11.604Z",
+          "durationMs": 477,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-f68251e5-2a50-4460-b33c-1349be083984",
+            "ownedIds": [
+              74
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:25:12.084Z",
+          "durationMs": 5799,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/75",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-22cc9ddd-b631-4821-ba79-de145a3dafc4",
+            "ownedIds": [
+              75
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-22cc9ddd-b631-4821-ba79-de145a3dafc4-4f875f14-d497-47da-aa70-d964a150d686%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"\u001b[7m2\u001b[27m25000 ₫\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m1\u001b[27m25000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:18.917Z",
+          "durationMs": 1010,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/76",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b0a2c9a8-9650-40e9-9a55-5d1c7cafe30a",
+            "ownedIds": [
+              76,
+              77
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:24:40.962Z",
+          "durationMs": 1835,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-c3c21ed1-695a-4de1-bfe1-df3641b7cde1",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:20.017Z",
+          "durationMs": 560,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-1bc79129-5f13-44bb-bb2b-9c12e1d8d66c",
+            "ownedIds": [
+              78
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:24:42.893Z",
+          "durationMs": 5418,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-8f06488e-fad7-4fab-91cd-3dc52e80d889",
+            "ownedIds": [
+              69
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-8f06488e-fad7-4fab-91cd-3dc52e80d889-f40d210c-57df-44ad-9c4a-cc23d2fa4c45 baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:24:49.309Z",
+          "durationMs": 5962,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-cb4cd6f2-4b0e-403c-8666-ec104db16d7e",
+            "ownedIds": [
+              70
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-cb4cd6f2-4b0e-403c-8666-ec104db16d7e-3c697639-ba80-4c44-90bc-54ec080bd684 baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:24:56.326Z",
+          "durationMs": 6011,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e1a508ad-a598-453c-beb0-e89b130424a8",
+            "ownedIds": [
+              71
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-e1a508ad-a598-453c-beb0-e89b130424a8-03e64628-6a87-4f6a-9fac-669342ad9e78 baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:25:03.391Z",
+          "durationMs": 5955,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-87047f2f-1101-4d1c-b83d-93d15a493e66",
+            "ownedIds": [
+              72
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-87047f2f-1101-4d1c-b83d-93d15a493e66-388b1bd1-f4e1-4601-9882-7a777cf14702 baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:20.581Z",
+          "durationMs": 614,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-ef71d2f3-6191-4ba7-aeb9-a6c0d341e166",
+            "ownedIds": [
+              79
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-012",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:21.197Z",
+          "durationMs": 547,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-df926e6f-6b3d-4ca0-a821-a428bc0b4888",
+            "ownedIds": [
+              80
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-013",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:21.747Z",
+          "durationMs": 598,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e34839c7-17a3-4e33-887e-f40da9fbceec",
+            "ownedIds": [
+              81
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:25:22.349Z",
+          "durationMs": 10786,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/82",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b22863fc-72e6-4e49-812f-8e9f52fc4f35",
+            "ownedIds": [
+              82,
+              83
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b22863fc-72e6-4e49-812f-8e9f52fc4f35-9222016e-f5c0-46eb-94b8-357957544efa%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b22863fc-72e6-4e49-812f-8e9f52fc4f35-47037b61-dfda-4251-b6b8-3bfcee455ab9%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-b22863fc-72e6-4e49-812f-8e9f52fc4f35-\u001b[7m47037b"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:34.818Z",
+          "durationMs": 1222,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-41afae9e-3c39-4c6a-bcbf-69d12c255583",
+            "ownedIds": [
+              84,
+              85
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:25:36.136Z",
+          "durationMs": 5456,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/86",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-c25fbc9e-5ece-4a54-a2b1-9f63e7459d22",
+            "ownedIds": [
+              86,
+              87
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-c25fbc9e-5ece-4a54-a2b1-9f63e7459d22-2605181e-64f3-4210-a7d2-5e7185552452 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 86,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-c25fbc9e-5ece-4a54-a2b1"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:25:42.573Z",
+          "durationMs": 6018,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/88",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-fbafb161-2acf-416b-8412-2ee293af15fe",
+            "ownedIds": [
+              88,
+              89
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-fbafb161-2acf-416b-8412-2ee293af15fe-0cfe7e62-a21e-4778-9075-e09613b10000 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 88,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-fbafb161-2acf-416b-8412-2ee29"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "chromium",
+        "command": "npm.cmd run test:feature -- FR-15 chromium",
+        "startedAt": "2026-12-12T11:24:39.5744497Z",
+        "endedAt": "2026-12-12T11:25:49.3970259Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "chromium",
+      "runId": "2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0",
+      "startedAt": "2026-12-12T11:29:42.128Z",
+      "durationMs": 13353.988,
+      "report": "reports/chromium/FR-15/2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0/index.html",
+      "stats": {
+        "total": 1,
+        "expected": 0,
+        "unexpected": 1,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "evidence-only",
+      "previousRunId": "2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6",
+      "cases": [
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:29:42.607Z",
+          "durationMs": 12179,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/132",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141",
+            "ownedIds": [
+              132,
+              133
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-6714a39e-d0b4-4790-805f-9e5b7552e985%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-e0826e87-6a32-4ee6-ba7b-a633365b5312%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-74cb5497-c7f6-4c3c-bfe4-12bb4d0d4141-\u001b[7me0826e"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "chromium",
+        "scope": "FR15-014 screenshot verification only",
+        "startedAt": "2026-12-12T11:29:41.5800259Z",
+        "endedAt": "2026-12-12T11:29:55.5363629Z",
+        "exitCode": 1,
+        "command": "$env:HW04_FEATURE='FR-15'; $env:HW04_BROWSER='chromium'; .\\node_modules\\.bin\\playwright.cmd test tests/FR-15/crud.spec.js --project=chromium --grep=FR15-014"
+      }
+    },
+    {
+      "browser": "firefox",
+      "runId": "2026-12-12T11-20-21-431Z-9fef11e5-9db7-404c-8b94-af7f0a89fc6f",
+      "startedAt": "2026-12-12T11:20:21.431Z",
+      "durationMs": 133334.262,
+      "report": "reports/firefox/FR-15/2026-12-12T11-20-21-431Z-9fef11e5-9db7-404c-8b94-af7f0a89fc6f/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 1,
+        "unexpected": 16,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "initial",
+      "previousRunId": null,
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:06.336Z",
+          "durationMs": 3858,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-80ec7627-c720-403a-b4c6-8ade116a4d65",
+            "ownedIds": [
+              31
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-80ec7627-c720-403a-b4c6-8ade116a4d65-f7dac22b-7800-4b38-aed4-6d5110a6bb09%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-80ec7627-c720-403a-b4c6-8ade116a4d65-f7dac22b-7800-4b38-aed4-6d5110a6bb09', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table').",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-80ec7627-c720-403a-b4c6-8ade116a4d65-f7dac22b-7800-4b38-aed4-6d5110a6bb09%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-80ec7627-c720-403a-b4c6-8ade116a4d65-f7dac22b-7800-4b38-aed4-6d5110a6bb09', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')."
+          ]
+        },
+        {
+          "id": "FR15-002",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:11.428Z",
+          "durationMs": 3570,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-142520cb-8ef5-4bb1-a9af-31fc8b0db7ac",
+            "ownedIds": [
+              32
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-142520cb-8ef5-4bb1-a9af-31fc8b0db7ac-058c9de0-d772-4afc-aa92-3fe6683eed04%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-142520cb-8ef5-4bb1-a9af-31fc8b0db7ac-058c9de0-d772-4afc-aa92-3fe6683eed04', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:21:16.298Z",
+          "durationMs": 9121,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/33",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d",
+            "ownedIds": [
+              33
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d-9299b0d8-e1cd-4627-919f-3bac8fa68621%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d-8f148094-abd2-442c-ade1-39e6f50fa5bf', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d-9299b0d8-e1cd-4627-919f-3bac8fa68621%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '225000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d-9299b0d8-e1cd-4627-919f-3bac8fa68621%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-85f5b51c-597a-4305-935d-40d9a6fde28d-8f148094-abd2-442c-ade1-39e6f50fa5bf', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:26.638Z",
+          "durationMs": 3854,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/34",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-c2ac396e-516b-447b-9dab-3ee8f5e7da73",
+            "ownedIds": [
+              34,
+              35
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-c2ac396e-516b-447b-9dab-3ee8f5e7da73-524e8822-dd64-41ff-9c61-49f1ea21c6ee%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-c2ac396e-516b-447b-9dab-3ee8f5e7da73-524e8822-dd64-41ff-9c61-49f1ea21c6ee', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:20:21.847Z",
+          "durationMs": 4972,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-6666517c-dc2b-40f8-8d3b-94f6ea666027",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:31.739Z",
+          "durationMs": 3900,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b9dbc8cc-2a12-4faf-b1c7-792bc82677c7",
+            "ownedIds": [
+              36
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b9dbc8cc-2a12-4faf-b1c7-792bc82677c7-e14d8df3-9e48-4c51-8be0-017005a32e93%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b9dbc8cc-2a12-4faf-b1c7-792bc82677c7-e14d8df3-9e48-4c51-8be0-017005a32e93%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+          ]
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:20:27.792Z",
+          "durationMs": 7835,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-0a42af65-81c7-4419-acde-8f0f7b66b547",
+            "ownedIds": [
+              27
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-0a42af65-81c7-4419-acde-8f0f7b66b547-75f4d1ab-ec98-4537-ba9a-5aa8a102fc26 baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:20:36.369Z",
+          "durationMs": 8842,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-7c11d8fa-4997-4230-82c4-9479c0194e91",
+            "ownedIds": [
+              28
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-7c11d8fa-4997-4230-82c4-9479c0194e91-ea09207d-d232-4f99-b811-c0d6663d2a8c baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:20:46.401Z",
+          "durationMs": 8721,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-2453c192-61fe-4746-b71a-99c74f6b9dd2",
+            "ownedIds": [
+              29
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-2453c192-61fe-4746-b71a-99c74f6b9dd2-2c4b0f53-0fb7-4613-9fac-a03e504d7be7 baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:20:56.336Z",
+          "durationMs": 8778,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-763ea18c-3d36-46c0-b5e3-430382b6a603",
+            "ownedIds": [
+              30
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-763ea18c-3d36-46c0-b5e3-430382b6a603-012d61ba-4a0f-43dc-a691-861b5668d001 baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:36.943Z",
+          "durationMs": 3860,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-05d8a1b2-7785-404e-977f-9b615163a03a",
+            "ownedIds": [
+              37
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-05d8a1b2-7785-404e-977f-9b615163a03a-14da23b9-82b4-41f0-852e-4bf257fb948e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-05d8a1b2-7785-404e-977f-9b615163a03a-14da23b9-82b4-41f0-852e-4bf257fb948e', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-05d8a1b2-7785-404e-977f-9b615163a03a-14da23b9-82b4-41f0-852e-4bf257fb948e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-05d8a1b2-7785-404e-977f-9b615163a03a-14da23b9-82b4-41f0-852e-4bf257fb948e', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-012",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:42.008Z",
+          "durationMs": 3917,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-dc61e02e-f636-4673-82ff-a11abdc386eb",
+            "ownedIds": [
+              38
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-dc61e02e-f636-4673-82ff-a11abdc386eb-5f4fef82-4e3e-491f-a473-fb01f7d6149e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-dc61e02e-f636-4673-82ff-a11abdc386eb-5f4fef82-4e3e-491f-a473-fb01f7d6149e', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-dc61e02e-f636-4673-82ff-a11abdc386eb-5f4fef82-4e3e-491f-a473-fb01f7d6149e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-dc61e02e-f636-4673-82ff-a11abdc386eb-5f4fef82-4e3e-491f-a473-fb01f7d6149e', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-013",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:21:47.170Z",
+          "durationMs": 3926,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-d8e19100-591e-433e-92b2-ac54bc524772",
+            "ownedIds": [
+              39
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-d8e19100-591e-433e-92b2-ac54bc524772-93720c7e-0b7a-49a6-9df3-4a437aa3c992%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-d8e19100-591e-433e-92b2-ac54bc524772-93720c7e-0b7a-49a6-9df3-4a437aa3c992', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-d8e19100-591e-433e-92b2-ac54bc524772-93720c7e-0b7a-49a6-9df3-4a437aa3c992%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-d8e19100-591e-433e-92b2-ac54bc524772-93720c7e-0b7a-49a6-9df3-4a437aa3c992', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:21:52.336Z",
+          "durationMs": 16161,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/40",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e",
+            "ownedIds": [
+              40,
+              41
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-3632e8a8-f1dd-4cb5-9ae1-fc0fc2547bbc%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-a47beed3-0345-44a6-9ff2-6721222fa196', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-3632e8a8-f1dd-4cb5-9ae1-fc0fc2547bbc%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '135000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-828841f3-e64d-49a7-9d20-3ca526722829%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-828841f3-e64d-49a7-9d20-3ca526722829', exact: true ",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-3632e8a8-f1dd-4cb5-9ae1-fc0fc2547bbc%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-afc3184a-5a9c-4f9d-9538-875c69b18e7e-a47beed3-0345-44a6-9ff2-6721222fa196', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:22:09.670Z",
+          "durationMs": 4099,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-94121ddf-060b-4eff-ae62-02d7d624c79d",
+            "ownedIds": [
+              42,
+              43
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-94121ddf-060b-4eff-ae62-02d7d624c79d-5f6c5008-9849-4bfa-90f1-b1733b18884b%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-94121ddf-060b-4eff-ae62-02d7d624c79d-5f6c5008-9849-4bfa-90f1-b1733b18884b', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:22:14.959Z",
+          "durationMs": 8828,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/44",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-a2429262-aa96-4b7f-b800-fe38053a564a",
+            "ownedIds": [
+              44,
+              45
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-a2429262-aa96-4b7f-b800-fe38053a564a-1d1d9583-af7a-4b79-8fce-2a68a9df8b65 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 44,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a2429262-aa96-4b7f-b800"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:22:24.970Z",
+          "durationMs": 9003,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/46",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-12b3c562-2864-4382-842c-9981cfe26df7",
+            "ownedIds": [
+              46,
+              47
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-12b3c562-2864-4382-842c-9981cfe26df7-c29dd1fa-919d-42c1-8666-71e64f690f0a baseline description\",\u001b[22m\n\u001b[2m    \"id\": 46,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-12b3c562-2864-4382-842c-9981c"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "firefox",
+        "command": "npm.cmd run test:feature -- FR-15 firefox",
+        "startedAt": "2026-12-12T11:20:20.3463027Z",
+        "endedAt": "2026-12-12T11:22:35.0568583Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "firefox",
+      "runId": "2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769",
+      "startedAt": "2026-12-12T11:25:50.431Z",
+      "durationMs": 117238,
+      "report": "reports/firefox/FR-15/2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 9,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "official",
+      "previousRunId": "2026-12-12T11-20-21-431Z-9fef11e5-9db7-404c-8b94-af7f0a89fc6f",
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:26:33.802Z",
+          "durationMs": 3934,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-abeeeeee-6e57-40bc-b577-2e03ce872352",
+            "ownedIds": [
+              94
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-002",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:26:38.178Z",
+          "durationMs": 3030,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-a88e921c-f899-43f9-a830-db44733d0bd0",
+            "ownedIds": [
+              95
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:26:41.213Z",
+          "durationMs": 10385,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/96",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b324fae2-6f4b-435e-a15f-52a0cb53aa7d",
+            "ownedIds": [
+              96
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b324fae2-6f4b-435e-a15f-52a0cb53aa7d-56a43bf3-99e0-4275-b63d-f3d8d3d659dd%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"\u001b[7m2\u001b[27m25000 ₫\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m1\u001b[27m25000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:26:52.299Z",
+          "durationMs": 3821,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/97",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-c6d35b2b-233d-4027-aa2e-591cbf293cd4",
+            "ownedIds": [
+              97,
+              98
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:25:50.853Z",
+          "durationMs": 4025,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-a101aa3e-3ddd-478a-8f6a-47fa67a36865",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:26:56.560Z",
+          "durationMs": 3022,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-4d5dcdfc-c8f3-4f31-b33e-6dc4150ed3ad",
+            "ownedIds": [
+              99
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:25:55.373Z",
+          "durationMs": 7821,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-072f7c22-a7a3-45cb-a9be-89dea55c4ab3",
+            "ownedIds": [
+              90
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-072f7c22-a7a3-45cb-a9be-89dea55c4ab3-197e1223-b066-4cb6-9b2f-62e54f36edc9 baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:26:03.957Z",
+          "durationMs": 8700,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-f3ebc9c7-fe1b-449e-aef3-3126774dae6e",
+            "ownedIds": [
+              91
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-f3ebc9c7-fe1b-449e-aef3-3126774dae6e-b1704faf-05d5-46cc-82fd-342fc1bdce79 baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:26:13.882Z",
+          "durationMs": 8734,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e2be2515-efc4-45eb-92cb-1292a52082c9",
+            "ownedIds": [
+              92
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-e2be2515-efc4-45eb-92cb-1292a52082c9-509c4ef9-1bb7-4095-a56f-984be131dea6 baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:26:23.768Z",
+          "durationMs": 8817,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e9efe37c-4fbb-4b65-a195-717414ffff6d",
+            "ownedIds": [
+              93
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-e9efe37c-4fbb-4b65-a195-717414ffff6d-57514db0-1e3e-4c0f-b3f4-3cb57e052da4 baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:26:59.586Z",
+          "durationMs": 2993,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-6be99f1a-b027-4557-86ea-d6f3c5966793",
+            "ownedIds": [
+              100
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-012",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:27:02.583Z",
+          "durationMs": 2950,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3dddada7-9080-4899-9e9e-a23d069895b3",
+            "ownedIds": [
+              101
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-013",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:27:05.536Z",
+          "durationMs": 3093,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e0ed8421-4d03-4100-b166-6a95c10b808a",
+            "ownedIds": [
+              102
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:27:08.634Z",
+          "durationMs": 15419,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/103",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-1f00c94a-6b03-41eb-bee8-82ebd78c6919",
+            "ownedIds": [
+              103,
+              104
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-1f00c94a-6b03-41eb-bee8-82ebd78c6919-b981621c-21b2-4055-8f8b-008724db240d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-1f00c94a-6b03-41eb-bee8-82ebd78c6919-29e392ce-a826-47f8-b16e-394cfaf3c69c%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-1f00c94a-6b03-41eb-bee8-82ebd78c6919-\u001b[7m29e392"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:27:24.744Z",
+          "durationMs": 4185,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-eeabb1dd-bcfb-457b-9e46-931a419110f1",
+            "ownedIds": [
+              105,
+              106
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:27:29.408Z",
+          "durationMs": 7915,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/107",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3c756fd6-01bc-493a-922a-d60354aee49b",
+            "ownedIds": [
+              107,
+              108
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-3c756fd6-01bc-493a-922a-d60354aee49b-c29ada84-ad1a-495d-865a-66fc1101133b baseline description\",\u001b[22m\n\u001b[2m    \"id\": 107,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-3c756fd6-01bc-493a-922"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:27:38.015Z",
+          "durationMs": 8850,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/109",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-b224250c-3277-465b-8281-6724951f0053",
+            "ownedIds": [
+              109,
+              110
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-b224250c-3277-465b-8281-6724951f0053-56a94afd-c9dc-47c7-b959-74ff8128d6a5 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 109,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-b224250c-3277-465b-8281-6724"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "firefox",
+        "command": "npm.cmd run test:feature -- FR-15 firefox",
+        "startedAt": "2026-12-12T11:25:49.4406826Z",
+        "endedAt": "2026-12-12T11:27:47.7773563Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "firefox",
+      "runId": "2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4",
+      "startedAt": "2026-12-12T11:29:56.050Z",
+      "durationMs": 17612.532,
+      "report": "reports/firefox/FR-15/2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4/index.html",
+      "stats": {
+        "total": 1,
+        "expected": 0,
+        "unexpected": 1,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "evidence-only",
+      "previousRunId": "2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769",
+      "cases": [
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:29:56.493Z",
+          "durationMs": 16356,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/134",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1",
+            "ownedIds": [
+              134,
+              135
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-1a71626c-1665-436a-adbd-6103f7cd8672%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-3bb74b30-3142-412b-bff3-0102acf0b8e9%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-f8120d5e-4018-4e66-bedd-39822e6dd7b1-\u001b[7m3bb74b"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "firefox",
+        "scope": "FR15-014 screenshot verification only",
+        "startedAt": "2026-12-12T11:29:55.5532748Z",
+        "endedAt": "2026-12-12T11:30:13.7142989Z",
+        "exitCode": 1,
+        "command": "$env:HW04_FEATURE='FR-15'; $env:HW04_BROWSER='firefox'; .\\node_modules\\.bin\\playwright.cmd test tests/FR-15/crud.spec.js --project=firefox --grep=FR15-014"
+      }
+    },
+    {
+      "browser": "webkit",
+      "runId": "2026-12-12T11-22-36-089Z-324f8723-0d16-4b3e-8604-080ab764faba",
+      "startedAt": "2026-12-12T11:22:36.089Z",
+      "durationMs": 76241.989,
+      "report": "reports/webkit/FR-15/2026-12-12T11-22-36-089Z-324f8723-0d16-4b3e-8604-080ab764faba/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 1,
+        "unexpected": 16,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "initial",
+      "previousRunId": null,
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:08.348Z",
+          "durationMs": 1013,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-af87fb75-3fdf-413f-bf66-5e24e1fa8497",
+            "ownedIds": [
+              52
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-af87fb75-3fdf-413f-bf66-5e24e1fa8497-a50b1101-e5df-4deb-8cde-64894c434e35%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-af87fb75-3fdf-413f-bf66-5e24e1fa8497-a50b1101-e5df-4deb-8cde-64894c434e35', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table').",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-af87fb75-3fdf-413f-bf66-5e24e1fa8497-a50b1101-e5df-4deb-8cde-64894c434e35%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 create HW04-FR15-af87fb75-3fdf-413f-bf66-5e24e1fa8497-a50b1101-e5df-4deb-8cde-64894c434e35', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')."
+          ]
+        },
+        {
+          "id": "FR15-002",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:09.832Z",
+          "durationMs": 681,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-326c5f20-afd6-48e1-a0d4-44fa83976034",
+            "ownedIds": [
+              53
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-326c5f20-afd6-48e1-a0d4-44fa83976034-e22a8452-efcb-4d05-a3c7-dde2c4db2db4%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-326c5f20-afd6-48e1-a0d4-44fa83976034-e22a8452-efcb-4d05-a3c7-dde2c4db2db4', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:23:10.983Z",
+          "durationMs": 6550,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/54",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c",
+            "ownedIds": [
+              54
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c-3e250148-2b40-4c73-9300-2e56064aa071%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c-40a46663-0247-4902-be2f-0c3791854cb7', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c-3e250148-2b40-4c73-9300-2e56064aa071%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '225000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c-3e250148-2b40-4c73-9300-2e56064aa071%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 revised HW04-FR15-a789442e-0774-48c5-8792-4f9c8df1974c-40a46663-0247-4902-be2f-0c3791854cb7', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table')"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:18.004Z",
+          "durationMs": 987,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/55",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-64b27063-c5b0-4643-b4b0-43b555c6572c",
+            "ownedIds": [
+              55,
+              56
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-64b27063-c5b0-4643-b4b0-43b555c6572c-3f39f679-6495-4fbe-a3f6-094a7b3707b8%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-64b27063-c5b0-4643-b4b0-43b555c6572c-3f39f679-6495-4fbe-a3f6-094a7b3707b8', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:22:36.575Z",
+          "durationMs": 1511,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-c84885f3-2f22-4379-9bcb-2ec33ddf469f",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:19.449Z",
+          "durationMs": 1169,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-0820f983-166e-489a-8a26-1834d4897ef1",
+            "ownedIds": [
+              57
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-0820f983-166e-489a-8a26-1834d4897ef1-8e194a09-ba90-4264-8161-f7efad04eab3%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-0820f983-166e-489a-8a26-1834d4897ef1-8e194a09-ba90-4264-8161-f7efad04eab3%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+          ]
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:22:42.255Z",
+          "durationMs": 5991,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-95df941d-7373-4c14-8f70-b3b199b1bd18",
+            "ownedIds": [
+              48
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-95df941d-7373-4c14-8f70-b3b199b1bd18-9b923ff0-278d-4e7e-abdc-e4b32d68f39b baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:22:48.642Z",
+          "durationMs": 6114,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-88d7b308-c4b4-44fa-adf9-47e258be0852",
+            "ownedIds": [
+              49
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-88d7b308-c4b4-44fa-adf9-47e258be0852-fdfe4667-d682-49ce-b2c1-415533205e7f baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:22:55.223Z",
+          "durationMs": 6049,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-2b592d10-c0ed-4ae9-9706-1f79b7cdceaf",
+            "ownedIds": [
+              50
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-2b592d10-c0ed-4ae9-9706-1f79b7cdceaf-81204322-fc1a-49fd-a9bd-3532d71e135c baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:23:01.736Z",
+          "durationMs": 6113,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3976cae7-03dd-463c-a30f-0fbf2bc21387",
+            "ownedIds": [
+              51
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-3976cae7-03dd-463c-a30f-0fbf2bc21387-cce0b2a4-257b-40c0-910b-72b06b83d0d9 baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:21.112Z",
+          "durationMs": 1005,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-6ee42acc-31ba-4bca-abf7-80a27350f736",
+            "ownedIds": [
+              58
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-6ee42acc-31ba-4bca-abf7-80a27350f736-7d33a0a1-0cc8-4bbd-ab10-edcfe22db13d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-6ee42acc-31ba-4bca-abf7-80a27350f736-7d33a0a1-0cc8-4bbd-ab10-edcfe22db13d', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-6ee42acc-31ba-4bca-abf7-80a27350f736-7d33a0a1-0cc8-4bbd-ab10-edcfe22db13d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 price one HW04-FR15-6ee42acc-31ba-4bca-abf7-80a27350f736-7d33a0a1-0cc8-4bbd-ab10-edcfe22db13d', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-012",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:22.594Z",
+          "durationMs": 992,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-1bd35990-758c-4df7-ad36-d052f6ef58f1",
+            "ownedIds": [
+              59
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-1bd35990-758c-4df7-ad36-d052f6ef58f1-22212341-7f26-417f-bafb-4db3ecbf2024%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-1bd35990-758c-4df7-ad36-d052f6ef58f1-22212341-7f26-417f-bafb-4db3ecbf2024', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-1bd35990-758c-4df7-ad36-d052f6ef58f1-22212341-7f26-417f-bafb-4db3ecbf2024%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 alternate HW04-FR15-1bd35990-758c-4df7-ad36-d052f6ef58f1-22212341-7f26-417f-bafb-4db3ecbf2024', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table"
+          ]
+        },
+        {
+          "id": "FR15-013",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:24.046Z",
+          "durationMs": 1006,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-ccfd1287-732b-4a2c-abe5-17a37ebdd506",
+            "ownedIds": [
+              60
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ccfd1287-732b-4a2c-abe5-17a37ebdd506-2f802d12-d548-4d64-9977-8afd2e540806%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-ccfd1287-732b-4a2c-abe5-17a37ebdd506-2f802d12-d548-4d64-9977-8afd2e540806', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ccfd1287-732b-4a2c-abe5-17a37ebdd506-2f802d12-d548-4d64-9977-8afd2e540806%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 category HW04-FR15-ccfd1287-732b-4a2c-abe5-17a37ebdd506-2f802d12-d548-4d64-9977-8afd2e540806', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "MIXED_AUTOMATION_AND_SUT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:23:25.503Z",
+          "durationMs": 11547,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/61",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a",
+            "ownedIds": [
+              61,
+              62
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-6ad27455-6f87-4d46-a68e-61ef518e7fd7%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-ac36e2e3-deb3-4e9b-a516-39fb5740c65f', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-6ad27455-6f87-4d46-a68e-61ef518e7fd7%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: '135000 ₫', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"soft toBeVisible\" getByRole('table').filter({ has: getByRole('col",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-c2887db3-011d-41aa-8e1a-83c2ac5d62f6%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 observer HW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-c2887db3-011d-41aa-8e1a-83c2ac5d62f6', exact: true ",
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-6ad27455-6f87-4d46-a68e-61ef518e7fd7%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 isolated HW04-FR15-a80bd5e7-cda1-4cc1-bd2b-021f2aca866a-ac36e2e3-deb3-4e9b-a516-39fb5740c65f', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "failed",
+          "classification": "AUTOMATION_DEFECT",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:23:37.510Z",
+          "durationMs": 1229,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-ef8a6d4e-402f-4b6b-bab9-4d7d80d26793",
+            "ownedIds": [
+              63,
+              64
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-ef8a6d4e-402f-4b6b-bab9-4d7d80d26793-e0f9f040-8a49-4253-b1b9-27579db460de%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell', { name: 'FR15 baseline HW04-FR15-ef8a6d4e-402f-4b6b-bab9-4d7d80d26793-e0f9f040-8a49-4253-b1b9-27579db460de', exact: true })\nExpected: visible\nError: strict mode violation: getByRole('table'"
+          ]
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:23:39.278Z",
+          "durationMs": 6278,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/65",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-2d9082a6-1e57-49d9-af09-adaf348753e6",
+            "ownedIds": [
+              65,
+              66
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-2d9082a6-1e57-49d9-af09-adaf348753e6-2e3ee726-657a-46c2-8f1e-e504108acd1e baseline description\",\u001b[22m\n\u001b[2m    \"id\": 65,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-2d9082a6-1e57-49d9-af09"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:23:46.004Z",
+          "durationMs": 6219,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/67",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-5caa880c-69df-4096-9c3e-0b5a4b0d87d2",
+            "ownedIds": [
+              67,
+              68
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-5caa880c-69df-4096-9c3e-0b5a4b0d87d2-504e7cd3-8fb1-4816-8b7a-6605aed5b87d baseline description\",\u001b[22m\n\u001b[2m    \"id\": 67,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5caa880c-69df-4096-9c3e-0b5a4"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "webkit",
+        "command": "npm.cmd run test:feature -- FR-15 webkit",
+        "startedAt": "2026-12-12T11:22:35.0594636Z",
+        "endedAt": "2026-12-12T11:23:52.5828394Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "webkit",
+      "runId": "2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1",
+      "startedAt": "2026-12-12T11:27:48.690Z",
+      "durationMs": 68810.458,
+      "report": "reports/webkit/FR-15/2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1/index.html",
+      "stats": {
+        "total": 17,
+        "expected": 9,
+        "unexpected": 8,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "official",
+      "previousRunId": "2026-12-12T11-22-36-089Z-324f8723-0d16-4b3e-8604-080ab764faba",
+      "cases": [
+        {
+          "id": "FR15-001",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:16.533Z",
+          "durationMs": 1095,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-6738a8f6-6a78-4ded-a35b-4f7d65b08653",
+            "ownedIds": [
+              115
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-002",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:17.700Z",
+          "durationMs": 896,
+          "feedback": null,
+          "cleanup": {
+            "marker": "HW04-FR15-ccfd4a16-b52e-4052-84bc-44c6f5426518",
+            "ownedIds": [
+              116
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-003",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:28:18.600Z",
+          "durationMs": 6726,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/117",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-3b3c26fe-903f-4632-8411-20ffad2d4628",
+            "ownedIds": [
+              117
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-3b3c26fe-903f-4632-8411-20ffad2d4628-9516dde7-939f-4f87-aa6b-1d1c586a7e2a%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"\u001b[7m2\u001b[27m25000 ₫\"\u001b[39m\nReceived: \u001b[31m\"\u001b[7m1\u001b[27m25000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt"
+          ]
+        },
+        {
+          "id": "FR15-004",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:25.737Z",
+          "durationMs": 976,
+          "feedback": {
+            "updates": [
+              {
+                "method": "DELETE",
+                "path": "/api/products/118",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-65b269cb-2739-4df6-b156-eeeecd5e484a",
+            "ownedIds": [
+              118,
+              119
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-005",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:27:49.096Z",
+          "durationMs": 1336,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e2541a11-4bac-4263-ac44-fd3b90db6ebe",
+            "ownedIds": [],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-006",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:26.782Z",
+          "durationMs": 967,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-8d72c997-4178-4a11-b29d-50f0bbf98d64",
+            "ownedIds": [
+              120
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-007",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:27:50.498Z",
+          "durationMs": 6025,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-0ce661f3-819e-4323-b77e-f0ab0b3a78be",
+            "ownedIds": [
+              111
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-007: invalid input must not add or alter saved products\n\nFR15-007: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-0ce661f3-819e-4323-b77e-f0ab0b3a78be-ac86ce7d-bc1f-4219-ad80-0ec7518362a6 baselin"
+          ]
+        },
+        {
+          "id": "FR15-008",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:27:56.953Z",
+          "durationMs": 6063,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-7d14089d-4d53-47ff-b541-5a38c71d05b4",
+            "ownedIds": [
+              112
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-008: invalid input must not add or alter saved products\n\nFR15-008: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-7d14089d-4d53-47ff-b541-5a38c71d05b4-86128996-a019-476d-9f66-d67747887a06 baselin"
+          ]
+        },
+        {
+          "id": "FR15-009",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:28:03.469Z",
+          "durationMs": 6094,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-e4b39c0e-fc1a-4101-9880-57bbcd564d24",
+            "ownedIds": [
+              113
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-009: invalid input must not add or alter saved products\n\nFR15-009: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-e4b39c0e-fc1a-4101-9880-57bbcd564d24-a57b0abb-213e-45b0-b764-8042799252a1 baselin"
+          ]
+        },
+        {
+          "id": "FR15-010",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:28:10.027Z",
+          "durationMs": 6041,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-832282af-6769-4678-a4f3-1f5112f134b5",
+            "ownedIds": [
+              114
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-010: invalid input must not add or alter saved products\n\nFR15-010: invalid input must not add or alter saved products\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 0\u001b[39m\n\u001b[31m+ Received  + 8\u001b[39m\n\n\u001b[33m@@ -37,6 +37,14 @@\u001b[39m\n\u001b[2m      \"id\": 5,\u001b[22m\n\u001b[2m      \"imageUrl\": \"https://placehold.co/300x300/png?text=Keychron+Q1\",\u001b[22m\n\u001b[2m      \"name\": \"Bàn phím cơ Keychron Q1\",\u001b[22m\n\u001b[2m      \"price\": 4000000,\u001b[22m\n\u001b[2m    },\u001b[22m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"category_id\": 1,\u001b[39m\n\u001b[31m+     \"description\": \"HW04-FR15-832282af-6769-4678-a4f3-1f5112f134b5-b0d93aa5-3807-4de4-ba36-a73c7e0b9bff baselin"
+          ]
+        },
+        {
+          "id": "FR15-011",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:27.755Z",
+          "durationMs": 986,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-76412850-5ffd-4456-8d1f-b112ec47c501",
+            "ownedIds": [
+              121
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-012",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:28.752Z",
+          "durationMs": 994,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-91f7cf8f-f24f-4a7b-a970-6f429042a104",
+            "ownedIds": [
+              122
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-013",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:29.751Z",
+          "durationMs": 1005,
+          "feedback": {
+            "updates": [
+              {
+                "method": "POST",
+                "path": "/api/products",
+                "status": 200
+              }
+            ],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-2e505109-cfca-4060-801c-89fc76b25722",
+            "ownedIds": [
+              123
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:28:30.760Z",
+          "durationMs": 11790,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/124",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-24ff0deb-433c-4992-be74-7ef53168cafa",
+            "ownedIds": [
+              124,
+              125
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-24ff0deb-433c-4992-be74-7ef53168cafa-eaa22222-fd31-4c5a-8366-1533fe71ff08%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-24ff0deb-433c-4992-be74-7ef53168cafa-d2114704-533f-4016-8b6d-c4b6ecdfe67a%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-24ff0deb-433c-4992-be74-7ef53168cafa-\u001b[7md21147"
+          ]
+        },
+        {
+          "id": "FR15-015",
+          "status": "passed",
+          "classification": "PASS",
+          "bugId": null,
+          "startedAt": "2026-12-12T11:28:42.956Z",
+          "durationMs": 1591,
+          "feedback": {
+            "updates": [],
+            "dialogs": []
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-73b058fc-0dbb-4cc4-be6a-81aca087085f",
+            "ownedIds": [
+              126,
+              127
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": []
+        },
+        {
+          "id": "FR15-016",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-002",
+          "startedAt": "2026-12-12T11:28:44.612Z",
+          "durationMs": 6166,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/128",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-086bb350-b34f-4ccd-b2c4-cddd7167d0c4",
+            "ownedIds": [
+              128,
+              129
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-016: invalid edit must leave the original product unchanged\n\nFR15-016: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[33m@@ -2,7 +2,7 @@\u001b[39m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-086bb350-b34f-4ccd-b2c4-cddd7167d0c4-0afc9730-0f5d-4fb3-b3e1-d6a3764e4379 baseline description\",\u001b[22m\n\u001b[2m    \"id\": 128,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-086bb350-b34f-4ccd-b2c"
+          ]
+        },
+        {
+          "id": "FR15-017",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-001",
+          "startedAt": "2026-12-12T11:28:51.170Z",
+          "durationMs": 6235,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/130",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-5841563f-84ef-4df1-8feb-ed3ebf6ce80d",
+            "ownedIds": [
+              130,
+              131
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: FR15-017: invalid edit must leave the original product unchanged\n\nFR15-017: invalid edit must leave the original product unchanged\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 1\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[2m    \"category_id\": 1,\u001b[22m\n\u001b[2m    \"description\": \"HW04-FR15-5841563f-84ef-4df1-8feb-ed3ebf6ce80d-7f4c8c55-ce51-4f5a-a0fc-f632462bd76f baseline description\",\u001b[22m\n\u001b[2m    \"id\": 130,\u001b[22m\n\u001b[2m    \"imageUrl\": \"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5841563f-84ef-4df1-8feb-ed3e"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "webkit",
+        "command": "npm.cmd run test:feature -- FR-15 webkit",
+        "startedAt": "2026-12-12T11:27:47.7773563Z",
+        "endedAt": "2026-12-12T11:28:57.6003871Z",
+        "exitCode": 1
+      }
+    },
+    {
+      "browser": "webkit",
+      "runId": "2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041",
+      "startedAt": "2026-12-12T11:30:14.248Z",
+      "durationMs": 12474.929,
+      "report": "reports/webkit/FR-15/2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041/index.html",
+      "stats": {
+        "total": 1,
+        "expected": 0,
+        "unexpected": 1,
+        "flaky": 0,
+        "skipped": 0,
+        "ok": false
+      },
+      "phase": "evidence-only",
+      "previousRunId": "2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1",
+      "cases": [
+        {
+          "id": "FR15-014",
+          "status": "failed",
+          "classification": "SUT_DEFECT",
+          "bugId": "FR15-BUG-003",
+          "startedAt": "2026-12-12T11:30:14.691Z",
+          "durationMs": 11940,
+          "feedback": {
+            "updates": [
+              {
+                "method": "PUT",
+                "path": "/api/products/136",
+                "status": 200
+              }
+            ],
+            "dialogs": [
+              {
+                "type": "alert",
+                "message": "Cập nhật thành công!"
+              }
+            ]
+          },
+          "cleanup": {
+            "marker": "HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7",
+            "ownedIds": [
+              136,
+              137
+            ],
+            "remainingOwnedIds": [],
+            "baselinePreserved": true,
+            "success": true
+          },
+          "failureSummary": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-fd455e6b-cd3d-443c-99fc-565a47b9e35e%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(2)\nExpected: \u001b[32m\"1\u001b[7m3\u001b[27m5000 ₫\"\u001b[39m\nReceived: \u001b[31m\"1\u001b[7m2\u001b[27m5000 ₫\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"soft toHaveText\" getByRole('table').filt",
+            "Error: Observer B must retain its name in the immediate UI, before reload\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Tên SP', exact: true }) }).locator('tbody tr').filter({ has: locator('img[src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221%22%20height%3D%221%22%3E%3Ctitle%3EHW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-48b34be8-f0a0-4b29-8519-a3ee3e4de33d%3C%2Ftitle%3E%3C%2Fsvg%3E\"]') }).getByRole('cell').nth(1)\nExpected: \u001b[32m\"FR15 \u001b[7mobserver\u001b[27m HW04-FR15-5a6dd1b8-ad52-403e-9b8a-152dcff8bba7-\u001b[7m48b34b"
+          ]
+        }
+      ],
+      "invocation": {
+        "browser": "webkit",
+        "scope": "FR15-014 screenshot verification only",
+        "startedAt": "2026-12-12T11:30:13.7142989Z",
+        "endedAt": "2026-12-12T11:30:26.7682541Z",
+        "exitCode": 1,
+        "command": "$env:HW04_FEATURE='FR-15'; $env:HW04_BROWSER='webkit'; .\\node_modules\\.bin\\playwright.cmd test tests/FR-15/crud.spec.js --project=webkit --grep=FR15-014"
+      }
+    }
+  ]
+}

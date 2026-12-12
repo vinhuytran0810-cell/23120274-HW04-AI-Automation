@@ -1,0 +1,69 @@
+{
+  "observedAt": "2026-12-12T15:50:06.221366+00:00",
+  "reports": [
+    {
+      "runId": "2026-12-12T11-18-57-404Z-6f73b1c2-7de1-4477-8039-92b6328cc846",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-29-42-128Z-7c7513e9-9f2a-460b-873f-5d2a240150b0",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-20-21-431Z-9fef11e5-9db7-404c-8b94-af7f0a89fc6f",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-29-56-050Z-a73c702f-38d3-40e2-8f4a-14bafafc94b4",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-22-36-089Z-324f8723-0d16-4b3e-8604-080ab764faba",
+      "textResourcesInspected": 21,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1",
+      "textResourcesInspected": 13,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    },
+    {
+      "runId": "2026-12-12T11-30-14-248Z-c8dd7954-f317-4ea8-b458-888406117041",
+      "textResourcesInspected": 4,
+      "credentialMatches": 0,
+      "jwtMatches": 0,
+      "traceArchives": 0
+    }
+  ],
+  "screenshots": "Post-login product pages only; selected evidence and report headers visually inspected; no image edits or report sanitization performed."
+}

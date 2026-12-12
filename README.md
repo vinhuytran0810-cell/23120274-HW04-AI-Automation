@@ -6,7 +6,9 @@ Repository: [23120274-HW04-AI-Automation](https://github.com/vinhuytran0810-cell
 
 FR-04 now has **14 automated cases executed on all three browsers: 42 executions, 18 passed, 24 failed**. Each browser has 6 passed/8 failed; failures map to the reproduced phone-validation defect. FR-04 Human Review: **ACCEPTED**, based only on the user confirmation recorded in [the review record](docs/reviews/phase-04-fr04.md). See [the FR-04 results and official reports](docs/workflow/04-fr04.md), [FR04-BUG-001, Major, reported as Issue #1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1), and [the setup report](docs/workflow/03-setup.md).
 
-Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. The current task permits only FR-04 documentation finalization and AI audit consolidation; no rerun or other feature implementation.
+FR-15 has **17 automated cases executed on three browsers: 51 official executions, 27 passed, 24 failed** (9 passed/8 failed per browser). Three reproduced defects have proposed severity Major: [name length](docs/bugs/FR15-BUG-001.md), [invalid price](docs/bugs/FR15-BUG-002.md), and [incorrect UI state after editing](docs/bugs/FR15-BUG-003.md). See [results and three official HTML reports](docs/workflow/05-fr15.md#9-kết-quả-thực-thi-và-review-cuối) and [pending final Human Review](docs/reviews/phase-05-fr15.md). Earlier failed runs and three supplementary FR15-014 screenshot checks are retained separately. No GitHub Issues have been created for FR-15.
+
+Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. The user authorized FR-15 corrections, execution and reporting, stopping at final Human Review. FR-10 remains unimplemented.
 
 ## Repository layout
 
@@ -31,7 +33,7 @@ Empty directories contain only `.gitkeep` markers; these are not tests, executio
 
 Use only [docs/audit/ai-audit.md](docs/audit/ai-audit.md), starting with `I use AI tools for the following tasks.` Append one sequential `Interaction NN` after each interaction with exactly four fields: **AI Tool Name**, **Date and Time**, **User Prompt**, **AI Output**. Use no table or separate phase reports. Preserve actual content, preferably inline; never replace it with a summary, erase recorded factual content, or invent missing timestamps/output. Mark gaps for supplementation from chat history. Human Review and AI Critique remain separate.
 
-The canonical audit has eight interactions: six migrated records, FR-04 finalization, and the audit-guidance update. Interaction 07 now includes its actual final response, supplemented directly in its AI Output field. All original captures/snapshots survive; raw old reports are preserved as capture snapshots. Full commentary/tool transcripts and message metadata are not required. Prioritize the original prompt, actual final response and artifact links, using real verifiable times. Supplement missing timestamps or output directly in the same Interaction, preserving actual content; do not create another Interaction just for a supplement.
+The canonical audit preserves prior interactions and appends each new task using the concise four-field format in the audit skill. Prioritize the original prompt, actual final response and necessary artifact links, using real verifiable observation times. Supplement missing timestamps or output directly in the same Interaction; do not create another Interaction just for a supplement. Existing captures and evidence remain unchanged.
 
 ## Skills and next gate
 

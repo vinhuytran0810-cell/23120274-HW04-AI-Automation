@@ -1235,3 +1235,405 @@ Sau khi hoàn thành, chỉ cần trả lời ngắn gọn những nội dung đ
 
 Captures, bằng chứng, scripts, reports, bug reports và source SUT giữ nguyên. Không tạo file phụ, commit hoặc push.
 ````
+
+## Interaction 10
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 18:02:00 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 05 – Automation FR-15: Từ thiết kế đến Human Review
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc SRS trong eshop-sut/README.md và các báo cáo:
+
+- docs/workflow/02-sut-analysis.md
+- docs/workflow/03-setup.md
+- docs/workflow/04-fr04.md
+
+Tôi xác nhận FR-04 đã hoàn thành và cho phép chuyển sang FR-15 – Product Management CRUD.
+
+
+
+Thực hiện liên tục các bước dưới đây, chỉ dừng tại Human Review.
+
+## Bước 1 – Phân tích yêu cầu và giao diện
+
+- Đọc lại yêu cầu FR-15 trong SRS.
+- Kiểm tra SUT đang hoạt động.
+- Quan sát Admin Web UI thực tế để xác minh selectors và luồng thao tác.
+- Xác định điều kiện tiên quyết, cách chuẩn bị và cleanup dữ liệu sản phẩm.
+- Phân biệt yêu cầu SRS với hành vi hiện tại của implementation.
+
+Không restart backend nếu không cần thiết vì startup sẽ reset database.
+
+## Bước 2 – Thiết kế test cases
+
+Thiết kế tối thiểu 12 test cases khác nhau có thể automation thông qua Admin Web UI.
+
+
+
+Tập trung vào các yêu cầu FR-15:
+
+- Thêm sản phẩm.
+- Xem danh sách và thông tin sản phẩm.
+- Chỉnh sửa sản phẩm.
+- Xóa sản phẩm.
+- Tên sản phẩm bắt buộc và tối đa 255 ký tự.
+- Giá sản phẩm bắt buộc và lớn hơn 0.
+- Danh mục bắt buộc và thuộc danh sách danh mục có sẵn.
+- Chỉnh sửa một sản phẩm không làm thay đổi sản phẩm khác.
+
+Sử dụng Positive, Negative và Edge cases khi phù hợp.
+
+
+
+Mỗi test case có ID, mục tiêu, điều kiện tiên quyết, test data, các bước thực hiện và Expected Result.
+
+
+
+Không tự bổ sung business rules ngoài SRS. Không thiết kế test cases chỉ dựa trên các lỗi đã phát hiện trong source code.
+
+## Bước 3 – Chuẩn bị test data
+
+- Tạo file JSON riêng trong test-data/.
+- Liên kết input và Expected Result với Test Case ID.
+- Không hardcode bộ test data trong automation scripts.
+- Sử dụng dữ liệu sản phẩm độc lập giữa các test case.
+- Không phụ thuộc thứ tự chạy.
+- Chỉ cleanup dữ liệu do automation tạo ra.
+
+Có thể sử dụng API để setup, đọc trạng thái lưu và cleanup. Các hành động nghiệp vụ cần kiểm thử phải thực hiện thông qua Admin Web UI.
+
+## Bước 4 – Sinh automation scripts
+
+Sử dụng JavaScript, Playwright Test và cấu trúc hiện tại.
+
+- Đặt scripts trong tests/FR-15/.
+- Triển khai toàn bộ test cases đã thiết kế.
+- Sử dụng external JSON test data.
+- Áp dụng ít nhất ba assertion patterns khác nhau phù hợp.
+- Ưu tiên selectors ổn định và auto-wait.
+- Chỉ tạo Page Object hoặc fixture khi thực sự cần thiết.
+- Không dùng fixed sleep.
+- Xử lý native dialog nếu xuất hiện, không bắt buộc loại dialog nếu SRS không quy định.
+- Đảm bảo thao tác ghi hoàn tất trước khi kiểm tra dữ liệu.
+- Phân biệt trạng thái UI ngay sau thao tác với dữ liệu thực sự được lưu.
+- Kiểm tra việc chỉnh sửa sản phẩm không ảnh hưởng đến sản phẩm khác.
+- Áp dụng kinh nghiệm FR-04 để tránh false positive, false negative và lộ thông tin nhạy cảm trong reports.
+
+Không thay đổi Expected Result để phù hợp với hành vi sai của SUT.
+
+
+
+Không mở rộng sang FR-16, CSV import hoặc API security testing.
+
+## Bước 5 – AI Self-review
+
+Kiểm tra:
+
+- Số lượng và mức độ bao phủ test cases.
+- Sự tương ứng giữa SRS, test cases, JSON và scripts.
+- Tính chính xác của Expected Result.
+- Selectors và assertion patterns.
+- Đồng bộ thao tác bất đồng bộ.
+- Setup và cleanup dữ liệu.
+- Tính độc lập giữa các test case.
+
+Kiểm tra syntax và sử dụng Playwright --list để xác minh test cases được nhận diện trên ba browser.
+
+
+
+Giữ lại phiên bản script ban đầu và diff nếu có chỉnh sửa thực tế trong quá trình AI Self-review.
+
+
+
+Không coi AI Self-review là Human Review.
+
+
+
+Đề xuất các mốc Git commit có ý nghĩa dựa trên thay đổi test scripts thực tế. Hiện repository đã có 2/8 commit hợp lệ. Mục tiêu FR-15 có ba commit hợp lệ nếu có đủ thay đổi thực chất.
+
+
+
+Không tự commit hoặc tạo thay đổi hình thức chỉ để tăng số lượng commit.
+
+## Bước 6 – Chuẩn bị kết quả
+
+Ghi báo cáo vào:
+
+
+
+docs/workflow/05-fr15.md
+
+
+
+Bao gồm:
+
+- Yêu cầu FR-15 được kiểm thử.
+- Danh sách test cases.
+- External JSON test data.
+- Automation scripts.
+- Assertion patterns.
+- Kết quả AI Self-review.
+- Những hạn chế hoặc nội dung cần Human Review.
+
+Ghi thêm tương tác hiện tại vào docs/audit/ai-audit.md theo Skill AI Audit đã được tinh gọn.
+
+
+
+Chỉ sử dụng bốn trường:
+
+- AI Tool Name
+- Date and Time
+- User Prompt
+- AI Output
+
+Không tạo file audit riêng theo phase. Không bổ sung commentary, tool logs hoặc các đoạn giải thích dài về capture.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-15.
+- Không sửa source EShop.
+- Không sửa automation FR-04 hoặc kết quả đã có.
+- Không bổ sung framework hoặc dependency không cần thiết.
+- Chưa thực thi bộ test nghiệp vụ FR-15.
+- Không tạo HTML reports hoặc kết quả Pass/Fail giả.
+- Không tạo bug report hoặc GitHub Issue khi chưa xác minh lỗi.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Không triển khai FR-10.
+
+Sau khi hoàn thành, tóm tắt kết quả thực tế, liệt kê các file đã tạo/sửa và dừng tại PENDING_HUMAN_REVIEW.
+````
+
+**AI Output:**
+
+````text
+Hoàn tất thiết kế và triển khai **17 case FR-15**. Syntax hợp lệ; `--list` nhận **51 mục trên ba browser**. **Chưa chạy test nghiệp vụ**, chưa có Pass/Fail hoặc HTML report FR-15.
+
+[Báo cáo FR-15](E:/KiemThu/HW04/docs/workflow/05-fr15.md) có test cases, traceability, AI Self-review, hạn chế và ba mốc commit đề xuất.
+
+Các file tạo:
+
+- `tests/FR-15/crud.spec.js`
+- `tests/FR-15/create-validation.spec.js`
+- `tests/FR-15/edit-validation.spec.js`
+- `test-data/fr15-products.json`
+- `fixtures/fr15.fixture.js`
+- `pages/AdminProductsPage.js`
+- `docs/workflow/05-fr15.md`
+- `docs/workflow/05-fr15-self-review.diff`
+- `docs/reviews/phase-05-fr15.md`
+- `docs/reviews/phase-05-discovery.txt`
+- Sáu snapshot ban đầu trong `docs/audit/captures/phase-05-initial/`.
+
+Đã sửa `README.md` và thêm Interaction 10 vào `docs/audit/ai-audit.md`.
+
+SUT đã được khởi chạy sau backup SQLite vì các service ban đầu đều dừng. Backup và logs nằm trong `evidence/backups/`, `tmp/fr15/`; sản phẩm/danh mục hiện tại khớp backup.
+
+Điểm cần review: UI không cho chọn danh mục rỗng nên chưa kiểm chứng submit thiếu danh mục; setup/cleanup và scripts mới chưa được xác minh bằng thực thi nghiệp vụ.
+
+Không sửa FR-04, reports hoặc code SUT; không commit, push hay triển khai FR-10.
+
+**PENDING_HUMAN_REVIEW**.
+````
+
+---
+
+## Interaction 11
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-12 18:19:22 (UTC+7)
+
+**User Prompt:**
+
+````text
+# Phase 05 – Chỉnh sửa, thực thi và hoàn thành FR-15
+
+Đọc AGENTS.md và sử dụng hai Agent Skills:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc docs/workflow/05-fr15.md và toàn bộ automation FR-15 hiện tại.
+
+Các file đã được ChatGPT hỗ trợ review. Giữ nguyên 17 test cases, input, Expected Result và cấu trúc ba spec hiện tại.
+
+Tôi cho phép thực hiện liên tục các bước chỉnh sửa, thực thi và báo cáo kết quả FR-15.
+
+## Bước 1 – Xử lý nhận xét review
+
+1. Giữ nguyên fr15-products.json. Dữ liệu boundary 255/256 ký tự đã được kiểm tra và phù hợp với SRS.
+
+2. Giữ nguyên cấu trúc ba spec, fixture và Page Object nếu không phát hiện vấn đề thực tế.
+
+3. Review submitInvalidAttempt() trong fr15.fixture.js. Nếu UI không cho nhập đủ 256 ký tự, cần xác minh đây thực sự là giới hạn nhập của UI, không phải lỗi selector, thao tác fill hoặc lỗi automation. Không submit tên đã bị rút ngắn thành hợp lệ rồi kết luận SUT có lỗi.
+
+4. Review write() trong AdminProductsPage.js. Đảm bảo thao tác ghi và cập nhật UI đã hoàn tất trước khi kiểm tra. Form reset chỉ là tín hiệu đồng bộ theo implementation, không phải Expected Result nghiệp vụ của SRS. Chỉ sửa nếu thực sự cần thiết.
+
+5. FR15-014 phải phân biệt rõ:
+   - Sản phẩm A được lưu đúng.
+   - Sản phẩm B trên UI ngay sau khi sửa A.
+   - Dữ liệu thực tế của B và các sản phẩm khác.
+   - Trạng thái sau reload.
+
+   Giữ soft assertions phù hợp để không làm mất cơ hội thu thập bằng chứng sau reload.
+
+   Nếu UI của B bị thay đổi sai, chụp screenshot ngay trước reload và bổ sung screenshot sau reload để thể hiện sự khác biệt. Không chỉ dựa vào screenshot cuối test vì reload có thể làm mất dấu vết lỗi.
+
+6. Xác minh fixture, API setup/oracle/cleanup, selector SVG và các cơ chế đồng bộ khi chạy thực tế. Chỉ cleanup sản phẩm synthetic thuộc test case.
+
+7. Chấp nhận giới hạn FR15-013: UI không cung cấp lựa chọn danh mục rỗng hoặc không tồn tại. Không can thiệp DOM hoặc gọi invalid API để mở rộng phạm vi kiểm thử. Ghi nhận giới hạn này trong báo cáo.
+
+Chỉ chỉnh sửa những vấn đề thực sự tồn tại. Ghi nhận thay đổi trước/sau và lý do sửa để phục vụ AI review và gap analysis.
+
+Không tự xác nhận Human Review thay người dùng.
+
+## Bước 2 – Thực thi automation
+
+Kiểm tra SUT đang hoạt động. Không restart backend nếu không cần thiết vì startup sẽ reset database.
+
+Kiểm tra syntax và test discovery sau chỉnh sửa.
+
+Chạy toàn bộ 17 test cases trên ba browser:
+
+npm.cmd run test:feature -- FR-15 chromium
+
+npm.cmd run test:feature -- FR-15 firefox
+
+npm.cmd run test:feature -- FR-15 webkit
+
+Không dừng các lượt chạy tiếp theo chỉ vì một browser trả exit code khác 0 do test Fail.
+
+Mỗi browser phải có HTML report riêng, hiển thị Run by: 23120274 và ISO timestamp thực tế.
+
+## Bước 3 – Phân tích kết quả
+
+Phân loại từng test case Fail:
+
+- Lỗi SUT.
+- Lỗi automation.
+- Lỗi test data.
+- Lỗi môi trường.
+- Lỗi chưa xác định được.
+
+Kiểm tra các test đã thực sự đi qua hành động nghiệp vụ hoặc cơ chế ngăn input hợp lệ với mục tiêu kiểm thử, không chỉ thất bại ở setup/cleanup.
+
+Đặc biệt kiểm tra các trường hợp:
+
+- Tên 256 ký tự.
+- Giá rỗng, bằng 0 và giá âm.
+- Chỉnh sửa sản phẩm A làm thay đổi tên sản phẩm B trên UI.
+- Sự khác biệt giữa dữ liệu trên UI và dữ liệu thực sự được lưu.
+
+Không kết luận bug trước khi có kết quả thực tế.
+
+Nếu phát hiện lỗi automation, chỉnh sửa và chạy lại các test bị ảnh hưởng. Nếu thay đổi ảnh hưởng đến kết quả trước đó, chạy lại toàn bộ feature trên cả ba browser.
+
+Giữ bằng chứng các lượt chạy thực tế và xác định rõ ba HTML reports chính thức.
+
+Kiểm tra cleanup sau mỗi test case và xác nhận không còn sản phẩm synthetic do FR-15 tạo ra. Không xóa hoặc sửa dữ liệu ngoài phạm vi test.
+
+## Bước 4 – Bug reporting
+
+Đối với các lỗi SUT đã tái hiện thành công:
+
+- Tạo bug report Markdown trong docs/bugs/.
+- Đặt Bug ID theo FR15-BUG-001, FR15-BUG-002,...
+- Có mô tả, severity đề xuất, Steps to Reproduce, Expected Result, Actual Result.
+- Liên kết test case IDs, browser bị ảnh hưởng và screenshot evidence.
+- Gom các test case Fail do cùng nguyên nhân gốc vào một bug phù hợp.
+- Lưu screenshot thực tế trước/sau thao tác hoặc trước/sau reload khi phù hợp.
+- Không tạo bug trùng lặp chỉ vì xuất hiện trên nhiều browser.
+
+Phân biệt lỗi UI với lỗi persistence. Không kết luận database bị thay đổi sai nếu chỉ có trạng thái UI bị sai.
+
+Chưa tạo GitHub Issues. Chuẩn bị bug report và screenshot để tôi review trước khi đăng.
+
+## Bước 5 – Tổng hợp kết quả
+
+Cập nhật docs/workflow/05-fr15.md với:
+
+- Nội dung review và các chỉnh sửa thực tế.
+- Kết quả từng test case trên ba browser.
+- Tổng số test cases automated, executed, passed và failed.
+- Đường dẫn ba HTML reports chính thức.
+- Danh sách bug đã xác minh.
+- Những giới hạn kiểm thử và các yêu cầu chưa xác minh được.
+- Những thiếu sót hoặc lỗi AI trong quá trình sinh scripts và cách chỉnh sửa.
+
+Cập nhật README.md với số liệu FR-15 thực tế.
+
+Mở HTML reports để xác nhận MSSV và ISO timestamp thực sự hiển thị.
+
+Kiểm tra reports, screenshot và logs để tránh công khai token, mật khẩu hoặc thông tin nhạy cảm.
+
+Ghi thêm tương tác hiện tại vào docs/audit/ai-audit.md theo định dạng tinh gọn đã thống nhất, chỉ gồm bốn trường:
+
+- AI Tool Name
+- Date and Time
+- User Prompt
+- AI Output
+
+Không tạo file audit riêng, không ghi commentary/tool logs hoặc các đoạn giải thích dài về capture.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-15.
+- Không sửa source EShop.
+- Không sửa automation hoặc reports FR-04.
+- Không thay đổi Expected Result để ép Pass.
+- Không tạo bằng chứng giả.
+- Không tự xác nhận Human Review.
+- Không tự tạo GitHub Issues.
+- Không tự commit hoặc push.
+- Không triển khai FR-10.
+- Không thêm framework, dependencies hoặc công việc ngoài yêu cầu đề bài.
+
+Sau khi hoàn thành, tóm tắt kết quả thực tế, danh sách bugs, đường dẫn ba HTML reports chính thức và các file tạo/sửa.
+
+Nếu có chỉnh sửa test scripts thực chất sau review, đề xuất Git commit tương ứng.
+
+Dừng lại để tôi review lần cuối FR-15.
+````
+
+**AI Output:**
+
+````text
+Đã hoàn tất FR-15 và dừng tại **PENDING_HUMAN_REVIEW**.
+
+| Browser | Pass | Fail |
+|---|---:|---:|
+| Chromium | 9 | 8 |
+| Firefox | 9 | 8 |
+| WebKit | 9 | 8 |
+| **51 lượt chính thức** | **27** | **24** |
+
+Ba HTML reports đã xác minh MSSV và ISO timestamp:
+
+- [Chromium](E:/KiemThu/HW04/reports/chromium/FR-15/2026-12-12T11-24-40-548Z-cd0c2d83-50a0-46b5-adfb-9427f3e21dd6/index.html)
+- [Firefox](E:/KiemThu/HW04/reports/firefox/FR-15/2026-12-12T11-25-50-431Z-39e685b3-d704-418c-8507-2ac267c35769/index.html)
+- [WebKit](E:/KiemThu/HW04/reports/webkit/FR-15/2026-12-12T11-27-48-690Z-64673e55-8847-468b-ab8b-b1ab21f5d0c1/index.html)
+
+Ba bug đã tái hiện, severity **Major đề xuất**, chưa tạo Issue:
+
+- [FR15-BUG-001](E:/KiemThu/HW04/docs/bugs/FR15-BUG-001.md): lưu tên vượt 255 ký tự.
+- [FR15-BUG-002](E:/KiemThu/HW04/docs/bugs/FR15-BUG-002.md): lưu giá rỗng/0/âm.
+- [FR15-BUG-003](E:/KiemThu/HW04/docs/bugs/FR15-BUG-003.md): UI hiển thị sai sau sửa; dữ liệu B vẫn đúng, reload khôi phục hiển thị.
+
+Đã sửa fixture, Page Object và ba spec; cập nhật README, workflow, review và audit. Đã tạo bug reports, screenshots, kết quả JSON, diff và snapshots. Xem [báo cáo đầy đủ](E:/KiemThu/HW04/docs/workflow/05-fr15.md) và [danh sách file tạo/sửa](E:/KiemThu/HW04/docs/workflow/05-fr15-execution-files.txt).
+
+Không còn sản phẩm synthetic. JSON, FR-04 và code SUT giữ nguyên. Không commit, push hoặc triển khai FR-10.
+
+Commit đề xuất: `test(fr15): fix product cell locators and retain save reload evidence`.
+````
+

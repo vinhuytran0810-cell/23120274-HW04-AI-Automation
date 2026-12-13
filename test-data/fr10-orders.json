@@ -1,0 +1,746 @@
+{
+  "feature": "FR-10",
+  "source": "eshop-sut/README.md:141–168",
+  "runtime": {
+    "apiBaseURL": "http://localhost:3000",
+    "webBaseURL": "http://localhost:5173",
+    "adminBaseURL": "http://localhost:5174",
+    "sqlitePath": "eshop-sut/backend/database.sqlite",
+    "cleanupMode": "owned-sqlite-transaction",
+    "cleanupApproved": true,
+    "authorization": "User explicitly approved scoped SQLite cleanup in the Phase06 conversation; this does not authorize business test execution."
+  },
+  "setup": {
+    "markerPrefix": "HW04-FR10-",
+    "emailDomain": "example.invalid",
+    "userName": "FR10 User",
+    "checkout": {
+      "total_amount": 125000
+    },
+    "initialPaths": {
+      "pending": [],
+      "confirmed": [
+        "confirmed"
+      ],
+      "shipping": [
+        "confirmed",
+        "shipping"
+      ],
+      "delivered": [
+        "confirmed",
+        "shipping",
+        "delivered"
+      ],
+      "canceled": [
+        "canceled"
+      ]
+    }
+  },
+  "ui": {
+    "userTableHeader": "Mã ĐH",
+    "userHistoryHeading": "Lịch sử đơn hàng",
+    "adminTableHeader": "Người đặt",
+    "adminHeading": "Quản lý Đơn hàng",
+    "adminMenu": "Đơn hàng",
+    "statusLabels": {
+      "pending": "Chờ xác nhận",
+      "confirmed": "Đã xác nhận",
+      "shipping": "Đang giao",
+      "delivered": "Đã giao",
+      "canceled": "Đã hủy"
+    },
+    "actions": {
+      "confirm": "Xác nhận",
+      "ship": "Giao hàng",
+      "complete": "Hoàn thành",
+      "cancelUser": "Hủy đơn",
+      "cancelAdmin": "Hủy",
+      "canceledToDelivered": "Đánh dấu Đã giao"
+    }
+  },
+  "cases": [
+    {
+      "id": "FR10-001",
+      "title": "Admin xác nhận đơn Pending",
+      "goal": "Admin xác nhận đơn Pending.",
+      "actor": "admin",
+      "initialStatus": "pending",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "pending",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "confirm",
+            "expectedStatus": "confirmed",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "confirmed",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "confirmed",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-002",
+      "title": "Admin giao đơn Confirmed",
+      "goal": "Admin giao đơn Confirmed.",
+      "actor": "admin",
+      "initialStatus": "confirmed",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "confirmed",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "ship",
+            "expectedStatus": "shipping",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "shipping",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "shipping",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-003",
+      "title": "Admin hoàn tất đơn Shipping",
+      "goal": "Admin hoàn tất đơn Shipping.",
+      "actor": "admin",
+      "initialStatus": "shipping",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "shipping",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "complete",
+            "expectedStatus": "delivered",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "delivered",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "delivered",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-004",
+      "title": "User hủy đơn Pending của mình",
+      "goal": "User hủy đơn Pending của mình.",
+      "actor": "user",
+      "initialStatus": "pending",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "pending",
+        "actor": "user",
+        "sequence": [
+          {
+            "actionKey": "cancelUser",
+            "expectedStatus": "canceled",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-005",
+      "title": "User hủy đơn Confirmed của mình",
+      "goal": "User hủy đơn Confirmed của mình.",
+      "actor": "user",
+      "initialStatus": "confirmed",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "confirmed",
+        "actor": "user",
+        "sequence": [
+          {
+            "actionKey": "cancelUser",
+            "expectedStatus": "canceled",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-006",
+      "title": "Admin hủy đơn Pending",
+      "goal": "Admin hủy đơn Pending.",
+      "actor": "admin",
+      "initialStatus": "pending",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "pending",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "cancelAdmin",
+            "expectedStatus": "canceled",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-007",
+      "title": "Admin hủy đơn Confirmed",
+      "goal": "Admin hủy đơn Confirmed.",
+      "actor": "admin",
+      "initialStatus": "confirmed",
+      "kind": "Positive",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "confirmed",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "cancelAdmin",
+            "expectedStatus": "canceled",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-008",
+      "title": "Ngăn User hủy đơn Shipping",
+      "goal": "Ngăn User hủy đơn Shipping.",
+      "actor": "user",
+      "initialStatus": "shipping",
+      "kind": "Negative / final-state boundary",
+      "requirements": [
+        "FR-10:README.md:161",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "shipping",
+        "actor": "user",
+        "sequence": [
+          {
+            "actionKey": "cancelUser",
+            "expectedStatus": "shipping",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "shipping",
+        "accepted": false,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Không lưu chuyển đổi bị cấm. UI có thể chặn bằng không cung cấp/disable control; nếu có control và gửi write, phải từ chối kèm lỗi có nội dung. Trạng thái gốc giữ nguyên trong API và cả hai UI sau reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-009",
+      "title": "Delivered là final với User",
+      "goal": "Delivered là final với User.",
+      "actor": "user",
+      "initialStatus": "delivered",
+      "kind": "Negative / final-state boundary",
+      "requirements": [
+        "FR-10:README.md:158–162",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "delivered",
+        "actor": "user",
+        "sequence": [
+          {
+            "actionKey": "cancelUser",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "delivered",
+        "accepted": false,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Không lưu chuyển đổi bị cấm. UI có thể chặn bằng không cung cấp/disable control; nếu có control và gửi write, phải từ chối kèm lỗi có nội dung. Trạng thái gốc giữ nguyên trong API và cả hai UI sau reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-010",
+      "title": "Canceled là final với User",
+      "goal": "Canceled là final với User.",
+      "actor": "user",
+      "initialStatus": "canceled",
+      "kind": "Negative / final-state boundary",
+      "requirements": [
+        "FR-10:README.md:158–162",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "canceled",
+        "actor": "user",
+        "sequence": [
+          {
+            "actionKey": "cancelUser",
+            "expectedStatus": "canceled",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": false,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Không lưu chuyển đổi bị cấm. UI có thể chặn bằng không cung cấp/disable control; nếu có control và gửi write, phải từ chối kèm lỗi có nội dung. Trạng thái gốc giữ nguyên trong API và cả hai UI sau reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-011",
+      "title": "Ngăn Admin đổi Canceled thành Delivered",
+      "goal": "Ngăn Admin đổi Canceled thành Delivered.",
+      "actor": "admin",
+      "initialStatus": "canceled",
+      "kind": "Negative / final-state boundary",
+      "requirements": [
+        "FR-10:README.md:158–162",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "canceled",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "canceledToDelivered",
+            "expectedStatus": "canceled",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "delivered",
+            "requiresErrorOnRequest": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "canceled",
+        "accepted": false,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Không lưu chuyển đổi bị cấm. UI có thể chặn bằng không cung cấp/disable control; nếu có control và gửi write, phải từ chối kèm lỗi có nội dung. Trạng thái gốc giữ nguyên trong API và cả hai UI sau reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-012",
+      "title": "Delivered là final với Admin",
+      "goal": "Delivered là final với Admin.",
+      "actor": "admin",
+      "initialStatus": "delivered",
+      "kind": "Negative / final-state boundary",
+      "requirements": [
+        "FR-10:README.md:158–162",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "delivered",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "confirm",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "confirmed",
+            "requiresErrorOnRequest": true
+          },
+          {
+            "actionKey": "ship",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "shipping",
+            "requiresErrorOnRequest": true
+          },
+          {
+            "actionKey": "complete",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "delivered",
+            "requiresErrorOnRequest": true
+          },
+          {
+            "actionKey": "cancelAdmin",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "canceled",
+            "requiresErrorOnRequest": true
+          },
+          {
+            "actionKey": "canceledToDelivered",
+            "expectedStatus": "delivered",
+            "accepted": false,
+            "buttonMayBeAbsent": true,
+            "requestedStatus": "delivered",
+            "requiresErrorOnRequest": true
+          }
+        ]
+      },
+      "expected": {
+        "status": "delivered",
+        "accepted": false,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Không lưu chuyển đổi bị cấm. UI có thể chặn bằng không cung cấp/disable control; nếu có control và gửi write, phải từ chối kèm lỗi có nội dung. Trạng thái gốc giữ nguyên trong API và cả hai UI sau reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-013",
+      "title": "Chuỗi hợp lệ Pending tới Delivered nhất quán ba nguồn",
+      "goal": "Chuỗi hợp lệ Pending tới Delivered nhất quán ba nguồn.",
+      "actor": "admin",
+      "initialStatus": "pending",
+      "kind": "Positive workflow",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "pending",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "confirm",
+            "expectedStatus": "confirmed",
+            "accepted": true,
+            "requestedStatus": "confirmed",
+            "requiresErrorOnRequest": false
+          },
+          {
+            "actionKey": "ship",
+            "expectedStatus": "shipping",
+            "accepted": true,
+            "requestedStatus": "shipping",
+            "requiresErrorOnRequest": false
+          },
+          {
+            "actionKey": "complete",
+            "expectedStatus": "delivered",
+            "accepted": true,
+            "requestedStatus": "delivered",
+            "requiresErrorOnRequest": false
+          }
+        ]
+      },
+      "expected": {
+        "status": "delivered",
+        "accepted": true,
+        "ownershipUnchanged": true
+      },
+      "expectedResult": "Chuyển đúng theo SRS; trạng thái lưu và UI actor đúng sau thao tác, cả user/admin khớp sau refresh/reload.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    },
+    {
+      "id": "FR10-014",
+      "title": "Đổi trạng thái A không đổi order B",
+      "goal": "Đổi trạng thái A không đổi order B.",
+      "actor": "admin",
+      "initialStatus": "pending",
+      "kind": "Positive isolation",
+      "requirements": [
+        "FR-10:README.md:143–155",
+        "FR-11:README.md:164–168"
+      ],
+      "preconditions": [
+        "Backend/Web/Admin sẵn sàng; admin hợp lệ và user synthetic riêng đã đăng ký.",
+        "Order A thuộc user synthetic, trạng thái ban đầu được API chuẩn bị bằng các cạnh SRS hợp lệ.",
+        "SQLite cleanup được người dùng cho phép; chỉ ID/owner/marker riêng được xóa."
+      ],
+      "input": {
+        "initialStatus": "pending",
+        "actor": "admin",
+        "sequence": [
+          {
+            "actionKey": "confirm",
+            "expectedStatus": "confirmed",
+            "accepted": true,
+            "buttonMayBeAbsent": false,
+            "requestedStatus": "confirmed",
+            "requiresErrorOnRequest": false
+          }
+        ],
+        "observerInitialStatus": "shipping"
+      },
+      "expected": {
+        "status": "confirmed",
+        "accepted": true,
+        "ownershipUnchanged": true,
+        "observerUnchanged": true,
+        "observerStatus": "shipping"
+      },
+      "expectedResult": "A được lưu Confirmed; B và mọi order khác không đổi; UI admin/user sau refresh khớp dữ liệu lưu.",
+      "steps": [
+        "API tạo user/order A riêng, chuẩn bị trạng thái ban đầu theo initialStatus; nếu014 tạo thêm B Shipping riêng.",
+        "Mở user Profile và tab Đơn hàng Admin trong hai context tách biệt; đối chiếu đúng #ID, trạng thái ban đầu.",
+        "Chụp/lưu trạng thái trước thao tác đúng row. Actor thao tác sequence qua UI; case âm chỉ thử control thật nếu có và enabled, không sửa DOM/gửi invalid API.",
+        "Chờ write/handler hoàn tất; kiểm tra API và UI actor ngay sau thao tác. Với chuỗi013 thực hiện đủ ba cạnh và kiểm tra từng cạnh.",
+        "Refresh user/admin, đọc lại cùng ID và đối chiếu Expected Result; với014 chỉ kiểm tra B sau khi A đã lưu thành công.",
+        "Cleanup transaction chỉ xóa orders/users synthetic đã đăng ký, xác minh collection baseline giữ nguyên."
+      ]
+    }
+  ],
+  "limitations": [
+    "Admin shipping -> canceled has ambiguous SRS wording; no oracle/case is invented.",
+    "Invalid state pairs without a real UI control are not forced via DOM or invalid API.",
+    "No claim of HTTP error coverage when an illegal action is blocked by absent/disabled UI controls."
+  ]
+}

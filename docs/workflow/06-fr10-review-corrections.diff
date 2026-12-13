@@ -1,0 +1,61 @@
+--- before-review-corrections/fixtures/fr10.resources.js
++++ after-review-corrections/fixtures/fr10.resources.js
+@@ -65,6 +65,11 @@
+     const account = await api('POST', '/api/login', { body: { email, password } });
+     assert.equal(account.user.role, 'user');
+     assert.equal(account.user.id, registered.id);
++    const local = new DatabaseSync(sqlitePath, { readOnly: true });
++    try {
++      const stored = local.prepare('SELECT email FROM users WHERE id = ?').get(registered.id);
++      assert.equal(stored?.email, email, 'Local cleanup DB must contain the exact API-created synthetic user');
++    } finally { local.close(); }
+     return { id: registered.id, token: account.token };
+   };
+   const createOrder = async (owner, initialStatus) => {
+@@ -84,6 +89,11 @@
+     assert.equal(order.user_id, owner.id);
+     assert.equal(order.shipping_address, address);
+     assert.equal(order.status, initialStatus);
++    const local = new DatabaseSync(sqlitePath, { readOnly: true });
++    try {
++      const stored = local.prepare('SELECT * FROM orders WHERE id = ?').get(order.id);
++      assert.deepEqual({ ...stored }, order, 'API order must match the local cleanup database before UI mutation');
++    } finally { local.close(); }
+     return order;
+   };
+   const read = async (order) => {
+--- before-review-corrections/fixtures/fr10.fixture.js
++++ after-review-corrections/fixtures/fr10.fixture.js
+@@ -5,6 +5,8 @@
+ 
+ const test = base.extend({
+   orderHarness: async ({ browser }, use, testInfo) => {
++    // Allow all independent negative-state assertions and evidence to finish on slower browsers.
++    testInfo.setTimeout(60_000);
+     const sandbox = await createOrderSandbox(testInfo.title.match(/FR10-\d+/)?.[0] || 'FR10');
+     const contexts = [];
+     const openCase = async (scenario) => {
+--- before-review-corrections/tests/FR-10/order-checks.js
++++ after-review-corrections/tests/FR-10/order-checks.js
+@@ -15,6 +15,9 @@
+       await expect(actor.status(session.target.id)).toHaveText(data.ui.statusLabels[actualSaved.status]);
+     } catch (error) { readinessError = error; }
+     await session.capture(`step-${index + 1}-after-action`);
++    // Preserve the expected UI oracle before reload, even when API synchronization succeeded.
++    await expect.soft(actor.status(session.target.id), 'Actor UI must show the SRS expected state before reload')
++      .toHaveText(data.ui.statusLabels[step.expectedStatus]);
+     let oracleError;
+     try {
+       await expect.poll(async () => (await session.sandbox.read(session.target)).status, {
+@@ -38,6 +41,11 @@
+     }
+     const after = await session.sandbox.read(session.target);
+     expect.soft(after.user_id, 'A transition must retain the order owner').toBe(session.target.user_id);
++    const { status: ignoredActualStatus, ...actualFields } = after;
++    const { status: ignoredInitialStatus, ...initialFields } = session.target;
++    expect.soft(actualFields, 'A status transition must preserve other target order fields').toEqual(initialFields);
++    expect.soft(await session.sandbox.otherFingerprints(session.target.id), 'Non-target orders must remain unchanged')
++      .toEqual(session.otherBefore);
+ 
+     if (step.accepted) {
+       expect(feedback.writes.some((r) => r.status >= 200 && r.status < 300), 'Required UI transition must finish successfully').toBe(true);

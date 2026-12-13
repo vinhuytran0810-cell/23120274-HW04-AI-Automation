@@ -8,9 +8,11 @@ FR-04 now has **14 automated cases executed on all three browsers: 42 executions
 
 FR-15 Human Review: **ACCEPTED**, đúng bảy quyết định của người dùng. **17 cases, 51 official executions: 27 Pass, 24 Fail, 0 Skip**; 9 Pass/8 Fail mỗi browser. Ba bug severity **Major** đã được báo cáo: [FR15-BUG-001 / #2](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/2), [FR15-BUG-002 / #3](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/3), [FR15-BUG-003 / #4](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/4). Cả ba **OPEN – NOT FIXED**; ảnh bổ sung và ba reports đã được human chấp nhận. Xem [kết quả/reports](docs/workflow/05-fr15.md#9-kết-quả-thực-thi-và-review-cuối) và [Human Review](docs/reviews/phase-05-fr15.md). Các lượt đầu/tái hiện evidence giữ riêng, không cộng vào51.
 
-Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. FR-15 final Human Review is accepted; this task only finalizes documentation and existing Issue links. FR-10 remains unimplemented.
+Start with [repository instructions](AGENTS.md), [environment analysis](docs/workflow/01-environment.md), and [SUT analysis](docs/workflow/02-sut-analysis.md). The local SUT is in `eshop-sut/` and is ignored by HW04 Git. FR-04 and FR-15 final Human Reviews are accepted. FR-10 has completed its authorized execution phase and is PENDING_HUMAN_REVIEW; see the current results below.
 
-## Overall progress
+FR-10: **14 automated cases, 42 official executions: 36 Pass, 6 Fail, 0 Skip**, 12 Pass/2 Fail mỗi browser; **PENDING_HUMAN_REVIEW**. Hai bug [FR10-BUG-001](docs/bugs/FR10-BUG-001.md), [FR10-BUG-002](docs/bugs/FR10-BUG-002.md) đã tái hiện, Major đề xuất, chưa tạo Issue/chưa sửa. Xem [matrix, ba reports và cleanup](docs/workflow/06-fr10.md#10-review-corrections-và-kết-quả-thực-thi) và [Human Review pending](docs/reviews/phase-06-fr10.md). Hai lượt initial28 executions được giữ riêng; không cộng vào42 official. FR-10 chưa được cộng vào bảng accepted features dưới đây.
+
+## Overall progress (accepted features only)
 
 | Feature | Cases | Official executions | Pass | Fail | Bugs | Official HTML reports |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,7 +20,7 @@ Start with [repository instructions](AGENTS.md), [environment analysis](docs/wor
 | FR-15 | 17 | 51 | 27 | 24 | 3 | 3 |
 | **Total** | **31** | **93** | **45** | **48** | **4** | **6** |
 
-**6 commit test scripts hợp lệ** đã có: `fdba8d3`, `12684b3`, `c1ff1d0`, `74a90c9`, `49dd040`, `cc110aa`. Mỗi commit có thay đổi JS test thực chất; không tính bootstrap/docs và không tạo commit trong tác vụ này. FR-10 chưa triển khai. Các lượt tái hiện bổ sung không nằm trong93 lượt chính thức.
+**8 commit test scripts thực chất đã tồn tại trước tác vụ này**: `fdba8d3`, `12684b3`, `c1ff1d0`, `74a90c9`, `49dd040`, `cc110aa`, `0a2cebc`, `ed9059a`. Hai commit cuối là FR-10 admin/shared và user cancellation. Không tạo commit/push trong tác vụ review/execution này. Kết quả FR-04/FR-15 ở bảng accepted giữ nguyên.
 
 ## Repository layout
 
@@ -53,4 +55,4 @@ Root `package.json` and lockfile pin Playwright Test `1.66.0`. Observed Node.js 
 
 `npm.cmd run check:environment` checks services and demo logins on Chromium, Firefox, and WebKit; it is an infrastructure helper, excluded from business case/commit counts. Future authorized business runs use `npm.cmd run test:feature -- FR-04 chromium` (substitute FR-10/FR-15 and firefox/webkit). The helper refuses absent cases and creates no report for them. Each actual feature/browser run gets a unique report directory and a visible student ID plus real ISO timestamp. The temporary setup HTML report stays under ignored `tmp/setup/`.
 
-FR-04 Human Review is **ACCEPTED** for exactly the six user-confirmed decisions: 14 cases/scripts, 42 executions (18 Pass/24 Fail), Major severity, four evidence screenshots, automation corrections, and acknowledgement that FR04-013/014 have not verified post-success invariants. [Issue #1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1) is **REPRODUCED, REPORTED, OPEN – NOT FIXED**. Reports/results/scripts remain unchanged. No tests were rerun, new issue created, commit or push performed in this finalization task. FR-15 is also accepted as recorded above. FR-10 is not implemented; no new phase is authorized by this completion record.
+FR-04 Human Review is **ACCEPTED** for exactly the six user-confirmed decisions: 14 cases/scripts, 42 executions (18 Pass/24 Fail), Major severity, four evidence screenshots, automation corrections, and acknowledgement that FR04-013/014 have not verified post-success invariants. [Issue #1](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/1) is **REPRODUCED, REPORTED, OPEN – NOT FIXED**. Reports/results/scripts remain unchanged. No tests were rerun, new issue created, commit or push performed in this finalization task. FR-15 is also accepted as recorded above. FR-10 execution results are recorded separately and remain PENDING_HUMAN_REVIEW.

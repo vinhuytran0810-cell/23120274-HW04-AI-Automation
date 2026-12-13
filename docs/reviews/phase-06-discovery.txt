@@ -1,0 +1,46 @@
+Listing tests:
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-001 – Admin xác nhận đơn Pending
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-002 – Admin giao đơn Confirmed
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-003 – Admin hoàn tất đơn Shipping
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-006 – Admin hủy đơn Pending
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-007 – Admin hủy đơn Confirmed
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-011 – Ngăn Admin đổi Canceled thành Delivered
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-012 – Delivered là final với Admin
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-013 – Chuỗi hợp lệ Pending tới Delivered nhất quán ba nguồn
+  [chromium] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-014 – Đổi trạng thái A không đổi order B
+  [chromium] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-004 – User hủy đơn Pending của mình
+  [chromium] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-005 – User hủy đơn Confirmed của mình
+  [chromium] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-008 – Ngăn User hủy đơn Shipping
+  [chromium] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-009 – Delivered là final với User
+  [chromium] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-010 – Canceled là final với User
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-001 – Admin xác nhận đơn Pending
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-002 – Admin giao đơn Confirmed
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-003 – Admin hoàn tất đơn Shipping
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-006 – Admin hủy đơn Pending
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-007 – Admin hủy đơn Confirmed
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-011 – Ngăn Admin đổi Canceled thành Delivered
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-012 – Delivered là final với Admin
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-013 – Chuỗi hợp lệ Pending tới Delivered nhất quán ba nguồn
+  [firefox] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-014 – Đổi trạng thái A không đổi order B
+  [firefox] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-004 – User hủy đơn Pending của mình
+  [firefox] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-005 – User hủy đơn Confirmed của mình
+  [firefox] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-008 – Ngăn User hủy đơn Shipping
+  [firefox] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-009 – Delivered là final với User
+  [firefox] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-010 – Canceled là final với User
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-001 – Admin xác nhận đơn Pending
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-002 – Admin giao đơn Confirmed
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-003 – Admin hoàn tất đơn Shipping
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-006 – Admin hủy đơn Pending
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-007 – Admin hủy đơn Confirmed
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-011 – Ngăn Admin đổi Canceled thành Delivered
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-012 – Delivered là final với Admin
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-013 – Chuỗi hợp lệ Pending tới Delivered nhất quán ba nguồn
+  [webkit] › FR-10\admin-transitions.spec.js:10:5 › FR-10 – Admin transitions and final states › FR10-014 – Đổi trạng thái A không đổi order B
+  [webkit] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-004 – User hủy đơn Pending của mình
+  [webkit] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-005 – User hủy đơn Confirmed của mình
+  [webkit] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-008 – Ngăn User hủy đơn Shipping
+  [webkit] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-009 – Delivered là final với User
+  [webkit] › FR-10\user-cancellation.spec.js:9:5 › FR-10 – User cancellation and final states › FR10-010 – Canceled là final với User
+Total: 42 tests in 2 files
+(node:26572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

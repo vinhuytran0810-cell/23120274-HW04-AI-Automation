@@ -1,0 +1,126 @@
+{
+  "observedAt": "2026-12-13T08:17:28.293Z",
+  "browser": "160.0.8195.19",
+  "scope": "UI observation/setup only; no transition control clicked; no business test execution",
+  "roles": {
+    "user": [
+      {
+        "setupStatus": "pending",
+        "rowCount": 1,
+        "id": 1,
+        "statusLabel": "Chờ xác nhận",
+        "buttons": [
+          "Hủy đơn"
+        ]
+      },
+      {
+        "setupStatus": "confirmed",
+        "rowCount": 1,
+        "id": 2,
+        "statusLabel": "Đã xác nhận",
+        "buttons": [
+          "Hủy đơn"
+        ]
+      },
+      {
+        "setupStatus": "shipping",
+        "rowCount": 1,
+        "id": 3,
+        "statusLabel": "Đang giao",
+        "buttons": [
+          "Hủy đơn"
+        ]
+      },
+      {
+        "setupStatus": "delivered",
+        "rowCount": 1,
+        "id": 4,
+        "statusLabel": "Đã giao",
+        "buttons": []
+      },
+      {
+        "setupStatus": "canceled",
+        "rowCount": 1,
+        "id": 5,
+        "statusLabel": "Đã hủy",
+        "buttons": []
+      }
+    ],
+    "admin": [
+      {
+        "setupStatus": "pending",
+        "rowCount": 1,
+        "id": 1,
+        "statusLabel": "Chờ xác nhận",
+        "buttons": [
+          "Xác nhận",
+          "Hủy"
+        ]
+      },
+      {
+        "setupStatus": "confirmed",
+        "rowCount": 1,
+        "id": 2,
+        "statusLabel": "Đã xác nhận",
+        "buttons": [
+          "Giao hàng",
+          "Hủy"
+        ]
+      },
+      {
+        "setupStatus": "shipping",
+        "rowCount": 1,
+        "id": 3,
+        "statusLabel": "Đang giao",
+        "buttons": [
+          "Hoàn thành"
+        ]
+      },
+      {
+        "setupStatus": "delivered",
+        "rowCount": 1,
+        "id": 4,
+        "statusLabel": "Đã giao",
+        "buttons": []
+      },
+      {
+        "setupStatus": "canceled",
+        "rowCount": 1,
+        "id": 5,
+        "statusLabel": "Đã hủy",
+        "buttons": [
+          "Đánh dấu Đã giao"
+        ]
+      }
+    ]
+  },
+  "services": [
+    {
+      "url": "http://localhost:3000/api/products",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5173",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5174",
+      "status": 200
+    }
+  ],
+  "cleanup": {
+    "success": true,
+    "orderIds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "userIds": [
+      3
+    ],
+    "remainingOwnedOrders": 0,
+    "baselinePreserved": true
+  }
+}

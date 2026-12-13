@@ -1,0 +1,302 @@
+--- initial/fixtures/fr10.resources.js
++++ reviewed/fixtures/fr10.resources.js
+@@ -1,4 +1,5 @@
+ const path = require('node:path');
++const fs = require('node:fs');
+ const assert = require('node:assert/strict');
+ const { randomUUID, createHash } = require('node:crypto');
+ const { DatabaseSync } = require('node:sqlite');
+@@ -24,6 +25,8 @@
+ async function createOrderSandbox(label) {
+   assert.equal(data.runtime.cleanupApproved, true, 'Scoped SQLite cleanup requires actual human authorization');
+   assert.equal(data.runtime.cleanupMode, 'owned-sqlite-transaction');
++  const sqlitePath = path.resolve(__dirname, '..', data.runtime.sqlitePath);
++  assert(fs.existsSync(sqlitePath), 'Existing SUT SQLite file required; do not create a replacement database');
+   const credentials = require('../test-data/fr04-profile.json').setup.cleanupAdmin;
+   const admin = await api('POST', '/api/login', { body: {
+     email: process.env.ESHOP_ADMIN_EMAIL || credentials.email,
+@@ -89,7 +92,7 @@
+   };
+   const cleanup = async () => {
+     await discover();
+-    const database = new DatabaseSync(path.resolve(__dirname, '..', data.runtime.sqlitePath));
++    const database = new DatabaseSync(sqlitePath);
+     let transaction = false;
+     try {
+       database.exec('PRAGMA busy_timeout=5000');
+--- initial/fixtures/fr10.fixture.js
++++ reviewed/fixtures/fr10.fixture.js
+@@ -8,6 +8,8 @@
+     const sandbox = await createOrderSandbox(testInfo.title.match(/FR10-\d+/)?.[0] || 'FR10');
+     const contexts = [];
+     const openCase = async (scenario) => {
++      expect(scenario.input.initialStatus, 'JSON initial-state fields must agree').toBe(scenario.initialStatus);
++      expect(scenario.input.actor, 'JSON actor fields must agree').toBe(scenario.actor);
+       const owner = await sandbox.createUser();
+       const target = await sandbox.createOrder(owner, scenario.initialStatus);
+       const observer = scenario.input.observerInitialStatus
+@@ -52,9 +54,11 @@
+     try { await use({ openCase }); }
+     finally {
+       // Stop browser work before taking the cleanup database write lock.
+-      for (const context of contexts) await context.close();
++      const closed = await Promise.allSettled(contexts.map((context) => context.close()));
+       const cleanup = await sandbox.cleanup();
+       await testInfo.attach('FR10-owned-cleanup', { body: Buffer.from(JSON.stringify(cleanup)), contentType: 'application/json' });
++      const closeFailure = closed.find((result) => result.status === 'rejected');
++      if (closeFailure) throw closeFailure.reason;
+     }
+   },
+ });
+--- initial/pages/OrdersPage.js
++++ reviewed/pages/OrdersPage.js
+@@ -37,11 +37,15 @@
+   async perform(id, step) {
+     const button = this.action(id, step.actionKey);
+     const count = await button.count();
+-    if (!count || !(await button.isEnabled())) {
++    if (!count) {
+       if (!step.buttonMayBeAbsent) throw new Error(`Required UI action unavailable: ${step.actionKey}`);
+       return { completion: 'ui-guarded', writes: [], dialogs: [] };
+     }
+     await expect(button).toHaveCount(1);
++    if (!(await button.isVisible()) || !(await button.isEnabled())) {
++      if (!step.buttonMayBeAbsent) throw new Error(`Required UI action hidden or disabled: ${step.actionKey}`);
++      return { completion: 'ui-guarded', writes: [], dialogs: [] };
++    }
+     const route = this.role === 'admin' ? `/api/admin/orders/${id}/status` : `/api/orders/${id}/cancel`;
+     const requests = [], tasks = [], dialogs = [], writes = [];
+     const onRequest = (request) => { if (request.method() === 'PUT' && new URL(request.url()).pathname === route) requests.push(request); };
+--- initial/tests/FR-10/order-checks.js
++++ reviewed/tests/FR-10/order-checks.js
+@@ -22,6 +22,13 @@
+       }).toBe(step.expectedStatus);
+     } catch (error) { oracleError = error; }
+ 
++    if (!oracleError && step.accepted && scenario.expected.observerUnchanged) {
++      // Verify isolation in the same post-write state before refreshing either page.
++      expect.soft(await session.sandbox.read(session.observer)).toEqual(session.observer);
++      expect.soft(await session.sandbox.otherFingerprints(session.target.id)).toEqual(session.otherBefore);
++      await expect.soft(actor.status(session.observer.id)).toHaveText(data.ui.statusLabels[scenario.expected.observerStatus]);
++    }
++
+     // Retain evidence after reload even when a forbidden transition persisted.
+     await session.refresh();
+     await session.capture(`step-${index + 1}-after-reload`);
+@@ -34,7 +41,7 @@
+ 
+     if (step.accepted) {
+       expect(feedback.writes.some((r) => r.status >= 200 && r.status < 300), 'Required UI transition must finish successfully').toBe(true);
+-    } else if (feedback.writes.length) {
++    } else if (feedback.writes.length && step.requiresErrorOnRequest) {
+       for (const response of feedback.writes) {
+         expect.soft(response.status, 'An attempted illegal transition must return an error').toBeGreaterThanOrEqual(400);
+         expect.soft(typeof response.error === 'string' ? response.error.trim().length : 0, 'Error message must not be empty').toBeGreaterThan(0);
+--- initial/test-data/fr10-orders.json
++++ reviewed/test-data/fr10-orders.json
+@@ -83,7 +83,9 @@
+             "actionKey": "confirm",
+             "expectedStatus": "confirmed",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "confirmed",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -126,7 +128,9 @@
+             "actionKey": "ship",
+             "expectedStatus": "shipping",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "shipping",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -169,7 +173,9 @@
+             "actionKey": "complete",
+             "expectedStatus": "delivered",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "delivered",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -212,7 +218,9 @@
+             "actionKey": "cancelUser",
+             "expectedStatus": "canceled",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -255,7 +263,9 @@
+             "actionKey": "cancelUser",
+             "expectedStatus": "canceled",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -298,7 +308,9 @@
+             "actionKey": "cancelAdmin",
+             "expectedStatus": "canceled",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -341,7 +353,9 @@
+             "actionKey": "cancelAdmin",
+             "expectedStatus": "canceled",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -384,7 +398,9 @@
+             "actionKey": "cancelUser",
+             "expectedStatus": "shipping",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": true
+           }
+         ]
+       },
+@@ -427,7 +443,9 @@
+             "actionKey": "cancelUser",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": true
+           }
+         ]
+       },
+@@ -470,7 +488,9 @@
+             "actionKey": "cancelUser",
+             "expectedStatus": "canceled",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": true
+           }
+         ]
+       },
+@@ -513,7 +533,9 @@
+             "actionKey": "canceledToDelivered",
+             "expectedStatus": "canceled",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "delivered",
++            "requiresErrorOnRequest": true
+           }
+         ]
+       },
+@@ -556,31 +578,41 @@
+             "actionKey": "confirm",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "confirmed",
++            "requiresErrorOnRequest": true
+           },
+           {
+             "actionKey": "ship",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "shipping",
++            "requiresErrorOnRequest": true
+           },
+           {
+             "actionKey": "complete",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "delivered",
++            "requiresErrorOnRequest": true
+           },
+           {
+             "actionKey": "cancelAdmin",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "canceled",
++            "requiresErrorOnRequest": true
+           },
+           {
+             "actionKey": "canceledToDelivered",
+             "expectedStatus": "delivered",
+             "accepted": false,
+-            "buttonMayBeAbsent": true
++            "buttonMayBeAbsent": true,
++            "requestedStatus": "delivered",
++            "requiresErrorOnRequest": true
+           }
+         ]
+       },
+@@ -622,17 +654,23 @@
+           {
+             "actionKey": "confirm",
+             "expectedStatus": "confirmed",
+-            "accepted": true
++            "accepted": true,
++            "requestedStatus": "confirmed",
++            "requiresErrorOnRequest": false
+           },
+           {
+             "actionKey": "ship",
+             "expectedStatus": "shipping",
+-            "accepted": true
++            "accepted": true,
++            "requestedStatus": "shipping",
++            "requiresErrorOnRequest": false
+           },
+           {
+             "actionKey": "complete",
+             "expectedStatus": "delivered",
+-            "accepted": true
++            "accepted": true,
++            "requestedStatus": "delivered",
++            "requiresErrorOnRequest": false
+           }
+         ]
+       },
+@@ -675,7 +713,9 @@
+             "actionKey": "confirm",
+             "expectedStatus": "confirmed",
+             "accepted": true,
+-            "buttonMayBeAbsent": false
++            "buttonMayBeAbsent": false,
++            "requestedStatus": "confirmed",
++            "requiresErrorOnRequest": false
+           }
+         ],
+         "observerInitialStatus": "shipping"

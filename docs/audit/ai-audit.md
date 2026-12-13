@@ -1926,3 +1926,412 @@ Không thiếu deliverable FR-15 trong phạm vi đã xác nhận. Không chạy
 ````
 
 ---
+
+## Interaction 15
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-13 15:29:13 (UTC+7)
+
+**User Prompt:**
+
+````````text
+# Phase 06 – Automation FR-10: Từ thiết kế đến Human Review
+
+Đọc AGENTS.md và sử dụng hai Agent Skills hiện có:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc SRS trong eshop-sut/README.md và các báo cáo:
+
+- docs/workflow/02-sut-analysis.md
+- docs/workflow/03-setup.md
+- docs/workflow/04-fr04.md
+- docs/workflow/05-fr15.md
+
+Tôi xác nhận FR-04 và FR-15 đã hoàn thành. Cho phép chuyển sang FR-10 – Order State Machine.
+
+Thực hiện liên tục các bước dưới đây, chỉ dừng tại Human Review.
+
+## Bước 1 – Phân tích yêu cầu và giao diện
+
+- Đọc lại toàn bộ yêu cầu FR-10 trong SRS, bao gồm sơ đồ chuyển đổi trạng thái.
+- Phân biệt yêu cầu SRS với hành vi implementation.
+- Kiểm tra Backend, Web Frontend và Admin Frontend đang hoạt động.
+- Nếu cần khởi động backend, kiểm tra và backup SQLite trước vì startup sẽ reset database. Nếu việc reset có nguy cơ làm mất dữ liệu người dùng, hỏi tôi trước.
+- Quan sát giao diện lịch sử đơn hàng của người dùng và trang quản lý đơn hàng của admin.
+- Xác minh selectors, quyền thao tác và các nút chuyển đổi trạng thái.
+- Xác định cách tạo đơn hàng kiểm thử và cleanup dữ liệu độc lập.
+
+Nếu SRS có mâu thuẫn về quyền admin hủy đơn Shipping, không tự suy diễn Expected Result. Ghi nhận giới hạn và tránh thiết kế case có oracle không rõ ràng.
+
+## Bước 2 – Thiết kế test cases
+
+Thiết kế tối thiểu 12 test cases khác nhau cho FR-10, có thể automation thông qua Web UI.
+
+Tập trung vào:
+
+- Pending sang Confirmed.
+- Confirmed sang Shipping.
+- Shipping sang Delivered.
+- Người dùng hủy đơn Pending hoặc Confirmed theo SRS.
+- Admin hủy đơn theo các trạng thái được SRS cho phép.
+- Ngăn người dùng hủy đơn Shipping hoặc Delivered.
+- Ngăn chuyển đổi trạng thái không hợp lệ.
+- Bảo đảm trạng thái Delivered và Canceled là trạng thái kết thúc theo SRS.
+- Trạng thái đơn hàng nhất quán giữa giao diện người dùng, admin và dữ liệu lưu.
+- Thao tác trên một đơn hàng không làm thay đổi đơn hàng khác nếu phù hợp với yêu cầu.
+
+Kiểm chứng các nghi vấn đã ghi trong báo cáo phân tích SUT:
+
+- Người dùng có thể hủy đơn Shipping.
+- Admin có thể chuyển đơn Canceled thành Delivered.
+
+Không thiết kế test cases chỉ dựa trên các nghi vấn lỗi implementation.
+
+Mỗi test case có ID, mục tiêu, điều kiện tiên quyết, test data, các bước thực hiện và Expected Result.
+
+Không thêm business rules ngoài SRS hoặc cố kiểm thử các chuyển đổi không có đường thao tác trên UI bằng cách sửa DOM.
+
+## Bước 3 – Chuẩn bị test data
+
+- Tạo JSON riêng trong test-data/.
+- Lưu input, trạng thái ban đầu, trạng thái mong đợi và các dữ liệu cần thiết theo Test Case ID.
+- Không hardcode bộ test data trong scripts.
+- Mỗi test case sử dụng đơn hàng độc lập.
+- Không phụ thuộc vào thứ tự thực thi test cases.
+- Không sử dụng đơn hàng có sẵn làm đối tượng thay đổi.
+- Chỉ cleanup dữ liệu do automation tạo ra.
+
+Có thể dùng API để chuẩn bị điều kiện tiên quyết, tạo đơn hàng synthetic, đọc trạng thái lưu và cleanup nếu SUT hỗ trợ.
+
+Các hành động chuyển đổi trạng thái cần kiểm thử phải thực hiện thông qua Web UI.
+
+Không tạo endpoint mới hoặc sửa source SUT để hỗ trợ testing.
+
+Nếu không thể cleanup an toàn bằng các cơ chế hiện có, báo lại cụ thể thay vì tự reset database hoặc xóa dữ liệu ngoài phạm vi.
+
+## Bước 4 – Sinh automation scripts
+
+Sử dụng Playwright Test, JavaScript và cấu trúc hiện tại.
+
+- Đặt scripts trong tests/FR-10/.
+- Triển khai toàn bộ test cases đã thiết kế.
+- Sử dụng external JSON test data.
+- Áp dụng ít nhất ba assertion patterns phù hợp.
+- Sử dụng selectors ổn định và định danh đơn hàng rõ ràng.
+- Tách browser context của admin và user khi cần.
+- Đồng bộ request, phản hồi và cập nhật UI trước khi assertion.
+- Xử lý native dialogs nếu xuất hiện.
+- Không dùng fixed sleep.
+- Kiểm tra trạng thái thực tế được lưu, không chỉ dựa vào thông báo thành công.
+- Phân biệt lỗi hiển thị UI và lỗi persistence.
+- Không thay đổi Expected Result để phù hợp với hành vi sai của SUT.
+- Không để lộ mật khẩu, token hoặc authentication state trong public reports.
+
+Áp dụng kinh nghiệm từ FR-04 và FR-15:
+
+- Kiểm tra độ duy nhất của selectors, tránh strict-mode violation.
+- Đảm bảo ảnh evidence hiển thị đúng đối tượng cần kiểm tra trong vùng cuộn.
+- Khi cần chứng minh lỗi, lưu trạng thái trước thao tác, sau thao tác và sau reload trong cùng một lượt tái hiện.
+- Không ghép screenshot từ các đơn hàng hoặc lượt chạy khác nhau thành cùng một kịch bản.
+- Sử dụng định danh dễ đọc cho dữ liệu tái hiện evidence khi phù hợp.
+
+Chưa thực thi bộ test nghiệp vụ ở bước này.
+
+## Bước 5 – AI Self-review
+
+Kiểm tra:
+
+- Độ bao phủ các trạng thái và chuyển đổi trạng thái theo SRS.
+- Sự tương ứng giữa test cases, JSON và scripts.
+- Tính chính xác của Expected Result.
+- Quyền thao tác của admin và user.
+- Selectors và assertion patterns.
+- Đồng bộ thao tác bất đồng bộ.
+- Tính độc lập của các đơn hàng kiểm thử.
+- Setup và cleanup.
+- Những yêu cầu không thể automation qua Web UI và lý do.
+
+Kiểm tra syntax và chạy Playwright --list để xác minh test cases được nhận diện trên ba browser.
+
+Giữ bản script ban đầu và diff nếu có chỉnh sửa thực tế trong quá trình AI Self-review.
+
+Không coi AI Self-review là Human Review.
+
+Hiện đã có 6/8 commit test scripts hợp lệ. Đề xuất tối thiểu hai mốc commit FR-10 dựa trên thay đổi test scripts thực chất, không tạo commit hình thức.
+
+## Bước 6 – Chuẩn bị kết quả
+
+Ghi báo cáo vào:
+
+docs/workflow/06-fr10.md
+
+Bao gồm:
+
+- Yêu cầu FR-10 được kiểm thử.
+- Sơ đồ hoặc bảng chuyển đổi trạng thái.
+- Danh sách test cases.
+- Traceability giữa SRS, test cases và scripts.
+- External JSON test data.
+- Automation scripts và assertion patterns.
+- Kết quả AI Self-review.
+- Hạn chế và những nội dung cần Human Review.
+
+Ghi tương tác hiện tại vào docs/audit/ai-audit.md theo Skill hiện có.
+
+Chỉ sử dụng bốn trường:
+
+- AI Tool Name
+- Date and Time
+- User Prompt
+- AI Output
+
+Ghi chính xác phản hồi cuối vào AI Output trước khi gửi phản hồi đó cho tôi. Không tạo thêm file audit riêng hoặc ghi commentary/tool logs.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-10.
+- Không sửa source EShop.
+- Không sửa automation, JSON, reports hoặc bug reports của FR-04 và FR-15.
+- Không bổ sung framework hoặc dependency không cần thiết.
+- Chưa thực thi bộ test nghiệp vụ FR-10.
+- Không tạo kết quả Pass/Fail, HTML reports hoặc bug evidence giả.
+- Không tạo GitHub Issues khi chưa xác minh lỗi.
+- Không tự xác nhận Human Review.
+- Không tự commit hoặc push.
+- Chưa tổng hợp bài nộp cuối cùng.
+
+Sau khi hoàn thành, tóm tắt kết quả thực tế, liệt kê các file đã tạo/sửa và dừng tại PENDING_HUMAN_REVIEW.
+
+<send_user_message_question_reply>
+[{"questionItemId":"[\"request_user_input_async\",\"call_554d94e4ae7f444198fe3b5fe35243c4\",0]","question":"Cả ba service đang dừng. Backup SQLite đã integrity_check=ok, giữ 2 users, 3 categories, 5 products, 0 orders tại evidence/backups/database-before-phase06-20261213T080947Z.sqlite. Bạn có cho phép startup backend (sẽ reset DB) để quan sát UI Phase 06 không?","answer":"Cho phép startup/reset sau backup đã kiểm tra"},{"questionItemId":"[\"request_user_input_async\",\"call_554d94e4ae7f444198fe3b5fe35243c4\",1]","question":"Source không có API xóa order; DELETE user chỉ xóa users, không cascade orders. Bạn có cho phép cleanup bằng SQLite transaction chỉ với order ID + owner ID + marker synthetic đã đăng ký, rồi xóa đúng user synthetic, không reset DB/không chạm dữ liệu khác không? Cơ chế này sẽ được ghi rõ trong fixture và báo cáo; chưa chạy bộ test nghiệp vụ.","answer":"Cho phép SQLite cleanup có kiểm tra ownership như mô tả"}]
+</send_user_message_question_reply>
+````````
+
+**AI Output:**
+
+````````markdown
+Đã hoàn thành Phase 06 FR-10, dừng tại **PENDING_HUMAN_REVIEW**.
+
+- Thiết kế và triển khai **14 cases** với JSON riêng, setup/cleanup độc lập và kiểm tra UI/API.
+- Syntax đạt; `--list` nhận **42 mục trên ba browser**. Chưa chạy bộ test nghiệp vụ, chưa tạo HTML reports.
+- Đã quan sát UI Chromium và cleanup toàn bộ dữ liệu quan sát. Backup SQLite hợp lệ được giữ nguyên.
+
+Các file tạo/sửa:
+
+- `test-data/fr10-orders.json`.
+- `tests/FR-10/`: `admin-transitions.spec.js`, `user-cancellation.spec.js`, `order-checks.js`.
+- `fixtures/fr10.resources.js`, `fixtures/fr10.fixture.js`, `pages/OrdersPage.js`.
+- [06-fr10.md](docs/workflow/06-fr10.md), `06-fr10-self-review.diff`, `06-fr10-ui-observation.json` trong `docs/workflow/`.
+- `docs/reviews/phase-06-fr10.md`, `phase-06-discovery.txt`.
+- Bảy bản đầu của JSON/scripts tại `docs/audit/captures/phase-06-initial/`.
+- `README.md` và `docs/audit/ai-audit.md`, đã ghi prompt và đúng phản hồi cuối này.
+
+Cần review: quyền admin hủy Shipping còn mâu thuẫn trong SRS nên chưa thiết kế case; các tình huống không có control chỉ kiểm chứng UI guard. Báo cáo có hai mốc commit đề xuất; chưa commit/push. FR-04, FR-15 và source SUT không thay đổi.
+````````
+
+---
+
+## Interaction 16
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-13 15:53:50 (UTC+7)
+
+**User Prompt:**
+
+````````text
+# Phase 06 – Review corrections, thực thi và báo cáo FR-10
+
+Đọc AGENTS.md và sử dụng:
+
+- $web-automation-testing
+- $ai-audit-logging
+
+Đọc docs/workflow/06-fr10.md và toàn bộ automation FR-10 hiện tại.
+
+ChatGPT đã hỗ trợ review 10 file FR-10. Giữ nguyên 14 test cases, JSON input, Expected Result và cấu trúc hai spec hiện tại.
+
+Tôi cho phép chỉnh sửa những vấn đề thực tế, thực thi automation và tổng hợp kết quả FR-10.
+
+## Bước 1 – Xử lý nhận xét review
+
+### SQLite cleanup
+
+Review fr10.resources.js:
+
+- Xác minh file SQLite được cleanup đúng là database của backend local đang chạy.
+- Đọc source checkout, cancel, status update và schema để xác minh các bảng phụ thuộc, tồn kho, mã giảm giá hoặc tác động phụ khác nếu có.
+- Nếu không có tác động phụ, chỉ ghi nhận kết quả phân tích, không thêm logic không cần thiết.
+- Nếu có tác động phụ chưa được cleanup an toàn, báo lại trước khi thực thi.
+- Giữ transaction, ownership validation, marker và rollback hiện tại.
+- Kiểm tra dữ liệu ngoài phạm vi test được bảo toàn.
+- Không reset database để cleanup.
+
+### Assertions và synchronization
+
+Review order-checks.js, OrdersPage.js và fixture:
+
+- Trạng thái API thực tế chỉ được sử dụng làm tín hiệu đồng bộ, không thay thế Expected Result.
+- Xác minh actor UI phản ánh đúng trạng thái mong đợi trước reload.
+- Nếu UI stale hoặc trạng thái sai, vẫn thu thập evidence trước/sau reload.
+- Kiểm tra owner ID và dữ liệu order khác không bị thay đổi ngoài phạm vi cần thiết.
+- FR10-014 chỉ kết luận invariant sau khi chứng minh chuyển đổi A thành công.
+- Xác minh selectors, request listeners, native dialogs và cleanup trong runtime.
+- Không dùng fixed sleep.
+
+Chỉ sửa các vấn đề thực sự tồn tại, không thiết kế lại framework.
+
+Giữ giới hạn của các case UI guard: nếu không có control phù hợp thì chỉ xác nhận UI ngăn thao tác, không tuyên bố đã kiểm chứng backend error path.
+
+Không bổ sung case Admin hủy Shipping vì oracle SRS chưa rõ.
+
+## Bước 2 – Thực thi
+
+Kiểm tra ba service. Không restart backend nếu đang hoạt động. Nếu cần startup/reset, kiểm tra backup và quyền đã được cấp đối với dữ liệu hiện tại.
+
+Kiểm tra syntax và discovery sau chỉnh sửa.
+
+Chạy toàn bộ 14 cases trên ba browser:
+
+npm.cmd run test:feature -- FR-10 chromium
+
+npm.cmd run test:feature -- FR-10 firefox
+
+npm.cmd run test:feature -- FR-10 webkit
+
+Không dừng các lượt chạy còn lại chỉ vì một browser có test Fail nghiệp vụ.
+
+Mỗi browser phải có HTML report riêng, hiển thị Run by: 23120274 và ISO timestamp thực tế.
+
+Phân loại từng Fail:
+
+- Lỗi SUT.
+- Lỗi automation.
+- Lỗi test data.
+- Lỗi môi trường hoặc cleanup.
+- Chưa xác định.
+
+Nếu phát hiện lỗi automation, sửa và chạy lại các case bị ảnh hưởng. Nếu thay đổi ảnh hưởng đến toàn bộ matrix, chạy lại đủ ba browser.
+
+Không thay Expected Result để ép Pass.
+
+## Bước 3 – Bug report và screenshot evidence
+
+Chỉ tạo bug report khi đã tái hiện lỗi thực tế.
+
+Đặc biệt kiểm tra:
+
+- FR10-008: User hủy đơn Shipping.
+- FR10-011: Admin chuyển Canceled thành Delivered.
+
+Không mặc định hai nghi vấn này là bug trước khi có kết quả.
+
+Với mỗi bug:
+
+- Tạo Markdown bug report trong docs/bugs/.
+- Có Bug ID, severity đề xuất, Steps to Reproduce, Expected Result, Actual Result, browser và test case liên quan.
+- Gom các biểu hiện cùng nguyên nhân gốc nếu phù hợp.
+- Lưu dữ liệu API xác nhận trạng thái thực tế.
+
+Yêu cầu screenshot:
+
+- Before action: hiển thị rõ order ID, trạng thái ban đầu và nút thao tác.
+- After action: hiển thị đúng order ID và trạng thái thực tế sau thao tác.
+- After reload: chứng minh trạng thái thực tế còn tồn tại.
+- Các ảnh của một kịch bản phải thuộc cùng order và cùng lượt tái hiện.
+- Cuộn đến đúng row trước khi chụp.
+- Nếu ảnh row riêng thiếu ngữ cảnh, bổ sung ảnh vùng giao diện phù hợp mà không làm lộ dữ liệu người dùng khác.
+- Mở và kiểm tra trực tiếp tất cả screenshot được lựa chọn cho bug report trước khi bàn giao.
+
+Nếu evidence từ lượt chạy chính thức chưa đủ, chỉ tái hiện bổ sung case liên quan trên Chromium. Không chạy lại toàn bộ matrix chỉ để bổ sung ảnh.
+
+Không cộng lượt tái hiện bổ sung vào kết quả chính thức.
+
+Không tự tạo GitHub Issues.
+
+## Bước 4 – Kiểm tra cleanup
+
+Xác nhận mỗi test case đã cleanup thành công theo ownership transaction.
+
+Kiểm tra cuối:
+
+- Không còn order synthetic FR-10.
+- Không còn user synthetic FR-10.
+- Các order/user và dữ liệu nghiệp vụ có sẵn được bảo toàn.
+- Không có bản ghi phụ thuộc bị bỏ lại nếu source có các bảng liên quan.
+
+Nếu cleanup thất bại, báo rõ đối tượng còn lại và nguyên nhân, không tự reset database hoặc xóa dữ liệu ngoài phạm vi.
+
+## Bước 5 – Tổng hợp kết quả
+
+Cập nhật docs/workflow/06-fr10.md và README.md:
+
+- Nội dung review và các chỉnh sửa thực tế.
+- Kết quả từng test case trên ba browser.
+- Automated/executed/pass/fail/skip.
+- Ba HTML reports chính thức.
+- Danh sách bug đã xác minh.
+- Kết quả cleanup.
+- Những giới hạn kiểm thử.
+- Các thiếu sót của AI và cách xử lý.
+
+Mở ba HTML reports để xác nhận MSSV và ISO timestamp.
+
+Kiểm tra report, screenshot và logs không chứa token, mật khẩu hoặc dữ liệu nhạy cảm.
+
+Ghi tương tác hiện tại vào docs/audit/ai-audit.md đúng bốn trường và quy tắc ghi phản hồi cuối trước khi gửi.
+
+## Giới hạn
+
+- Chỉ thực hiện FR-10.
+- Không sửa source EShop.
+- Không sửa FR-04 hoặc FR-15.
+- Không thay đổi test data nghiệp vụ hoặc Expected Result.
+- Không tạo bằng chứng giả.
+- Không tự xác nhận Human Review.
+- Không tạo GitHub Issues.
+- Không tự commit hoặc push.
+- Không thêm dependency/framework không cần thiết.
+- Chưa tổng hợp bài nộp cuối cùng.
+
+Sau khi hoàn thành, tóm tắt kết quả chính thức, các bug, kết quả cleanup, đường dẫn reports và các file đã tạo/sửa.
+
+Nếu có chỉnh sửa test scripts thực chất, đề xuất commit tương ứng.
+
+Dừng tại PENDING_HUMAN_REVIEW cuối FR-10.
+````````
+
+**AI Output:**
+
+````````markdown
+Đã hoàn tất thực thi FR-10, dừng tại **PENDING_HUMAN_REVIEW**.
+
+- **14 cases, 42 lượt chính thức: 36 Pass, 6 Fail, 0 Skip**. Mỗi browser: 12 Pass/2 Fail.
+- **FR10-BUG-001:** User hủy được Shipping.
+- **FR10-BUG-002:** Admin chuyển Canceled thành Delivered.
+- Cả hai đã xác minh bằng UI/API/reload; severity **Major đề xuất**, chưa sửa và chưa tạo Issue. Sáu ảnh evidence đã được mở kiểm tra.
+- Cleanup **42/42** thành công; không còn dữ liệu synthetic FR-10, toàn bộ dữ liệu baseline giữ nguyên. **28 lượt đầu** được giữ riêng, không cộng vào kết quả chính thức.
+
+Ba reports đã kiểm tra MSSV và ISO timestamp:
+
+- [Chromium](E:/KiemThu/HW04/reports/chromium/FR-10/2026-12-13T08-44-48-478Z-8b454e6c-e24d-41ed-b9d8-a59bdb3e3d82/index.html)
+- [Firefox](E:/KiemThu/HW04/reports/firefox/FR-10/2026-12-13T08-46-15-432Z-44cb2d36-453c-49b4-b96a-cba45acd5649/index.html)
+- [WebKit](E:/KiemThu/HW04/reports/webkit/FR-10/2026-12-13T08-49-03-638Z-b28e456d-a44d-498f-a217-6949bf6d9a15/index.html)
+
+File đã cập nhật/tạo:
+
+- `fixtures/fr10.resources.js`, `fixtures/fr10.fixture.js`, `tests/FR-10/order-checks.js`.
+- `README.md`, [06-fr10.md](E:/KiemThu/HW04/docs/workflow/06-fr10.md), `docs/reviews/phase-06-fr10.md`, `docs/audit/ai-audit.md`.
+- `docs/workflow/06-fr10-execution.json`, `06-fr10-review-corrections.diff`.
+- `docs/bugs/FR10-BUG-001.md`, `FR10-BUG-002.md` và hai thư mục ảnh/observations tương ứng.
+- HTML reports cùng assets; giữ nguyên các reports đầu.
+
+Đề xuất commit: `test(fr10): verify SQLite binding and pre-reload order invariants`.
+
+Giữ nguyên JSON, Expected Result, hai specs, FR-04/FR-15 và source SUT. Chưa commit/push. AI Audit đã lưu đúng phản hồi cuối này.
+````````
+
+---

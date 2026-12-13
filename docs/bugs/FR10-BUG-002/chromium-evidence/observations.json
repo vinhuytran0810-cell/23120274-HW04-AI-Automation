@@ -1,0 +1,107 @@
+{
+  "FR10-011-step-1-before-state": {
+    "stage": "step-1-before",
+    "caseId": "FR10-011",
+    "observedAt": "2026-12-13T08:40:08.082Z",
+    "target": {
+      "id": 11,
+      "user_id": 9,
+      "total_amount": 125000,
+      "status": "canceled",
+      "shipping_address": "HW04-FR10-b23300cc:FR10-011:2",
+      "created_at": "2026-12-13 08:40:07"
+    },
+    "observer": null,
+    "ui": {
+      "user": {
+        "id": 11,
+        "statusLabel": "Đã hủy",
+        "buttons": []
+      },
+      "admin": {
+        "id": 11,
+        "statusLabel": "Đã hủy",
+        "buttons": [
+          "Đánh dấu Đã giao"
+        ]
+      }
+    }
+  },
+  "step-1-feedback": {
+    "completion": "write-finished",
+    "writes": [
+      {
+        "path": "/api/admin/orders/11/status",
+        "status": 200,
+        "error": null
+      }
+    ],
+    "dialogs": []
+  },
+  "FR10-011-step-1-after-action-state": {
+    "stage": "step-1-after-action",
+    "caseId": "FR10-011",
+    "observedAt": "2026-12-13T08:40:08.359Z",
+    "target": {
+      "id": 11,
+      "user_id": 9,
+      "total_amount": 125000,
+      "status": "delivered",
+      "shipping_address": "HW04-FR10-b23300cc:FR10-011:2",
+      "created_at": "2026-12-13 08:40:07"
+    },
+    "observer": null,
+    "ui": {
+      "user": {
+        "id": 11,
+        "statusLabel": "Đã hủy",
+        "buttons": []
+      },
+      "admin": {
+        "id": 11,
+        "statusLabel": "Đã giao",
+        "buttons": []
+      }
+    }
+  },
+  "FR10-011-step-1-after-reload-state": {
+    "stage": "step-1-after-reload",
+    "caseId": "FR10-011",
+    "observedAt": "2026-12-13T08:40:18.663Z",
+    "target": {
+      "id": 11,
+      "user_id": 9,
+      "total_amount": 125000,
+      "status": "delivered",
+      "shipping_address": "HW04-FR10-b23300cc:FR10-011:2",
+      "created_at": "2026-12-13 08:40:07"
+    },
+    "observer": null,
+    "ui": {
+      "user": {
+        "id": 11,
+        "statusLabel": "Đã giao",
+        "buttons": []
+      },
+      "admin": {
+        "id": 11,
+        "statusLabel": "Đã giao",
+        "buttons": []
+      }
+    }
+  },
+  "FR10-owned-cleanup": {
+    "success": true,
+    "orderIds": [
+      11
+    ],
+    "userIds": [
+      9
+    ],
+    "remainingOwnedOrders": 0,
+    "baselinePreserved": true
+  },
+  "sourceReport": "reports/chromium/FR-10/2026-12-13T08-39-58-756Z-16a6e394-9100-44b4-9449-413fc68fd177/index.html",
+  "caseId": "FR10-011",
+  "expectedStatus": "canceled"
+}

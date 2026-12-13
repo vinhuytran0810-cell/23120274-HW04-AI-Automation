@@ -1,13 +1,34 @@
 # Human Review – FR-10
 
-Trạng thái cuối: **PENDING_HUMAN_REVIEW**. Không tự xác nhận acceptance hoặc severity.
+Trạng thái cuối: **ACCEPTED**, theo prompt **“Hoàn tất FR-10”** của người dùng trong cuộc trò chuyện. Người dùng không cung cấp tên reviewer. Thời điểm ghi nhận quyết định: **2026-12-13 16:14:36 (UTC+7)**; không có timestamp gửi prompt để gán thành giờ quyết định. Đây là giờ ghi nhận, không phải thời gian thực thi test.
 
-Người dùng đã cấp quyền Phase06, startup/reset sau backup được kiểm tra ở phiên trước và cleanup SQLite transaction có ownership. Prompt review/execution mới cho phép sửa vấn đề thực tế, giữ nguyên14 cases/JSON/Expected Result/hai specs, chạy ba browser và lập bug report; không cho phép Issue/commit/push. Người dùng cho biết ChatGPT hỗ trợ review10 file; các nhận xét đó là review hỗ trợ được cung cấp qua prompt, không phải AI Self-review của Codex hoặc quyết định human chấp nhận kết quả cuối.
+## Quyết định Human Review nguyên văn
 
-Các corrections đã thực hiện: actor expected trước reload; giữ field ngoài status/owner và orders khác; API/localSQLite exact-record binding; timeout60s riêngFR10 sau Firefox initial timeout30s. Chi tiết và diff trong [workflow](../workflow/06-fr10.md#10-review-corrections-và-kết-quả-thực-thi), [diff corrections](../workflow/06-fr10-review-corrections.diff). Không sửa JSON/Expected Result/specs/POM/SUT/FR04/FR15.
+- Chấp nhận 14 test cases, JSON test data và Expected Result.
+- Chấp nhận các chỉnh sửa automation sau review.
+- Chấp nhận kết quả chính thức 42 lượt thực thi: 36 Pass, 6 Fail, 0 Skip.
+- Chấp nhận cơ chế SQLite cleanup có kiểm tra ownership và kết quả bảo toàn dữ liệu baseline.
+- Chấp nhận FR10-BUG-001 và FR10-BUG-002 với severity Major.
+- Chấp nhận sáu screenshot evidence.
+- Chấp nhận giới hạn không kiểm thử admin hủy Shipping do SRS chưa rõ ràng và các case chỉ kiểm chứng UI guard.
+- Chấp nhận ba HTML reports chính thức sau khi kiểm tra MSSV và ISO timestamp.
 
-Kết quả để review: **14 automated, 42 official executions, 36 Pass, 6 Fail, 0 Skip**, ba official HTML reports. Hai bug REPRODUCED – NOT FIXED: [FR10-BUG-001](../bugs/FR10-BUG-001.md), [FR10-BUG-002](../bugs/FR10-BUG-002.md), severity Major mới đề xuất, chưa có Issue. Mỗi bug có3 ảnh đã mở kiểm tra cùngorder/run và API state. Initial28 runs giữ riêng; không có additional evidence reproduction. Tất cả70 cleanup records success; toàn bộ rows baseline6 bảng giữ nguyên, không còn synthetic FR10; không reset DB.
+Không bổ sung quyết định Human Review ngoài tám nội dung trên. AI Self-review của Codex, nhận xét ChatGPT hỗ trợ review và quyết định chấp nhận do người dùng xác nhận là ba nguồn riêng biệt.
 
-Cần human quyết định: chấp nhận14 cases/Expected Result/scripts sau sửa; phân loại kết quả42 lượt; severity và nội dung hai bug; đủ evidence6 ảnh; ba report identity/time; SQLite binding/ownership cleanup; giới hạn UIguard không đồng nghĩa backend error coverage; admin Shipping cancellation oracle chưa rõ. Không thêm quyết định hoặc reviewer name/acceptance timestamp khi người dùng chưa cung cấp.
+## Artifact được review
 
-AI Self-review, review hỗ trợ ChatGPT và Human Review được phân biệt rõ. [Execution record](../workflow/06-fr10-execution.json) liên kết run IDs, hashes revision chưacommit, kết quả từng case, cleanup và report UI validation. Giữ snapshots/diff Self-review trước và report initial; không đổi acceptance FR04/FR15. Chưa được tự chuyển submission hoặc tạo GitHub Issues.
+- [Workflow và matrix FR-10](../workflow/06-fr10.md#10-review-corrections-và-kết-quả-thực-thi), [JSON](../../test-data/fr10-orders.json), [admin spec](../../tests/FR-10/admin-transitions.spec.js), [user spec](../../tests/FR-10/user-cancellation.spec.js).
+- [Shared assertions](../../tests/FR-10/order-checks.js), [resource/SQLite binding](../../fixtures/fr10.resources.js), [fixture](../../fixtures/fr10.fixture.js), [Page Object](../../pages/OrdersPage.js), [diff corrections](../workflow/06-fr10-review-corrections.diff).
+- [Execution record](../workflow/06-fr10-execution.json) giữ nguyên dữ liệu gốc tại thời điểm chạy; nhãn pending/revision chưa commit trong JSON là thông tin lịch sử, không ghi đè bằng quyết định review đến sau.
+- [FR10-BUG-001](../bugs/FR10-BUG-001.md): [Issue #5](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/5), Major, **REPRODUCED, REPORTED, OPEN – NOT FIXED**.
+- [FR10-BUG-002](../bugs/FR10-BUG-002.md): [Issue #6](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/6), Major, **REPRODUCED, REPORTED, OPEN – NOT FIXED**.
+
+Đã kiểm tra hai Issue đúng Bug ID, FR10-008/FR10-011, Expected/Actual Result và Major. Ba ảnh mỗi Issue truy cập được, byte khớp PNG local; API/UI observations trên GitHub khớp JSON local. Nội dung Issue có cả HTML và Markdown bị lặp; không thiếu ảnh hoặc dữ liệu, chưa chỉnh sửa GitHub.
+
+## Kết quả và lịch sử được giữ nguyên
+
+Official: **14 cases, 42 executions, 36 Pass, 6 Fail, 0 Skip**, ba official reports. Không cộng **28 lượt initial** vào42; cả70 lượt thực tế đã có cleanup success theo execution record, baseline6 bảng được bảo toàn. Sáu ảnh cùng order/run được giữ nguyên, không chụp thêm.
+
+Trước quyết định này record ở **PENDING_HUMAN_REVIEW**, Codex chỉ ghi Major đề xuất và chưa có Issue. Người dùng đã từng cho phép startup/reset sau backup và cleanup có ownership; những authorization đó không được dùng để tự chấp nhận test results. Lịch sử Self-review, corrections, initial reports và snapshots giữ nguyên. Sau đó review corrections đã được commit thực chất tại `fc5a965` trong lịch sử do người dùng quản lý; tác vụ hoàn tất này không commit/push.
+
+Các thiếu sót AI và cách sửa được giữ trong [workflow](../workflow/06-fr10.md#thiếu-sót-ai-và-commit-đề-xuất) để dùng cho AI Critique sau này; chưa viết bài Critique/submission/PDF. Hoàn tất FR-10 không đồng nghĩa bug đã sửa hoặc đã được phép tổng hợp bài nộp.

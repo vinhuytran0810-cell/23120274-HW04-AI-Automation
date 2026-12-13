@@ -2335,3 +2335,90 @@ Giữ nguyên JSON, Expected Result, hai specs, FR-04/FR-15 và source SUT. Chư
 ````````
 
 ---
+
+## Interaction 17
+
+**AI Tool Name:** Codex
+
+**Date and Time:** 2026-12-13 16:17:01 (UTC+7)
+
+**User Prompt:**
+
+````````text
+# Hoàn tất FR-10
+
+Sử dụng $web-automation-testing và $ai-audit-logging.
+
+
+
+Tôi xác nhận Human Review cuối FR-10:
+
+- Chấp nhận 14 test cases, JSON test data và Expected Result.
+- Chấp nhận các chỉnh sửa automation sau review.
+- Chấp nhận kết quả chính thức 42 lượt thực thi: 36 Pass, 6 Fail, 0 Skip.
+- Chấp nhận cơ chế SQLite cleanup có kiểm tra ownership và kết quả bảo toàn dữ liệu baseline.
+- Chấp nhận FR10-BUG-001 và FR10-BUG-002 với severity Major.
+- Chấp nhận sáu screenshot evidence.
+- Chấp nhận giới hạn không kiểm thử admin hủy Shipping do SRS chưa rõ ràng và các case chỉ kiểm chứng UI guard.
+- Chấp nhận ba HTML reports chính thức sau khi kiểm tra MSSV và ISO timestamp.
+
+GitHub Issues đã tạo:
+
+- FR10-BUG-001: [https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/5](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/5)
+- FR10-BUG-002: [https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/6](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/6)
+
+## Yêu cầu
+
+1. Kiểm tra hai URL Issue đúng Bug ID, nội dung và evidence.
+2. Cập nhật Human Review FR-10 thành ACCEPTED theo đúng quyết định tôi xác nhận.
+3. Cập nhật README.md, docs/workflow/06-fr10.md, docs/reviews/phase-06-fr10.md và hai bug report với URL Issue, trạng thái bug và kết quả Human Review.
+4. Ghi nhận các thiếu sót AI thực tế và cách chỉnh sửa automation để phục vụ AI Critique cuối bài.
+5. Giữ nguyên 42 lượt thực thi chính thức. Không cộng 28 lượt chạy ban đầu vào kết quả chính thức.
+6. Kiểm tra đầy đủ các deliverables FR-10, đường dẫn reports và screenshot evidence.
+7. Cập nhật số liệu tổng thể HW04:
+
+- FR-04: 14 cases, 42 lượt, 18 Pass, 24 Fail, 1 bug.
+- FR-15: 17 cases, 51 lượt, 27 Pass, 24 Fail, 3 bugs.
+- FR-10: 14 cases, 42 lượt, 36 Pass, 6 Fail, 2 bugs.
+- Tổng: 45 automated test cases, 135 lượt thực thi, 81 Pass, 54 Fail, 0 Skip, 6 bugs, 6 GitHub Issues và 9 HTML reports chính thức.
+
+8. Kiểm tra Git log để xác nhận số commit thực sự thay đổi test scripts. Không tính commit tài liệu, snapshot hoặc reports.
+9. Ghi tương tác hiện tại vào docs/audit/ai-audit.md đúng bốn trường và lưu chính xác phản hồi cuối trước khi gửi theo Skill hiện có.
+
+## Giới hạn
+
+- Không chạy lại test hoặc chụp thêm screenshot.
+- Không sửa automation scripts, JSON hoặc HTML reports.
+- Không sửa source SUT.
+- Không tạo GitHub Issue mới.
+- Không đánh dấu bug đã được sửa.
+- Không chỉnh sửa Agent Skills.
+- Không tạo thêm tài liệu không cần thiết.
+- Không tự commit hoặc push.
+- Chưa tổng hợp báo cáo nộp bài hoặc xuất PDF.
+
+Hoàn tất FR-10, trả lời ngắn gọn danh sách file đã cập nhật, số commit test scripts hợp lệ và những vấn đề còn thiếu nếu có.
+````````
+
+**AI Output:**
+
+````````markdown
+FR-10 đã **ACCEPTED** theo xác nhận của bạn. Đã kiểm tra [Issue #5](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/5) và [Issue #6](https://github.com/vinhuytran0810-cell/23120274-HW04-AI-Automation/issues/6): đúng nội dung/evidence, vẫn **Open – chưa sửa**.
+
+Đã cập nhật 6 file:
+
+- `README.md`
+- `docs/workflow/06-fr10.md`
+- `docs/reviews/phase-06-fr10.md`
+- `docs/bugs/FR10-BUG-001.md`
+- `docs/bugs/FR10-BUG-002.md`
+- `docs/audit/ai-audit.md` — đã lưu đúng phản hồi cuối này.
+
+Git log xác nhận **9 commit test scripts hợp lệ**: FR-04: 2, FR-15: 4, FR-10: 3.
+
+Tổng HW04: **45 cases, 135 lượt, 81 Pass, 54 Fail, 0 Skip, 6 bugs, 6 Issues, 9 reports chính thức**.
+
+Không thiếu deliverable FR-10 trong phạm vi yêu cầu. Lưu ý: hai Issue có nội dung HTML/Markdown bị lặp, evidence vẫn đầy đủ. Không chạy lại test, sửa artifacts kiểm thử hoặc commit/push.
+````````
+
+---

@@ -15,6 +15,9 @@ async function exerciseOrderCase(scenario, session, testInfo) {
       await expect(actor.status(session.target.id)).toHaveText(data.ui.statusLabels[actualSaved.status]);
     } catch (error) { readinessError = error; }
     await session.capture(`step-${index + 1}-after-action`);
+    // Preserve the expected UI oracle before reload, even when API synchronization succeeded.
+    await expect.soft(actor.status(session.target.id), 'Actor UI must show the SRS expected state before reload')
+      .toHaveText(data.ui.statusLabels[step.expectedStatus]);
     let oracleError;
     try {
       await expect.poll(async () => (await session.sandbox.read(session.target)).status, {
@@ -38,6 +41,11 @@ async function exerciseOrderCase(scenario, session, testInfo) {
     }
     const after = await session.sandbox.read(session.target);
     expect.soft(after.user_id, 'A transition must retain the order owner').toBe(session.target.user_id);
+    const { status: ignoredActualStatus, ...actualFields } = after;
+    const { status: ignoredInitialStatus, ...initialFields } = session.target;
+    expect.soft(actualFields, 'A status transition must preserve other target order fields').toEqual(initialFields);
+    expect.soft(await session.sandbox.otherFingerprints(session.target.id), 'Non-target orders must remain unchanged')
+      .toEqual(session.otherBefore);
 
     if (step.accepted) {
       expect(feedback.writes.some((r) => r.status >= 200 && r.status < 300), 'Required UI transition must finish successfully').toBe(true);

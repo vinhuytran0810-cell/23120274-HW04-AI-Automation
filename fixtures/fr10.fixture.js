@@ -5,6 +5,8 @@ const { OrdersPage } = require('../pages/OrdersPage');
 
 const test = base.extend({
   orderHarness: async ({ browser }, use, testInfo) => {
+    // Allow all independent negative-state assertions and evidence to finish on slower browsers.
+    testInfo.setTimeout(60_000);
     const sandbox = await createOrderSandbox(testInfo.title.match(/FR10-\d+/)?.[0] || 'FR10');
     const contexts = [];
     const openCase = async (scenario) => {

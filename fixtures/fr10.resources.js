@@ -65,6 +65,11 @@ async function createOrderSandbox(label) {
     const account = await api('POST', '/api/login', { body: { email, password } });
     assert.equal(account.user.role, 'user');
     assert.equal(account.user.id, registered.id);
+    const local = new DatabaseSync(sqlitePath, { readOnly: true });
+    try {
+      const stored = local.prepare('SELECT email FROM users WHERE id = ?').get(registered.id);
+      assert.equal(stored?.email, email, 'Local cleanup DB must contain the exact API-created synthetic user');
+    } finally { local.close(); }
     return { id: registered.id, token: account.token };
   };
   const createOrder = async (owner, initialStatus) => {
@@ -84,6 +89,11 @@ async function createOrderSandbox(label) {
     assert.equal(order.user_id, owner.id);
     assert.equal(order.shipping_address, address);
     assert.equal(order.status, initialStatus);
+    const local = new DatabaseSync(sqlitePath, { readOnly: true });
+    try {
+      const stored = local.prepare('SELECT * FROM orders WHERE id = ?').get(order.id);
+      assert.deepEqual({ ...stored }, order, 'API order must match the local cleanup database before UI mutation');
+    } finally { local.close(); }
     return order;
   };
   const read = async (order) => {
